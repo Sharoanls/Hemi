@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/w_bg" android:padding="8dp">
+    <FrameLayout android:id="@+id/photoBox" android:background="@drawable/w_field" android:clipToOutline="true" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="64dp">
+        <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:background="@drawable/w_field"/>
+        <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/w_scrim" android:scaleType="fitXY"/>
+        <TextView android:id="@+id/chip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|left" android:layout_margin="10dp" android:background="@drawable/w_chip" android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="RIDE IDEA" android:textColor="#FFD6F36B" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.12"/>
+        <TextView android:id="@+id/photoNext" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="top|right" android:layout_margin="8dp" android:background="@drawable/w_chip" android:gravity="center" android:text="›" android:textColor="#FFEEF0F2" android:textSize="20sp" android:textStyle="bold"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|left" android:layout_margin="12dp" android:orientation="vertical">
+            <TextView android:id="@+id/photoName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nandi Hills" android:textColor="#FFFFFFFF" android:textSize="22sp" android:fontFamily="sans-serif-condensed" android:textStyle="bold" android:maxLines="1" android:shadowColor="#CC000000" android:shadowRadius="6"/>
+            <TextView android:id="@+id/photoKm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="57 km from home" android:textColor="#FFDDE0E4" android:textSize="12sp" android:shadowColor="#CC000000" android:shadowRadius="4"/>
+        </LinearLayout>
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingLeft="6dp" android:paddingRight="6dp" android:paddingTop="8dp">
+        <LinearLayout android:id="@+id/nextRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:id="@+id/nextLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="NEXT RIDE · COORG · 279 KM" android:textColor="#FFA3A8B0" android:textSize="10sp" android:letterSpacing="0.1" android:maxLines="1" android:ellipsize="end" android:fontFamily="sans-serif-medium"/>
+                <TextView android:id="@+id/weather" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="⛅ Partly cloudy · 27° / 18°" android:textColor="#FFEEF0F2" android:textSize="13sp" android:maxLines="1" android:ellipsize="end"/>
+            </LinearLayout>
+            <TextView android:id="@+id/navBtn" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginLeft="8dp" android:background="@drawable/w_btn_lime" android:gravity="center" android:paddingLeft="12dp" android:paddingRight="12dp" android:text="➤ Navigate" android:textColor="#FF14170A" android:textSize="12sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <ImageView android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:src="@drawable/w_div" android:scaleType="fitXY"/>
+        <LinearLayout android:id="@+id/ladderRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:id="@+id/ring" android:layout_width="40dp" android:layout_height="40dp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginLeft="10dp" android:orientation="vertical">
+                <TextView android:id="@+id/ladderT" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sportster S · 34% ready" android:textColor="#FFEEF0F2" android:textSize="14sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+                <TextView android:id="@+id/ladderMs" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="3,769 km to go for the Sportster S rung" android:textColor="#FFA3A8B0" android:textSize="11sp" android:maxLines="1" android:ellipsize="end"/>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/w_tile" android:orientation="horizontal" android:gravity="center_vertical" android:paddingLeft="10dp" android:paddingRight="6dp" android:paddingTop="6dp" android:paddingBottom="6dp">
+            <LinearLayout android:id="@+id/skillBox" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:id="@+id/skillLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SKILL OF THE DAY" android:textColor="#FFD6F36B" android:textSize="10sp" android:letterSpacing="0.1" android:textStyle="bold" android:maxLines="1"/>
+                <TextView android:id="@+id/skill" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Walking-pace clutch control" android:textColor="#FFEEF0F2" android:textSize="13sp" android:maxLines="1" android:ellipsize="end"/>
+            </LinearLayout>
+            <TextView android:id="@+id/skillDone" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginLeft="6dp" android:background="@drawable/w_check" android:gravity="center" android:text="✓" android:textColor="#FF14170A" android:textSize="16sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <TextView android:id="@+id/stats" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Range 312 km · 28.4 km/l · last ride 3 days ago" android:textColor="#FFA3A8B0" android:textSize="11sp" android:maxLines="1" android:ellipsize="end"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="34dp" android:layout_marginTop="8dp" android:orientation="horizontal">
+            <TextView android:id="@+id/fuelBtn" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:background="@drawable/w_btn_lime" android:gravity="center" android:text="+ Fuel" android:textColor="#FF14170A" android:textSize="13sp" android:textStyle="bold"/>
+            <FrameLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginLeft="6dp">
+                <TextView android:id="@+id/rideBtn" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_btn" android:gravity="center" android:text="▶ Start ride" android:textColor="#FFEEF0F2" android:textSize="13sp" android:textStyle="bold"/>
+                <Chronometer android:id="@+id/rideChrono" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_btn_red" android:gravity="center" android:textColor="#FFFFD2CC" android:textSize="13sp" android:textStyle="bold" android:visibility="gone"/>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

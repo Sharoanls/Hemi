@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string translatable="false" name="w_small">Hemi · Range</string>
+    <string translatable="false" name="w_medium">Hemi · Dashboard</string>
+    <string translatable="false" name="w_large">Hemi · Ride board</string>
+    <string translatable="false" name="w_small_desc">Fuel left and range, with a quick + Fuel button.</string>
+    <string translatable="false" name="w_medium_desc">Range, mileage, this month, ride streak, + Fuel, ride timer and Navigate.</string>
+    <string translatable="false" name="w_large_desc">Destination photo and weather, dream ladder, skill of the day and quick actions.</string>
+</resources>

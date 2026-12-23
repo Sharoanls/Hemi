@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Opening any socket needs this, loopback included: the UDP link to the dash (192.168.1.x, no internet there)
+         and the TCP link to Android Auto on 127.0.0.1. Only the weather query (on by default, it can be switched off) goes online. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Joining the dash's own Wi-Fi (WifiNetworkSpecifier + ConnectivityManager.requestNetwork) and finding it in
+         the scan results. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <!-- Reading the Wi-Fi list (WifiManager.startScan/getScanResults), to learn the dash's whole name, needs the fine
+         location on every Android, and Android wants the coarse one asked with it; the nearby-devices permission does
+         not open that list (Android's docs, and a test on Android 14), so it was removed. The
+         position itself is read only with the switch "Usar a localização" on (the default), for the theme by the sun, the weather and the info ring. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- The projection's foreground service (ProjectionService): it keeps the CPU (wake lock) and the Wi-Fi (Wi-Fi
+         lock) awake with the screen off. "Connected device" is its type: the dash is one. The notification shows
+         where the projection stands and has the switch-off button; from Android 13 it needs the rider's consent. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The joystick answers and ends calls, behind a switch (on by default; asked on the permissions page, or when switched on again). -->
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- Gemini by the joystick, behind a switch (on by default; asked on the permissions page, or when switched on again). The voice goes
+         to Android Auto from the Bluetooth headset (choosing it needs MODIFY_AUDIO_SETTINGS) or the phone; the
+         projection's service then also has the microphone type, or Android hands it silence in the background. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Android's dialog to leave REau out of battery optimization (the projection with the screen off). -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Reading which Android Auto is installed (its version goes in the diagnostics log). Without this entry
+         Android 11+ answers "no such package" for any app this one does not otherwise see. -->
+    <queries>
+        <package android:name="com.google.android.projection.gearhead" />
+        <!-- The store app and the browser that can show Android Auto's page, when it is not installed (market: first, then https:). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="market" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <!-- The car apps for navigation installed, to name the one Android Auto shows on the dash. -->
+        <intent>
+            <action android:name="androidx.car.app.CarAppService" />
+        </intent>
+        <!-- The phone's text-to-speech engine, for the spoken alerts in the headset (RiderVoice): Android 11+ lets an app bind to it only if it can see it. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <!-- Backups disabled: the app will hold the dash Wi-Fi name and password, which identify one bike. -->
+    <application
+        android:name=".REauApp"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        tools:targetApi="33"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_label"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.REau">
+
+        <!-- The release build can be profiled from the shell (Perfetto, simpleperf, a Macrobenchmark) without being debuggable: the numbers of a
+             debug build, with the detailed log and the recordings on, are not the ones the rider gets. Nothing but `adb shell` can use it. -->
+        <profileable android:shell="true" />
+
+        <!-- The language is changed on the settings: the screen is told and redraws its texts, it is not destroyed and rebuilt (that
+             showed as a flash). A Compose screen reads its strings again on the change. The same for turning the phone: the "Tela do Android
+             Auto" goes full screen on its side (AaFullScreen), and a rebuilt Activity would drop its picture's surface and show it again.
+             The system's light/dark switch (uiMode) is handled too: the theme is the rider's "Tema" (LocalREauNight), never the system's, so there is nothing to redraw, and a
+             rebuilt Activity would end the lock mode and let the proximity lock go (the screen lit in a pocket). The same for the system's text size, the display
+             size (density) and the bold text: changing them in the middle of a lock (the banca of 01/12/2026: "activity stopped" then "manual off reason=left")
+             rebuilt the Activity and ended the mode; the screen reads the new density and font scale by itself and redraws, nothing is rebuilt. -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="locale|layoutDirection|orientation|screenSize|smallestScreenSize|screenLayout|uiMode|fontScale|density|fontWeightAdjustment"
+            android:exported="true">
+        </activity>
+
+        <!-- Hemi: the launcher entry keeps the class name hemi.apk 4.0 had, so an icon already on the home screen goes on working after the update. -->
+        <activity-alias
+            android:name="com.himalayan450.garage.MainActivity"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- A long press on the icon: "Turn on" (QuickStart). -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <!-- Hemi's garage (fuel, rides, routes, skills, the 3D bike) and its home-screen widgets. All of it runs in a process of its own, ":garage": the web
+             view and the 3D model use memory of their own there, and a crash or a freeze of the garage never touches the projection's process on a ride.
+             The two sides talk by two small files and a broadcast (com.reau.app.hemi.HemiLink). -->
+        <activity
+            android:name="com.himalayan450.garage.GarageActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:process=":garage"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.himalayan450.garage.QuickFuelActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:process=":garage"
+            android:taskAffinity=""
+            android:theme="@style/WDialog" />
+        <activity
+            android:name="com.himalayan450.garage.RideDoneActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:process=":garage"
+            android:taskAffinity=""
+            android:theme="@style/WDialog" />
+        <receiver android:name="com.himalayan450.garage.RangeWidget" android:exported="true" android:label="@string/w_small" android:process=":garage">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_small_info" />
+        </receiver>
+        <receiver android:name="com.himalayan450.garage.DashWidget" android:exported="true" android:label="@string/w_medium" android:process=":garage">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_medium_info" />
+        </receiver>
+        <receiver android:name="com.himalayan450.garage.BoardWidget" android:exported="true" android:label="@string/w_large" android:process=":garage">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_large_info" />
+        </receiver>
+        <receiver android:name="com.himalayan450.garage.WidgetActions" android:exported="false" android:process=":garage" />
+        <!-- What the bike's dash said (range, low fuel, a ride that ended): the widgets are drawn again. -->
+        <receiver android:name="com.himalayan450.garage.DashSync" android:exported="false" android:process=":garage" />
+
+        <!-- The Quick Settings tile that opens REau and switches the projection on (QuickStart). -->
+        <service
+            android:name=".service.QuickStartTile"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_reau"
+            android:label="@string/app_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- The daily check for a newer version (UpdateNotice): Android's JobScheduler binds it, so only the system may (BIND_JOB_SERVICE). -->
+        <service
+            android:name=".update.UpdateCheckJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <service
+            android:name=".service.ProjectionService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice|microphone|location" />
+        <!-- The logs zip handed to the app the rider picks in the share sheet. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

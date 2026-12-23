@@ -1,0 +1,186 @@
+package com.reau.app.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.reau.app.R
+import com.reau.app.ui.MainLook.Warning
+import com.reau.app.ui.components.CardAction
+import com.reau.app.ui.components.StatusKind
+import com.reau.app.ui.components.WarningCard
+
+// The main screen's warnings and shortcuts, apart from its frame in MainScreen.kt.
+
+/** One warning above the bridge, with its way out. */
+@Composable
+internal fun Warning(warning: Warning, state: MainUiState, onOpenAndroidAutoSettings: () -> Unit, extras: MainExtras) {
+    val warn = StatusKind.CONNECTING
+    when (warning) {
+        Warning.SERVER_OFF -> ServerWarning(state.androidAutoInstalled, state.aaUpdatedServerOff, onOpenAndroidAutoSettings)
+        Warning.REPAIR -> RepairWarning(state.androidAutoInstalled, onOpenAndroidAutoSettings)
+        Warning.UNRESPONSIVE -> UnresponsiveWarning()
+        Warning.CLOSING_PREVIOUS -> WarningCard(
+            warn, R.drawable.ic_ms_error, stringResource(R.string.warn_closing_previous_title),
+            stringResource(R.string.aa_closing_previous_warning), null, null, tag = "aa_closing_previous_warning",
+        )
+        Warning.NOT_CALLING -> WarningCard(
+            StatusKind.ERROR, R.drawable.ic_ms_error, stringResource(R.string.warn_not_calling_title),
+            stringResource(R.string.aa_not_calling_warning),
+            null, CardAction(aaButtonLabel(state.androidAutoInstalled), "open_aa_settings", onOpenAndroidAutoSettings),
+            tag = "aa_not_calling_warning",
+        )
+        Warning.NO_VIDEO -> WarningCard(
+            StatusKind.ERROR, R.drawable.ic_ms_error, stringResource(R.string.warn_no_video_title),
+            stringResource(R.string.aa_no_video_warning), null, null, tag = "aa_no_video_warning",
+        )
+        Warning.BATTERY_EXEMPTION -> WarningCard(
+            warn, R.drawable.ic_ms_battery_alert, stringResource(R.string.warn_battery_exemption_title), stringResource(R.string.battery_not_exempt),
+            null, CardAction(stringResource(R.string.action_battery_exemption), "ask_battery_exemption", extras.onAskBatteryExemption),
+            tag = "battery_exemption",
+        )
+        Warning.BATTERY_SAVER -> WarningCard(
+            warn, R.drawable.ic_ms_battery_alert, stringResource(R.string.warn_battery_saver_title), stringResource(R.string.battery_saver_on),
+            null, CardAction(stringResource(R.string.action_battery_saver), "open_battery_saver", extras.onOpenBatterySaver),
+            tag = "battery_saver",
+        )
+        Warning.WIFI_OFF -> WarningCard(
+            StatusKind.ERROR, R.drawable.ic_ms_wifi_off, stringResource(R.string.warn_wifi_off_title), stringResource(R.string.wifi_off_warning),
+            null, CardAction(stringResource(R.string.action_wifi_on), "turn_on_wifi", extras.onOpenWifiPanel),
+            tag = "wifi_off_warning",
+        )
+        Warning.DASH_TAKEN -> WarningCard(
+            StatusKind.ERROR, R.drawable.ic_ms_error, stringResource(R.string.warn_taken_title), stringResource(R.string.dash_taken_warning),
+            null, null, tag = "dash_taken_warning",
+        )
+        Warning.VPN -> WarningCard(
+            warn, R.drawable.ic_ms_error, stringResource(R.string.warn_vpn_title), stringResource(R.string.warn_vpn),
+            null, null, tag = "vpn_warning",
+        )
+        Warning.LOCATION_OFF -> WarningCard(
+            warn, R.drawable.ic_ms_error, stringResource(R.string.warn_location_title), stringResource(R.string.warn_location),
+            null, null, tag = "location_warning",
+        )
+        Warning.ALERTS_MUTED, Warning.ALERTS_BLOCKED -> AlertWarning(warning, state.alertRoute, extras.onOpenAlertSettings)
+        Warning.SYSTEM_CLOSED -> SystemClosedWarning(state.systemClosedAtMs, extras)
+        Warning.KEEP_ALIVE_ADVICE -> KeepAliveAdviceWarning(extras)
+        Warning.NAME_NEEDED -> WarningCard(
+            StatusKind.ERROR, R.drawable.ic_ms_error, stringResource(R.string.warn_name_title), stringResource(R.string.dash_name_warning),
+            null, CardAction(stringResource(R.string.action_open_bike_data_short), "name_open_settings", extras.onOpenWifi),
+            tag = "dash_name_warning",
+        )
+    }
+}
+
+/** The card for the alert channel muted or blocked in Android, with the way out: Android's window for the permission, or the page of the app or of the channel. */
+@Composable
+private fun AlertWarning(warning: Warning, route: AlertRoute.Route, onOpenAlertSettings: () -> Unit) {
+    val muted = warning == Warning.ALERTS_MUTED
+    WarningCard(
+        StatusKind.CONNECTING, R.drawable.ic_ms_error,
+        stringResource(if (muted) R.string.warn_alerts_muted_title else R.string.warn_alerts_blocked_title),
+        stringResource(if (muted) R.string.warn_alerts_muted else R.string.warn_alerts_blocked),
+        null, CardAction(stringResource(alertActionLabel(route)), "open_alert_settings", onOpenAlertSettings),
+        tag = if (muted) "alerts_muted_warning" else "alerts_blocked_warning",
+    )
+}
+
+/** "Permitir os avisos" when the button asks for the permission; the settings' words when it opens a page. */
+internal fun alertActionLabel(route: AlertRoute.Route): Int =
+    if (route == AlertRoute.Route.ASK_PERMISSION) R.string.action_allow_alerts else R.string.action_open_alert_settings
+
+/** The guided repair's card: what to tap in Android Auto's own menu after a USB change left its server mute, with the way to its settings. */
+@Composable
+private fun RepairWarning(aaInstalled: Boolean, onOpenAndroidAutoSettings: () -> Unit) {
+    WarningCard(
+        StatusKind.ERROR, R.drawable.ic_ms_error, stringResource(R.string.warn_aa_repair_title), stringResource(R.string.aa_repair_warning),
+        null, CardAction(aaButtonLabel(aaInstalled), "open_aa_settings", onOpenAndroidAutoSettings), tag = "aa_repair_warning",
+    )
+}
+
+/** The "Android Auto does not answer" card: how to restart its server, in Android Auto's own menu. */
+@Composable
+private fun UnresponsiveWarning() {
+    WarningCard(
+        StatusKind.ERROR, R.drawable.ic_ms_error, stringResource(R.string.warn_unresponsive_title),
+        stringResource(R.string.aa_unresponsive_warning), null, null, tag = "aa_unresponsive_warning",
+    )
+}
+
+/** While Android Auto's head unit server is off: how to switch it on by hand, with the way to Android Auto's settings (and, after an update of Android Auto, why it is off). */
+@Composable
+private fun ServerWarning(aaInstalled: Boolean, aaUpdated: Boolean, onOpenAndroidAutoSettings: () -> Unit) {
+    // Without Android Auto the card says so first: its settings button is the way to the store. After an update of Android Auto, it says why the server is off.
+    val missing = if (aaInstalled) null else stringResource(R.string.aa_missing_note)
+    val updated = if (aaUpdated) stringResource(R.string.aa_updated_note) else null
+    val more = listOfNotNull(missing?.let { it to "aa_missing_note" }, updated?.let { it to "aa_updated_note" })
+    WarningCard(
+        StatusKind.ERROR, R.drawable.ic_ms_error, stringResource(R.string.warn_server_title), stringResource(R.string.server_warning),
+        null, CardAction(aaButtonLabel(aaInstalled), "open_aa_settings", onOpenAndroidAutoSettings), tag = "server_warning", more = more,
+    )
+}
+
+/** The six shortcuts, two to a line; the Android Auto screen says why when it cannot open ([say], a Snackbar). */
+@Composable
+internal fun Shortcuts(state: MainUiState, onOpenAndroidAutoSettings: () -> Unit, onOpenSettings: () -> Unit, extras: MainExtras, say: (String) -> Unit) {
+    val unavailable = MainLook.screenUnavailable(state.projection)?.let { stringResource(it) }
+    val screenTitle = stringResource(R.string.tile_aa_screen)
+    val permissions = if (state.permissionsMissing == 0) {
+        stringResource(R.string.tile_permissions_all)
+    } else {
+        pluralStringResource(R.plurals.tile_permissions_missing, state.permissionsMissing, state.permissionsMissing)
+    }
+    val wifi = SsidMask.of(state.dashName).ifEmpty { stringResource(R.string.tile_wifi_none) }
+    val aaSub = stringResource(if (state.androidAutoInstalled) R.string.tile_aa_sub else R.string.tile_aa_sub_missing)
+    val weather = weatherSub(state.weatherOn)
+    val titles = listOf(
+        screenTitle, stringResource(R.string.tile_wifi), stringResource(R.string.tile_aa), stringResource(R.string.action_settings),
+        stringResource(R.string.tile_permissions), stringResource(R.string.tile_data), stringResource(R.string.tile_weather),
+    )
+    val subtitles = listOf(
+        stringResource(R.string.tile_aa_screen_sub), unavailable ?: "", wifi, aaSub, stringResource(R.string.tile_settings_sub), permissions,
+        stringResource(R.string.tile_data_sub), weather,
+    )
+    // Two to a line while the longest word, measured as the tiles draw it, fits in a tile's room; else one to a line, so no word is broken in the middle.
+    BoxWithConstraints {
+        val density = LocalDensity.current
+        val single = MainLook.tilesInOneColumn(
+            ShortcutWords.longestPx(titles, subtitles), (MainLook.twoColumnTextDp(maxWidth.value) * density.density).toInt(),
+        )
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            ShortcutRows(single, extras, say, onOpenAndroidAutoSettings, onOpenSettings, unavailable, screenTitle, permissions, wifi, aaSub, weather)
+        }
+    }
+}
+
+/** What the weather shortcut says under its name: off, or the temperature and the condition now, in the units the dash says. */
+@Composable
+private fun weatherSub(on: Boolean): String {
+    if (!on) return stringResource(R.string.tile_weather_off)
+    val kept by com.reau.app.weather.WeatherKeeper.snapshot.collectAsStateWithLifecycle()
+    val dash by com.reau.app.dash.DashReadings.settings.collectAsStateWithLifecycle()
+    val why by com.reau.app.weather.WeatherKeeper.why.collectAsStateWithLifecycle()
+    // No fresh weather: say why in a few words, the same reason the weather screen gives, instead of "fetching" forever.
+    val now = kept?.forecast?.current ?: return stringResource(
+        when (why) {
+            com.reau.app.weather.WeatherKeeper.Why.NO_PLACE -> R.string.tile_weather_no_place
+            com.reau.app.weather.WeatherKeeper.Why.NO_NETWORK -> R.string.tile_weather_no_network
+            com.reau.app.weather.WeatherKeeper.Why.FAILED -> R.string.tile_weather_failed
+            com.reau.app.weather.WeatherKeeper.Why.NONE -> R.string.tile_weather_waiting
+        },
+    )
+    return "${com.reau.app.weather.WeatherUnits.of(dash).temp(now.temperatureC)} · ${conditionName(now.weatherCode)}"
+}
+
+/** The label of the Android Auto button: its settings when it is installed, else the way to get it. */
+@Composable
+private fun aaButtonLabel(installed: Boolean): String =
+    stringResource(if (installed) R.string.action_open_aa_settings else R.string.action_get_aa)

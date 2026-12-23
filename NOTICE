@@ -1,0 +1,499 @@
+Hemi
+========
+
+Hemi is a MODIFIED VERSION of REau 0.4.1 (commit 4b358f4 of
+https://github.com/Murkiriel/reau), changed in December 2026 by Sharoan Luke
+Shibu (https://github.com/Sharoanls). Copyright (C) 2026 REau's author for REau;
+Copyright (C) 2026 Sharoan Luke Shibu for what Hemi adds. Like REau, the whole of
+it is free software under the GNU Affero General Public License, version 3 (see
+the LICENSE file), WITHOUT ANY WARRANTY. REau's author did not make Hemi, does
+not endorse it and is not responsible for it.
+
+What Hemi changes, and where:
+  - The name, the icon, the package (com.himalayan450.garage), the colours, the
+    fonts and the main screen: ui/theme/, ui/MainScreen.kt, ui/components/, res/.
+  - com/reau/app/hemi/ (new): the dial, the garage on the main screen, the file
+    the two halves share, and the face the dash shows while it waits for Android
+    Auto's first picture (REau sends black), drawn by video/DashCompositor.kt on
+    the frames REau was already sending.
+  - com/himalayan450/garage/ and assets/www/ (new): the garage (fuel, rides,
+    routes, skills, the 3D motorcycle) and its home-screen widgets, in a process
+    of their own.
+  - The check for a new version compares the REau that Hemi is built on.
+  The dash's protocol, the video, the Wi-Fi and Android Auto's receiver are
+  REau's, not changed. The texts of the interface say Hemi where they said REau;
+  the terms of use are REau's own.
+
+three.js (MIT License)
+  Copyright (c) 2010-2026 three.js authors. https://github.com/mrdoob/three.js
+  Bundled in assets/www/js/bike3d.js, which draws the garage's 3D motorcycle (the
+  motorcycle itself is Hemi's own code). Text in licenses/three.js-MIT.txt.
+
+The photographs in assets/www/img come from Wikimedia Commons, each under the
+licence its author gave it: the garage credits every one of them beside the photo
+or in its credits.
+
+What follows is REau's own notice, which goes on applying to the code Hemi keeps.
+
+REau
+========
+
+Copyright (C) 2026 the REau author.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3. See the LICENSE file for the full text.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+--------------------------------------------------------------------------------
+Why AGPL-3.0
+--------------------------------------------------------------------------------
+
+REau's Android Auto receiver is derived from AGPLv3-licensed code (see
+"Incorporated code" below). Under the terms of that license, the combined work
+is distributed under the AGPL-3.0. Anyone who redistributes REau (or runs a
+modified version as a network-accessible service) must make the complete
+corresponding source available under the same license and preserve the
+copyright and attribution notices in this file and in the source files.
+
+--------------------------------------------------------------------------------
+Incorporated code
+--------------------------------------------------------------------------------
+
+Each file copied from a third-party project keeps the origin header it came
+with, or carries one naming the project, the license, the path and the commit it
+was copied from. The code that comes from EstrelaAustral is listed in the single
+notice below instead of a header in each file.
+
+EstrelaAustral (Apache License 2.0)
+  Copyright 2026 Murkiriel, on a base from NorthStar
+  (Copyright 2026 Aditya Dasika, Apache License 2.0).
+  https://github.com/Murkiriel/EstrelaAustral (a private repository: the
+  address does not open for anyone but its owner)
+  Parts of REau are copied or adapted from EstrelaAustral: the build setup (the
+  Gradle version catalog entries, the detekt tasks and config/detekt/detekt.yml),
+  the ride log (data/RideDiagnostics.kt), the dash link (the
+  packet layer, commands and button events in dash/protocol/, the authentication,
+  sockets, session, telemetry events, Wi-Fi and the Wi-Fi suggestion in dash/,
+  util/Dbg.kt, util/DiagnosticsExport.kt), the
+  encrypted preferences (data/KeystoreBackedPrefs.kt), the dash video rules and
+  encoder (dash/video/), the stream pacing rules (stream/DashLogic.kt,
+  dash/DashConfig.kt), the
+  foreground service pattern (service/ProjectionService.kt and its locks and
+  notification), the maneuver glyphs (dash/nav/DashManeuverGlyphs.kt,
+  dash/nav/ManeuverType.kt), the weather (weather/ and its screen,
+  ui/WeatherScreen.kt) and the tests
+  of those parts, including the fake dash used by the instrumented tests. Each
+  copied file is changed only in its package name unless REau's own history says
+  otherwise. EstrelaAustral's own files carry portions that come from other
+  projects (NorthStar, better-dash, recon-dash and open-dash, each with its own
+  entry below); they come into REau with those files.
+
+OpenCfMoto (GNU Affero General Public License v3.0)
+  Copyright (C) 2026 Alexandru <https://alexandru.rocks> and the OpenCfMoto
+  contributors. https://github.com/zanderp/open-cfmoto
+  - Android Auto margins: the rule in video/AaMargins.kt (AaMargins.forAspect)
+    is adapted from app/src/main/java/dev/zanderp/opencfmoto/BikeProfile.kt,
+    commit 0abbe2a. It takes the coded frame's size as two numbers instead of
+    OpenCfMoto's AaVideoSpec; contentRect and the tests (AaMarginsTest) are
+    new. DashGlass.kt and FrameFit.kt are new code.
+  - Compositor: video/CompositorGl.kt and video/DashCompositor.kt are derived
+    from app/src/main/java/dev/zanderp/opencfmoto/AaCompositor.kt, commit
+    0abbe2a. Kept: the dedicated GL thread, the EGL setup, the
+    SurfaceTexture input that exists before any output, the shader program
+    and the idea of repeating the last picture when Android Auto goes quiet.
+    Changed: free source and destination rectangles instead of fit modes, a
+    clock of its own instead of drawing when a frame arrives, the video clock
+    as presentation time, black before the first picture; the phone preview,
+    the touch mapping, the mirror path and the app dependencies are cut. Each
+    file's header lists this. video/CompositorMath.kt and the tests
+    (CompositorMathTest, DashCompositorTest, with TestPattern and
+    H264TestDecoder) are new.
+  - Android Auto Projection receiver, message layer (package aa/), copied from
+    app/src/main/java/dev/zanderp/opencfmoto/aa/, commit 0abbe2a: the
+    generated protobuf classes (aa/proto/Common, Control, Input, Media,
+    MediaPlayback, NavigationStatus, Sensors, Wireless), AapMessage.kt,
+    AapMessageIncoming.kt, AapMessageHandler.kt, Messages.kt, MsgType.kt,
+    Channel.kt, ByteArrayWithLimit.kt, Utils.java, MediaAck.kt,
+    VideoFocusEvent.kt, DrivingStatusEvent.kt, NightModeEvent.kt, AaLog.kt,
+    AapSsl.kt and AccessoryConnection.kt. Only the Java package differs,
+    except AaLog.kt (logcat tag, comments, a Locale for String.format). The
+    tests (AapMessageTest, AapProtocolTablesTest) are new.
+  - Android Auto Projection receiver, transport (package aa/), copied from
+    the same folder and commit: AapSslContext.kt, SingleKeyKeyManager.kt,
+    NoCheckTrustManager.kt, ConscryptInitializer.kt, AapRead.kt,
+    AapReadSingleMessage.kt, AapReadMultipleMessages.kt,
+    SocketAccessoryConnection.kt and AapTransport.kt. AapTransport no longer
+    builds the video path or the message handler (its session's builder passes
+    the handler to startReading) and has no microphone hook; AapRead's
+    factory takes the handler; each file's header lists its changes.
+  - Android Auto Projection receiver, control (package aa/), from the same
+    folder and commit: AapControl.kt and AapMessageHandlerType.kt, copied.
+    AapControl no longer calls OpenCfMoto's AaVideoBridge, answers a
+    microphone request itself (as a microphone that did not open) and builds
+    the service discovery response from an AaConfig; AapMessageHandlerType is
+    given the video path as a function. aa/ServiceDiscoveryResponse.kt is
+    rewritten here after OpenCfMoto's file of the same name (which services
+    are made of which messages, and its findings about the audio sink and the
+    microphone); its header says what it keeps. aa/AaConfig.kt and the tests
+    (ServiceDiscoveryResponseTest, AapControlTest) are new.
+  - Android Auto Projection receiver, video (package aa/), from the same
+    folder and commit: VideoDecoder.kt, copied. Its stall watchdog's rule is
+    now aa/DecoderStallWatch.kt (new): the wait is measured from the first
+    unanswered input after an output or a pause instead of from the last
+    picture, input the phone offered counts whether or not the codec took it,
+    and the watchdog begins when a decoder opens instead of with its first
+    picture; the test for a hardware codec by name, for Android below 10, is
+    cut. aa/AapVideo.kt is rewritten here after OpenCfMoto's file of the same
+    name (the reassembly buffer, the two payload offsets, the start-code
+    test, the 1 s spacing of keyframe requests) and open-headunit's (below);
+    its header says what it keeps. aa/AaVideoSink.kt and the tests
+    (AapVideoTest, DecoderStallWatchTest, VideoDecoderTest, AaVideoSinkTest,
+    with TestH264Source) are new.
+  - Android Auto Projection receiver, the link (package aa/): aa/AaReceiver.kt
+    is written here after OpenCfMoto's file of the same name (same folder and
+    commit). Kept: dialling out to Android Auto's head unit server on
+    127.0.0.1:5277 with an 800 ms connect timeout and 2 s between dials, one
+    session at a time, and the order of a session (handshake, decoder
+    surface, read loop). Not here: the NSD registration, the 20-dial limit,
+    BikeWifi's process-wide network bind, AaVideoBridge, the input sinks and
+    the night timer (day and night are given to the receiver by the service,
+    AaReceiver.setNight); the microphone has its own files, below. The
+    listening socket on 127.0.0.1 for Android Auto 17.3 and older (in
+    AaReceiver) and the ask that makes Android Auto dial it (aa/AaCallsIn.kt)
+    are written for REau after reading OpenCfMoto's AaSelfMode; nothing of its
+    code is copied. The link states and the tests
+    (AaReceiverTest, AaReceiverNightTest) are new.
+  - Android Auto Projection receiver, input and microphone (package aa/ and
+    phone/): aa/AaInput.kt is copied from the same folder and commit (one finger
+    from the phone's screen instead of multi-touch; the key codes live in
+    ServiceDiscoveryResponse). aa/AaMicrophone.kt and phone/PhoneVoice.kt are
+    written here after OpenCfMoto's aa/AaMicrophone.kt (same commit): the
+    request/answer order, 20 ms chunks of 16 kHz mono PCM and the media data
+    message are kept; the capture sits behind VoiceSource and prefers the
+    Bluetooth headset. Each file's header says what it keeps and changes.
+  - Thermal ceiling: stream/ThermalCeiling.kt is written here after
+    AdaptivePolicy.thermalFpsCap in
+    app/src/main/java/dev/zanderp/opencfmoto/AdaptiveVideoController.kt,
+    commit 0abbe2a. Kept: four steps by the phone's thermal status, never
+    above the base. Changed: the steps are fractions of the rider's ceiling
+    (3/4, 5/8, 1/2) instead of OpenCfMoto's absolute rates; its header says
+    so. ThermalCeilingTest is new.
+  - res/raw/aa_cert and res/raw/aa_privkey, copied byte for byte from
+    app/src/main/res/raw/ at the same commit: the head-unit certificate and
+    key ("Google-Android-Reference") that open Android Auto receivers present
+    in the TLS handshake. They are not this project's and not OpenCfMoto's
+    work; they come down the headunit lineage.
+  - The tests (AapReadTest, AapSslHandshakeTest, AapTransportTest) and the
+    fake Android Auto peer they run against (src/sharedTest:
+    FakeAndroidAutoPeer, TestCertificate, with FakeAndroidAutoPeerTest) are
+    new.
+
+open-headunit (GNU Affero General Public License v3.0)
+  Copyright andreknieriem and contributors (as REau's Credits screen names the
+  holder). https://github.com/andreknieriem/open-headunit, the continuation of
+  headunit-revived, by the same lineage of authors and contributors.
+  - aa/HandshakeMessagePolicy.kt with HandshakeMessagePolicyTest, copied from
+    app/src/main/java/com/andrerinas/openheadunit/aap/ and its test folder,
+    commit 93c065dd; only the package differs.
+  - The fix that policy belongs to (open-headunit commit 489df5de, "keep a
+    retried version request's late answers out of TLS") is applied to the
+    copied aa/AapSslContext.kt and aa/AapTransport.kt; their headers say so.
+  - The version request goes once over the socket (open-headunit commit 68c2bbb5,
+    "send one version request over TCP"): REau took the value, not the code
+    (AaConfig.VERSION_REQUESTS = 1; open-headunit keeps three for USB, which REau
+    does not have).
+  - aa/VideoFragmentAssembler.kt with VideoFragmentAssemblerTest and
+    aa/VideoRecoveryPolicy.kt with VideoRecoveryPolicyTest, copied from
+    app/src/main/java/com/andrerinas/openheadunit/decoder/video/ and its test
+    folder, commit 93c065dd; only the package differs. aa/AapVideo.kt lets
+    the assembler decide what to do with each video message, as
+    open-headunit's aap/AapVideo.kt does (same commit); open-headunit's frame
+    pool, video thread and periodic anomaly report are not here.
+  - aa/AapFragments.kt and aa/AapCards.kt follow open-headunit's
+    aap/AapMediaPlayback.kt (same commit) for the piece flags and the
+    metadata message, and aa/AaVideoPipe.kt takes the idea of its
+    VideoDecoder.kt (a bounded queue of copied frames and a feeding thread).
+    Nothing of their code is copied.
+  - aa/AndroidAuto.kt (new) opens Android Auto's settings the way
+    connection/self/SelfLauncherManager.kt (openAaSettings, same commit)
+    does: the settings activity's name and the fallback to the system's page
+    of the app.
+
+headunit-revived (GNU Affero General Public License v3.0)
+  OpenCfMoto's receiver, and so the package aa/ above, is ported from
+  headunit-revived: https://github.com/andreknieriem/headunit-revived
+  Original work Copyright (C) 2011-2015 Michael A. Reid (the original
+  "headunit", https://github.com/mikereidis/headunit) and the authors of
+  "headunit-revived" (andreknieriem; the project is now called open-headunit,
+  https://github.com/andreknieriem/open-headunit, and the old address
+  redirects to it), and their respective contributors. All of them license it
+  under the AGPL-3.0. ("headunit-reloaded" is a separate, closed-source
+  product that shares an origin with the line above; no code of it is here.)
+  The copied files keep the
+  "Ported from headunit-revived (AGPLv3)" headers they came with.
+  The protobuf classes in aa/proto/ are generated code. Their .proto sources
+  are in app/src/main/proto/ (common, control, input, media, playback,
+  navigation, sensors and wireless), so that the classes' preferred form for
+  modification is in this repository. They are rebuilt from the descriptors
+  embedded in the classes, not copied: protoc compiles each of them back to the
+  descriptor the class carries. The original .proto files, with their comments,
+  are headunit-revived's (proto package
+  com.andrerinas.headunitrevived.aap.protocol.proto); they did not come with
+  OpenCfMoto's copy of the classes and are not here. Each file's header says so.
+  REau's build does not run protoc.
+
+MOTO-HUB (GNU Affero General Public License v3.0 only)
+  Copyright (C) 2026 Vincenzo Buonomano and the MOTO-HUB contributors.
+  https://github.com/vincenzobpt/MOTO-HUB
+  - Navigation status channel: aa/AapNavigationStatus.kt (the class
+    AapControlNavigation) and aa/NavGuidance.kt (its Snapshot) are copied from
+    apps/android/app/src/main/java/io/motohub/android/aa/AapNavigationStatus.kt,
+    commit 725a541 (the file first appeared in MOTO-HUB in commit 11546d2 and has
+    not changed since 7a0df32, which gave it its header; MOTO-HUB rewrote its
+    history on 2026-08-08, so these are the addresses of today), which itself
+    follows headunit-revived's aap/AapNavigation.kt. Changes: package; the guidance goes to a function
+    given to the class instead of MOTO-HUB's process-wide object; detekt
+    suppressions. The navigation status service in aa/ServiceDiscoveryResponse.kt
+    (channel 10, image codes only, one update a second) follows MOTO-HUB's
+    ServiceDiscoveryResponse.kt at the same commit. AapControlNavigationTest
+    (written after the code), AaManeuvers and their tests are new.
+
+NorthStar (Apache License 2.0)
+  Copyright 2026 Aditya Dasika. https://github.com/adityadasika21/NorthStar
+  An implementation of the dash protocol that builds on better-dash (below, which
+  is the older of the two) and on which EstrelaAustral was built. Its repository
+  is archived and its source was removed on 2026-07-08 (commit f33f183, by its
+  author), so the license text no longer shows there. It still shows, with the
+  project's own NOTICE, in commit a3dd019 (2026-06-23, Aditya Dasika, "adopt
+  Apache-2.0, add NOTICE"; before it the project was under the MIT license) and in
+  the last state before the removal, commit 478d3d3 (2026-07-06, "save"). Both
+  are in forks made before the removal, for example NaRaK-AK47/NorthStar (branch
+  pre-removal), where they were checked on 2026-11-18. Both licenses are
+  permissive and combine with the AGPL-3.0. It reaches REau through the
+  EstrelaAustral files listed above, which carry the same Apache-2.0 notice.
+
+better-dash (Apache License 2.0)
+  Copyright norbertFeron. https://github.com/OpenMotoDash/better-dash (the
+  repository moved there from github.com/norbertFeron/better-dash, which redirects).
+  Two kinds of use, both marked in the files. As a reference: the K1G packet
+  layouts (dash/protocol/K1GPacket.kt, DashCommands.kt) are interoperability
+  facts that were cross-checked against it and against traffic observed on a
+  real dash, and the video rules in dash/video/NalProcessor.kt and
+  RtpPacketizer.kt are written from its analysis, as their headers say. As a
+  source for ported logic:
+  the authentication state machine (dash/DashAuth.kt, "ported from better-dash
+  AuthState"), the active-navigation packet builder (dash/protocol/DashCommands.kt,
+  "ported from better-dash build_active_nav_packet"), and the order of a dash
+  session and the layout of its sockets (dash/DashSession.kt, dash/DashSocket.kt,
+  which follow it). Those portions are marked "ported" or "matching" in the
+  file headers; they are derived work and this notice is their attribution.
+  Facts read from it, as the comments of the files say, with no code copied:
+  the captured route card with its arrival pin that the dash needs to pass its
+  joystick on in the map mode (dash/DashIdleCard.kt), and how it reads the map
+  mode's side presses and the down press (aa/JoystickMap.kt; the down press,
+  0x15, was confirmed on the bike on 28/10/2026).
+
+TripperDashPlusPlus (PolyForm Noncommercial License 1.0.0): dash maneuver glyph bytes
+  Copyright 2026 Martin Kolací (@kolaCZek), as that project's license text states
+  its Required Notice. https://github.com/kolaCZek/TripperDashPlusPlus
+  Which byte the dash's navigation bubble turns into which arrow
+  (dash/nav/DashManeuverGlyphs.kt) is read from the glyph scan that project
+  published (its docs/maneuver-glyphs: every byte 0x00..0xFF sent to a real K1G
+  dash and photographed by its author). The table came into REau with the
+  EstrelaAustral file named above. REau uses only the observed facts (byte ->
+  drawing), written in its own words and code: no code, text or images of that
+  project are in the repository or in the APK, and nothing of it is distributed
+  with REau. Its license does not allow commercial use and does not combine with
+  the AGPL-3.0, which is why nothing but facts is taken from it.
+
+recon-dash (GNU Affero General Public License v3.0)
+  https://github.com/MinotaurG/recon-dash (MinotaurG is the owner's name on
+  GitHub; the repository carries no copyright line besides the license text).
+  That address no longer opens (checked 2026-11-18). The same project, with its
+  commits signed MinotaurG (84, the last one 625bd14 of 2026-09-26), is now at
+  https://github.com/dubey44/recon-dash, still under the AGPL-3.0.
+  No file of REau was found to be copied from it: compared with it, every line
+  of REau's dash/ that it shares is also in NorthStar's code, which is where it
+  comes from (checked 2026-11-03). Two things were taken from it, through the
+  EstrelaAustral files above, whose notice records them as ports; the files have
+  no header of their own for it:
+  - The idea of stopping the sends when the network drops, and the numbers behind
+    it (its DashSocket.kt counts "34k+ RTP + 5k+ TX ENETUNREACH" in one ride).
+    dash/DashSocket.kt does it its own way (it stops after five failed sends in
+    a row and probes every twentieth); recon-dash gates the sends with a link
+    flag. No code is taken.
+  - The shape of the record of one telemetry packet from the dash
+    (dash/protocol/TelemetryEvent.kt follows its TelemetryPacket: time, type,
+    sub, raw bytes, decrypted bytes). The code that reads the packets is
+    NorthStar's.
+  Its dash/ folder is itself derived from OpenDash (its docs say so) and has no
+  NOTICE of its own; the OpenDash entry below says what REau has from there.
+  REau is AGPL-3.0 as well.
+
+open-dash (Apache License 2.0)
+  Copyright 2026 Subtle Sayak and contributors. https://github.com/subtlesayak/open-dash
+  The project says it descends from NorthStar and better-dash (both above). It
+  comes to REau through the EstrelaAustral files above, from versions published
+  before the project's source baseline of 2026-09-21 (commit a55fa90), which no
+  longer carries the dash pairing, authentication, projection and streaming code,
+  nor the files named below. Where each part can be read today (checked
+  2026-11-18, every copy under the Apache License 2.0, with the project's own
+  LICENSE and NOTICE in the same tree):
+  - dash/DashWifiManager.kt: OpenMotoDash/open-dash, commit 4208ff5 (2026-06-28,
+    author subtlesayak, https://github.com/OpenMotoDash/open-dash), file
+    app/src/main/java/com/example/opendash/dash/DashWifiManager.kt, lines 258 to
+    312. The functions first appear in commit e39712f (2026-06-26, subtlesayak,
+    "Release v1.3.1 currency and ColorOS fixes"). What REau adapted from there:
+    the search for the dash network the system has already joined and the reading
+    of its SSID (findAlreadyConnectedDashNetwork, readActiveWifiSsid, the
+    exact-name-or-prefix match and the masking of the SSID in logs), and the
+    fallback that looks for it again, for Android 11 and earlier
+    (startAndroid11SsidPolling). Changed: the rules are functions that take their
+    values, and the requests are checked before the fallback acts.
+  - The exit sequence of the dash: dash/protocol/DashCommands.kt (exitBack,
+    exitProjectionIdle, exitSessionBoundary) and its use in dash/DashSession.kt.
+    It is not in subtlesayak/open-dash, neither today nor in its last commits
+    before the cleanup (63c4e3f, 2026-07-09). It first appears in
+    commit a0bc1a0 (2026-07-19, author Kapil Jhajhria, who kept a version of the
+    project under his own name; "add full exit sequence for cleaner
+    disconnection"), which is in
+    Rishabh2134/open-dash (https://github.com/Rishabh2134/open-dash, branch main,
+    a copy of that author's history): DashCommands.kt lines 112 to 114
+    (navExit, sessionBoundary) and DashSession.kt lines 173 to 176. The commit
+    also adds docs/NORTHSTAR-COMPARISON.md, which describes the same three
+    packets and says it took them from NorthStar's capture notes (capture.md of
+    commit 478d3d3 above, the section on the exit of the navigation). The
+    packets are bytes of the dash protocol; the functions are REau's own.
+  The fork this notice used to cite (kapiljhajhria/open-dash, Kapil Jhajhria's own
+  repository) is no longer online (checked 2026-11-18); Rishabh2134/open-dash
+  holds its commits.
+  What OpenDash and REau both have of the packet layer, the authentication, the
+  sockets, the video and the session comes from NorthStar, not from OpenDash.
+  The license and the holder are recorded as the project's own NOTICE states
+  them: "Copyright 2026 Subtle Sayak and contributors".
+
+HeadQLink (GNU Affero General Public License v3.0)
+  https://github.com/ryazrm/headqlink_devel (GitHub user ryazrm; checked
+  2026-10-30). A fork of open-headunit (above) that brings Android Auto to a
+  car's screen (the Leapmotor C10, over the car's own mirroring link). It names
+  no copyright holder of its own: its COPYRIGHT file is Michael A. Reid's and its
+  notices are open-headunit's, and its commits are mostly open-headunit's
+  authors'. The app's Credits screen lists it with those holders.
+  What REau took is one value and an order, and no code: the 1.5 s between
+  "stop" and "start" when Android Auto's head unit server is restarted
+  (aa/ServerMenuRun.kt, RESTART_PAUSE_MS; HeadQLink's
+  AaServerStarter.restartAndWait does stop, 1.5 s, start).
+
+aa-proxy-rs (GNU General Public License v2.0)
+  Copyright Mariusz Białończyk (as the project's Cargo.toml names the author).
+  https://github.com/aa-proxy/aa-proxy-rs (the repository moved there from
+  github.com/manio/aa-proxy-rs, which redirects)
+  Protocol facts read from its src/protos/protos.proto, no code copied: the
+  layout of the PhoneStatus message (calls = 1; phone_state = 1,
+  caller_number = 3, caller_id = 4), its call states (IN_CALL 1, ON_HOLD 2,
+  CONFERENCED 5, MUTED 6), the numbers of the media playback metadata (32771)
+  and phone status (32769) messages (aa/AapCards.kt), and the observation that
+  Android Auto holds some features back for the protocol version the head unit
+  asks for (aa/Messages.kt). The code that reads them is REau's own. Nothing of
+  aa-proxy-rs is in the APK; its GPL-2.0 is why no code is taken from it, as
+  that license does not combine with the AGPL-3.0.
+
+The full text of the Apache License 2.0, which applies to the entries above that
+name it, is in licenses/Apache-2.0.txt. The OFL texts are in licenses/fonts/.
+
+Gradle Wrapper (Apache License 2.0)
+  gradlew, gradlew.bat and gradle/wrapper/ are the Gradle project's wrapper
+  scripts and bootstrap jar, unmodified.
+
+Fonts (SIL Open Font License 1.1)
+  app/src/main/res/font/ holds static instances of Google Fonts' variable
+  files (github.com/google/fonts, ofl/), made with fontTools' instancer for
+  the redesign; the outlines are unchanged and each file keeps
+  its copyright and licence in its own name table. The license texts are in
+  licenses/fonts/.
+  - Big Shoulders Display (Copyright 2019 The Big Shoulders Project Authors;
+    https://github.com/xotypeco/big_shoulders): big_shoulders_700.ttf and
+    big_shoulders_900.ttf, and the files of assets/www/fonts.
+  - Geist (Copyright 2024 The Geist Project Authors;
+    https://github.com/vercel/geist-font): geist_400/500/600/700.ttf, and the
+    files of assets/www/fonts.
+  - JetBrains Mono (Copyright 2020 The JetBrains Mono Project Authors;
+    https://github.com/JetBrains/JetBrainsMono): jetbrains_mono_400/500.ttf.
+  The project addresses are the ones REau's Credits screen links; the files
+  themselves come from Google Fonts, as said above.
+
+Material Symbols (Apache License 2.0)
+  Copyright Google LLC. https://github.com/google/material-design-icons
+  app/src/main/res/drawable/ic_ms_*.xml are the interface icons of the
+  redesign: the Rounded style's SVGs (symbols/web/<name>/
+  materialsymbolsrounded/<name>_24px.svg, FILL 0, weight 400; the power icon
+  at weight 500, opsz 40), turned into Android vector drawables with the same
+  path data. Two exceptions: ic_ms_dns.xml is the "dns" glyph of Google's
+  Material Icons set (also Apache License 2.0), and ic_ms_weather.xml is REau's
+  own drawing, as is ic_stat_reau.xml (the notification silhouette). The license
+  text is in licenses/icons/.
+
+Kotlin and kotlinx.coroutines (Apache License 2.0)
+  Copyright JetBrains s.r.o. and the Kotlin Programming Language contributors.
+  https://github.com/JetBrains/kotlin and https://github.com/Kotlin/kotlinx.coroutines
+  The Kotlin standard library and the coroutines library (the latter pulled in by
+  Jetpack Compose) are compiled into the APK, unmodified.
+
+Jetpack Compose, AndroidX and Material 3 (Apache License 2.0)
+  Copyright The Android Open Source Project. https://developer.android.com/jetpack
+  The AndroidX libraries (core, lifecycle, activity, Compose UI and Compose
+  Material 3, versions fixed by the Compose BOM) are compiled into the APK,
+  unmodified. The license text is in licenses/Apache-2.0.txt.
+
+Protocol Buffers, protobuf-java (BSD 3-Clause License)
+  Copyright 2008 Google Inc. All rights reserved.
+  https://github.com/protocolbuffers/protobuf
+  The Java runtime is compiled into the APK, unmodified, to read and write the
+  Android Auto messages. The license text is in licenses/protobuf-BSD-3-Clause.txt.
+
+Conscrypt (Apache License 2.0)
+  Copyright 2013 The Android Open Source Project. https://github.com/google/conscrypt
+  The TLS provider that the Android Auto handshake needs; the library is compiled
+  into the APK, unmodified, together with the BoringSSL code it bundles. The
+  library's own NOTICE is in licenses/Conscrypt-NOTICE.txt and BoringSSL's own
+  license file, in licenses/BoringSSL-LICENSE.txt (Apache License 2.0; BoringSSL
+  began as a fork of OpenSSL).
+
+JMuxer (MIT License)
+  Copyright (c) 2018 Samir Das. https://github.com/webstream-labs/jmuxer (the
+  repository moved there from github.com/samirkumardas/jmuxer, which redirects).
+  app/src/main/assets/web/jmuxer.min.js is the library's own minified build
+  (byte for byte the dist/jmuxer.min.js of the npm versions 2.1.1, 2.1.2 and
+  2.1.3, checked 2026-10-30; 2.1.4 differs),
+  unmodified, put inside the page that the web server (package web)
+  gives to the browsers: it turns the H.264 stream into video the
+  browser plays. The licence text travels beside it, in
+  app/src/main/assets/web/jmuxer.LICENSE, and so inside the APK.
+
+NOAA solar position equations (public domain)
+  NOAA Global Monitoring Laboratory. https://gml.noaa.gov/grad/solcalc/azel.html
+  data/SolarClock.kt is REau's own code, written from the equations the NOAA
+  Global Monitoring Laboratory publishes for its solar calculator (the script of
+  the page above holds them). The equations are published for anyone's use; no
+  third-party code is in the file.
+
+Open-Meteo (data under Creative Commons Attribution 4.0)
+  Weather data by Open-Meteo.com (https://open-meteo.com), licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). The forecast and the air quality
+  are read from the free API, for non-commercial use, by weather/WeatherKeeper.kt;
+  the values are formatted and converted to the units shown, nothing more.
+
+--------------------------------------------------------------------------------
+Trademarks
+--------------------------------------------------------------------------------
+
+REau works with the Tripper Dash. It is an independent project, not affiliated
+with, endorsed by or supported by Royal Enfield. Royal Enfield and Tripper may
+be trademarks of their respective owners; Android, Android Auto and Waze are
+trademarks of Google LLC, which is not affiliated with REau either. Other names,
+such as Android Auto, Google, Waze, Spotify, WhatsApp, Telegram, Signal, Gemini
+and Meta, belong to their respective owners.

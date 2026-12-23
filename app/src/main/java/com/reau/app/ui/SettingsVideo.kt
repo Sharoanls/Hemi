@@ -1,0 +1,50 @@
+package com.reau.app.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.reau.app.R
+import com.reau.app.settings.REauSettings
+import com.reau.app.ui.components.Info
+import com.reau.app.ui.components.LockedRow
+
+// The stream's rate, bitrate, picture, mode and keyframe are fixed, in two profiles: the rows of the video group of SettingsScreen.kt are only shown, none is a choice
+// (the pace is [VideoPaceChoice]'s). The first three used to be choices of a debug build.
+
+/** The two video profiles by name and one short line each, and nothing else: the line carries the profile's bitrate, no other number. */
+@Composable
+internal fun ProfileNameRow(titleRes: Int, subRes: Int, tag: String) {
+    LockedRow(stringResource(titleRes), stringResource(R.string.profile_fixed), tag, sub = stringResource(subRes))
+}
+
+/**
+ * The stream's rate control, locked and always in sight at the end of the video group (the owner's decision of 02/12/2026; it was behind a "Detalhes" row that is gone, with a
+ * line of the pace, the bitrate and the picture of each profile that is gone too: the subtitles of the two profiles say the bitrates). The dash showed why the values are
+ * not choices (it does not stretch a smaller picture, it freezes when the size changes with the video running, it ignores the buttons at 12 fps and flickers the reserve icon at 8).
+ */
+@Composable
+internal fun BitrateModeRow() {
+    LockedRow(stringResource(R.string.bitrate_mode_title), stringResource(R.string.bitrate_cbr), "bitrate_mode")
+}
+
+/** The keyframe's interval of the settings (1 s), locked and in sight, after [BitrateModeRow]. */
+@Composable
+internal fun KeyframeRow(s: REauSettings) {
+    LockedRow(stringResource(R.string.keyframe_title), "${s.keyframeSec} s", "keyframe")
+}
+
+/**
+ * Fixed (REauSettings.sanitized): the profile by maneuver and the profile by speed are always on and, when they
+ * disagree, the pessimistic one (profile B, the reduced) wins (fixed too, with no row). Shown, not to be touched.
+ */
+@Composable
+internal fun NavProfileRows() {
+    val on = stringResource(R.string.profiles_on)
+    LockedRow(
+        stringResource(R.string.maneuver_fps_title), on, "maneuver_fps_profile",
+        info = Info(stringResource(R.string.maneuver_fps_title), stringResource(R.string.maneuver_profile_info)),
+    )
+    LockedRow(
+        stringResource(R.string.speed_fps_title), on, "speed_fps_profile",
+        info = Info(stringResource(R.string.speed_fps_title), stringResource(R.string.speed_profile_info)),
+    )
+}
