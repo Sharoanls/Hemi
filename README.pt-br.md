@@ -1,87 +1,10 @@
-<p align="center">
-  <img src="docs/assets/logo.svg" width="96" alt="REau logo">
-</p>
+<h1>Hemi</h1>
 
-<h1 align="center">REau</h1>
+Um app Android para a Royal Enfield Himalayan 450: Android Auto na tela TFT redonda da moto e uma garagem para tudo em volta da viagem.
 
-<p align="center">
-  <b>O Android Auto do próprio celular no painel TFT da moto, pelo Wi-Fi do painel, com a tela do celular apagada.</b>
-</p>
+Feito por [Sharoan Luke Shibu](https://github.com/Sharoanls). A descrição completa e as capturas estão no [README em inglês](README.md). · [Español](README.es.md)
 
-<p align="center">
-  <a href="https://github.com/Murkiriel/reau/releases/latest"><img src="https://img.shields.io/github/v/release/Murkiriel/reau?label=baixar&color=E1AD01" alt="Última versão"></a>
-  <img src="https://img.shields.io/badge/Android-10%2B-3DDC84" alt="Android 10 ou mais novo">
-  <img src="https://img.shields.io/badge/licença-AGPL--3.0-blue" alt="AGPL-3.0">
-  <img src="https://img.shields.io/badge/idiomas-PT%20%C2%B7%20EN%20%C2%B7%20ES%20%C2%B7%20HI-555" alt="Português, inglês, espanhol, hindi">
-</p>
+<h2>Licença</h2>
 
-<p align="center">
-  <a href="https://murkiriel.github.io/reau/pt/"><b>Site</b></a> ·
-  <a href="https://github.com/Murkiriel/reau/releases/latest"><b>Baixar o APK</b></a> ·
-  <a href="README.md">English</a> ·
-  <a href="README.es.md">Español</a>
-</p>
-
-<p align="center">
-  <img src="docs/assets/img/dash_route.jpg" height="320" alt="Navegação com o anel de manobra no painel">
-  &nbsp;
-  <img src="docs/assets/img/hero_painel_menu.jpg" height="320" alt="O menu de apps do Android Auto no painel, à noite">
-</p>
-
-O REau não desenha mapa próprio: ele repete no painel o que o app de navegação (Waze, Google Maps) desenha no Android Auto, e manda ao painel a manobra, a distância, a música, as chamadas e o clima para os cartões dele.
-
-> **Compatibilidade:** verificado só com o **Tripper Dash**; em outro painel nada é garantido. O REau é um projeto independente, sem vínculo nem aval da Royal Enfield, do Google, do Waze ou da Meta.
-
-## No celular
-
-<table>
-  <tr>
-    <th>Transmitindo</th>
-    <th>Modo de bloqueio</th>
-    <th>Joystick</th>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/img/streaming.jpg" width="240" alt="REau transmitindo: Android Auto ativo, painel pronto"></td>
-    <td><img src="docs/assets/img/lock_screen.jpg" width="240" alt="A tela de bloqueio do REau"></td>
-    <td><img src="docs/assets/img/joystick_map.jpg" width="240" alt="O que cada direção do joystick faz no mapa"></td>
-  </tr>
-  <tr>
-    <th>Clima e anel de informações</th>
-    <th>Ajustes</th>
-    <th>Dicas</th>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/img/weather.jpg" width="240" alt="Cartões do clima"></td>
-    <td><img src="docs/assets/img/settings.jpg" width="240" alt="Ajustes"></td>
-    <td><img src="docs/assets/img/tips.jpg" width="240" alt="Página de dicas"></td>
-  </tr>
-</table>
-
-## O que ele faz
-
-- 🗺️ **Android Auto no painel**, com um encaixe para os apps de navegação e outro para as outras telas.
-- 🧭 **Manobra, distância, hora de chegada** e tempo restante, nos cartões do próprio painel.
-- 🎵 **Música e chamadas**: música, artista e botões no painel; atender e desligar pelo joystick.
-- 🕹️ **Joystick do guidão** para o mapa, o menu, a música, as chamadas e o Gemini.
-- 🌦️ **Anel de informações**: chuva, vento, UV, qualidade do ar, o sol, bateria, sinal e GPS.
-- 🔒 **Modo de bloqueio próprio**, para o celular ir no bolso com a tela apagada.
-- 🌐 Português, inglês, espanhol e hindi.
-
-## Como começar
-
-1. Um celular com **Android 10 ou mais novo** e o **Android Auto**.
-2. Ligue o modo de desenvolvedor do Android Auto e o **servidor da unidade principal** (o REau abre essa tela para você).
-3. Instale o APK das [Releases](https://github.com/Murkiriel/reau/releases/latest), toque em **Ligar** e escolha o Wi-Fi do painel.
-
-O passo a passo, com imagens, está no [site](https://murkiriel.github.io/reau/pt/).
-
-## Privacidade
-
-Sem conta, sem anúncios, sem coleta de dados. A tela **"O REau e os seus dados"** diz o que fica no celular e o que sai dele.
-
-## Licença
-
-Software livre sob a **GNU AGPL v3.0** ([LICENSE](LICENSE)); créditos no [NOTICE](NOTICE).
-Mudanças no [CHANGELOG.pt-br.md](CHANGELOG.pt-br.md) · como ajudar no [CONTRIBUTING.pt-br.md](CONTRIBUTING.pt-br.md) · [termos de uso](TERMS_OF_USE.pt-br.md).
-
-<sub>Não mexa no celular pilotando. Royal Enfield, Tripper, Android Auto e Waze pertencem aos seus donos.</sub>
+Software livre sob a [GNU AGPL v3.0](LICENSE). A conexão com o painel vem do [REau](https://github.com/Murkiriel/reau) 0.4.1, cuja licença
+pede que este crédito fique; a lista de tudo o que o Hemi usa está no [NOTICE](NOTICE).

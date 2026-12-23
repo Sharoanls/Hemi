@@ -1,22 +1,54 @@
 <h1>Hemi</h1>
 
-One Android app for a Royal Enfield Himalayan 450: Android Auto on the bike's round TFT, and a garage for everything around the ride.
+One Android app for the Royal Enfield Himalayan 450: Android Auto on the bike's round TFT, and a garage for everything around the ride.
 
-Hemi 5.0 is a **modified version of [REau](https://github.com/Murkiriel/reau) 0.4.1** by Murkiriel, made by
-[Sharoan Luke Shibu](https://github.com/Sharoanls). It is free software under the [GNU AGPL v3.0](LICENSE), like REau. What was changed, and every
-project it stands on, is in [NOTICE](NOTICE). REau's author did not make Hemi and does not answer for it.
+Made by [Sharoan Luke Shibu](https://github.com/Sharoanls). · [Español](README.es.md) · [Português](README.pt-br.md)
 
 <p>
-  <img src="guide/img/home.jpg" width="190" alt="Hemi's main screen">
-  <img src="guide/img/cockpit.jpg" width="190" alt="Cockpit">
-  <img src="guide/img/bike.jpg" width="190" alt="The Himalayan in 3D">
-  <img src="guide/img/route-map.jpg" width="190" alt="An animated road map">
+  <img src="guide/img/home.jpg" width="200" alt="Hemi's main screen with the range dial">
+  <img src="guide/img/home-garage.jpg" width="200" alt="The next ride, the 3D bike and the dream ladder">
+  <img src="guide/img/home-shortcuts.jpg" width="200" alt="Shortcuts and the face on the dash">
 </p>
 
-* **Dash:** REau's projection, unchanged: map, turns, music, calls, joystick, info ring, lock mode. On top of it, a new look, a live dial, and a face
-  on the bike's TFT while Android Auto starts.
-* **Garage:** fuel log, rides, skills, routes, the dream ladder, a 3D Himalayan to take apart and ride, and three home-screen widgets.
-* **Together:** the range the bike gives goes to the garage and the widgets, and the time the dash was connected becomes a ride to log.
+<h2>On the bike</h2>
+
+* **Android Auto on the TFT:** maps, turns, music and calls on the Himalayan's dash, with the phone in your pocket.
+* **A live dial:** kilometres left, from the bike or from your fuel log, turning amber on low fuel.
+* **A face on the dash:** a night sky with your next ride and the range while Android Auto starts, instead of a black screen.
+
+<img src="guide/img/waiting-face.jpg" width="420" alt="The face on the dash: Hemi, the next ride and the range">
+
+<h2>In the garage</h2>
+
+<p>
+  <img src="guide/img/cockpit.jpg" width="200" alt="Cockpit">
+  <img src="guide/img/fuel.jpg" width="200" alt="Fuel log">
+  <img src="guide/img/rides.jpg" width="200" alt="Ride log">
+  <img src="guide/img/skills.jpg" width="200" alt="Skill tree">
+</p>
+<p>
+  <img src="guide/img/ladder.jpg" width="200" alt="Dream ladder">
+  <img src="guide/img/bike.jpg" width="200" alt="The Himalayan in 3D">
+  <img src="guide/img/routes.jpg" width="200" alt="Routes around Bengaluru">
+  <img src="guide/img/route-map.jpg" width="200" alt="An animated road map to Coorg">
+</p>
+
+* **Fuel:** mileage by the full-to-full method, cost per km and range left.
+* **Rides:** distance, time, terrain and altitude. When the dash was connected, the ride is ready to log.
+* **Skills:** 59 skills in six tracks, from standing on the pegs to track days, with XP and levels.
+* **Dream ladder:** the kilometres, level and skills between a Himalayan and a BMW S 1000 RR.
+* **3D Himalayan:** spin it, take it apart, tap a part to see what it does, or ride it.
+* **Routes:** 22 rides around Bengaluru and across India, each with a photo and an animated road map. Add your own by name.
+* **Planner:** fuel for a trip, a range check for long gaps between pumps, and checklists.
+
+<h2>On the home screen</h2>
+
+<p>
+  <img src="guide/img/widget-medium.jpg" width="380" alt="Dashboard widget">
+  <img src="guide/img/widget-large.jpg" width="380" alt="Ride board widget">
+</p>
+
+Three widgets show your range, mileage, next ride with its weather, and the skill of the day. Log a fill-up or time a ride without opening the app.
 
 <h2>Documentation</h2>
 
@@ -25,100 +57,9 @@ project it stands on, is in [NOTICE](NOTICE). REau's author did not make Hemi an
 * [How it works](guide/architecture.md): the two halves, the data format, and what leaves the phone
 * [Building and changing it](guide/development.md): build, sign, test, add routes and skills
 
-Build it with JDK 21 and the Android SDK: `./gradlew :app:assembleRelease -PreauDebugSigned=true`. The 3D bike's source is in `garage3d/`
-(`npm install && npm run build`). Hemi is not affiliated with Royal Enfield, Google or REau.
+<h2>Licence</h2>
 
-The built-in routes start from the centre of Bengaluru, and their distances are approximate.
-Change `CITIES.Home` in `app/src/main/assets/www/index.html` to start from your own place.
+Free software under the [GNU AGPL v3.0](LICENSE). The connection to the dash comes from [REau](https://github.com/Murkiriel/reau) 0.4.1, whose
+licence asks that this credit stay; the list of everything Hemi uses is in [NOTICE](NOTICE). Hemi is not affiliated with Royal Enfield, Google or REau.
 
----
-
-What follows is REau's own README.
-
-<p align="center">
-  <img src="docs/assets/logo.svg" width="96" alt="REau logo">
-</p>
-
-<h1 align="center">REau</h1>
-
-<p align="center">
-  <b>Your phone's own Android Auto on the motorcycle's TFT dash, over the dash's Wi-Fi, with the phone screen off.</b>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Murkiriel/reau/releases/latest"><img src="https://img.shields.io/github/v/release/Murkiriel/reau?label=download&color=E1AD01" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Android-10%2B-3DDC84" alt="Android 10 or newer">
-  <img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0">
-  <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20PT%20%C2%B7%20ES%20%C2%B7%20HI-555" alt="English, Portuguese, Spanish, Hindi">
-</p>
-
-<p align="center">
-  <a href="https://murkiriel.github.io/reau/en/"><b>Website</b></a> ·
-  <a href="https://github.com/Murkiriel/reau/releases/latest"><b>Download the APK</b></a> ·
-  <a href="README.pt-br.md">Português</a> ·
-  <a href="README.es.md">Español</a>
-</p>
-
-<p align="center">
-  <img src="docs/assets/img/dash_route.jpg" height="320" alt="Navigation with the maneuver ring on the dash">
-  &nbsp;
-  <img src="docs/assets/img/hero_painel_menu.jpg" height="320" alt="Android Auto's apps menu on the dash at night">
-</p>
-
-REau draws no map of its own: it repeats on the dash what the navigation app (Waze, Google Maps) draws in Android Auto, and sends the dash the maneuver, the distance, the music, the calls and the weather for its own cards.
-
-> **Compatibility:** verified only with the **Tripper Dash**; on another dash nothing is guaranteed. REau is an independent project, not affiliated with or endorsed by Royal Enfield, Google, Waze or Meta.
-
-## On the phone
-
-<table>
-  <tr>
-    <th>Streaming</th>
-    <th>Lock mode</th>
-    <th>Joystick</th>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/img/streaming_en.jpg" width="240" alt="REau streaming: Android Auto active, dash ready"></td>
-    <td><img src="docs/assets/img/lock_screen_en.jpg" width="240" alt="REau's own lock screen"></td>
-    <td><img src="docs/assets/img/joystick_map_en.jpg" width="240" alt="What each joystick direction does on the map"></td>
-  </tr>
-  <tr>
-    <th>Weather and info ring</th>
-    <th>Settings</th>
-    <th>Tips</th>
-  </tr>
-  <tr>
-    <td><img src="docs/assets/img/weather_en.jpg" width="240" alt="Weather cards"></td>
-    <td><img src="docs/assets/img/settings_en.jpg" width="240" alt="Settings"></td>
-    <td><img src="docs/assets/img/tips_en.jpg" width="240" alt="Tips page"></td>
-  </tr>
-</table>
-
-## What it does
-
-- 🗺️ **Android Auto on the dash**, with a fit for navigation apps and another for the other screens.
-- 🧭 **Maneuver, distance, arrival time** and time left, on the dash's own cards.
-- 🎵 **Music and calls**: song, artist and buttons on the dash; answer and hang up with the joystick.
-- 🕹️ **Handlebar joystick** for the map, the menu, music, calls and Gemini.
-- 🌦️ **Info ring**: rain, wind, UV, air quality, the sun, battery, signal and GPS.
-- 🔒 **Lock mode of its own**, so the phone can ride in the pocket with the screen off.
-- 🌐 Portuguese, English, Spanish and Hindi.
-
-## Getting started
-
-1. A phone with **Android 10 or newer** and **Android Auto**.
-2. Turn on Android Auto's developer mode and its **head unit server** (REau opens that screen for you).
-3. Install the APK from [Releases](https://github.com/Murkiriel/reau/releases/latest), tap **Turn on** and pick the dash's Wi-Fi.
-
-The step-by-step guide, with pictures, is on the [website](https://murkiriel.github.io/reau/en/).
-
-## Privacy
-
-No account, no ads, no data collection. The **"REau and your data"** screen says what stays on the phone and what leaves it.
-
-## License
-
-Free software under the **GNU AGPL v3.0** ([LICENSE](LICENSE)); credits in [NOTICE](NOTICE).
-Changes in [CHANGELOG.md](CHANGELOG.md) · how to help in [CONTRIBUTING.md](CONTRIBUTING.md) · [terms of use](TERMS_OF_USE.md).
-
-<sub>Do not handle the phone while riding. Royal Enfield, Tripper, Android Auto and Waze belong to their owners.</sub>
+<sub>Do not handle the phone while riding.</sub>
