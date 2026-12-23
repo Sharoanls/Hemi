@@ -6,4 +6,4 @@
 
 Download the APK on your phone and open it. It installs over Hemi 5.0 and keeps your logs.
 
-The source of this version is the tag [v6.0.0](https://github.com/Sharoanls/Hemi/tree/v6.0.0), under the [GNU AGPL v3.0](https://github.com/Sharoanls/Hemi/blob/v6.0.0/LICENSE).
+The source of this version is [commit 7641b99](https://github.com/Sharoanls/Hemi/tree/7641b990a4e793988bc8ae75494406eb5424804d), under the [GNU AGPL v3.0](https://github.com/Sharoanls/Hemi/blob/main/LICENSE).
