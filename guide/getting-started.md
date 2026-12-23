@@ -8,12 +8,22 @@
 
 ## Install
 
-This repository holds the source, not an APK. [Build one](development.md#build-the-app), copy it to the phone and open it. Android asks you to
-allow installs from the app you opened it with.
+Download the APK from this repository's **Releases** page on the phone and open it. Android asks you to allow installs from the app you opened it with.
+You can also [build it yourself](development.md#build-the-app).
 
-- An APK signed with a different key does not install over an existing Hemi. Export a backup first
-  (**More → Garage → Your data**), uninstall the old one, then install and restore.
+A newer version with the same key installs over the old one and keeps your logs. Export a backup first all the same
+(**More → Garage and data → Your data**).
+
+- An APK signed with a different key does not install over an existing Hemi. Export a backup, uninstall the old one, then install and restore.
 - If Play Protect blocks the install, its **Got it** button closes the warning. Only go on with an APK that you built or whose source you trust.
+
+## Set it up once
+
+1. **Starting point:** in **More → Garage and data**, search for your area or tap **Use where I am now**. Until you do, every route starts from the
+   centre of Bengaluru. It stays on the phone.
+2. **Crash alert:** in **Ride**, turn it on, add up to three contacts and tap **Test the alarm**. If Android will not allow text messages, open
+   **Settings → Apps → Hemi → ⋮ → Allow restricted settings** and try again.
+3. **Backup:** in **More → Garage and data**, choose a folder or Google Drive. Hemi copies your logs there every week.
 
 ## Connect to the bike
 

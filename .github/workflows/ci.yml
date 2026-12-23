@@ -89,6 +89,8 @@ jobs:
 
   auditoria-apk:
     name: Auditoria dos APKs
+    # Hemi: checks REau's own tools and the shape of REau's APK, so it runs only there.
+    if: github.repository == 'Murkiriel/reau'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     # Este job, como o resto do workflow, só lê o código. A atestação que vale é a da Release: com as releases imutáveis ligadas
@@ -170,6 +172,8 @@ jobs:
 
   python:
     name: Testes do Python
+    # Hemi: checks REau's own tools and the shape of REau's APK, so it runs only there.
+    if: github.repository == 'Murkiriel/reau'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

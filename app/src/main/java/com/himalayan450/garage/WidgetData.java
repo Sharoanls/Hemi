@@ -14,6 +14,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /** Widget state: the summary the app sends, a queue of entries made on widgets, and small bits of widget-only state. */
+@android.annotation.SuppressLint({"ApplySharedPref"})
 public final class WidgetData {
     static final String P = "h450w";
     static final String[] MON = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};

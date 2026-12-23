@@ -69,3 +69,4 @@ __pycache__/
 
 # The bench panel's log and video (scripts/painel_falso): they may hold what the phone sent.
 painel_falso_saida/
+node_modules/

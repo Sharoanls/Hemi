@@ -238,6 +238,8 @@ class MainActivity : ComponentActivity() {
     @Suppress("LongMethod") // one straight run of setup/serialization; cutting it adds indirection and no clarity
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Hemi speaks one language: a choice kept from an older version, or the phone's own, would leave dates and numbers in another.
+        com.reau.app.settings.AppLanguages.set(this, com.reau.app.settings.AppLanguage.EN)
         com.reau.app.util.FrameJank.watch(this, com.reau.app.util.MonotonicClock.nowMs()) { resumedAtMs }
         lifecycle.addObserver(dashSearch)
         lifecycleScope.launch {
@@ -422,7 +424,6 @@ class MainActivity : ComponentActivity() {
         onBack = onBack,
         onPickCardImage = { pickCardImage.launch(arrayOf("image/*")) },
         onShareLogs = { DiagnosticsExport.shareFrom(this, withRecordings = it) },
-        onLanguage = { com.reau.app.settings.AppLanguages.set(this, it) },
         onViewLogs = { open(SettingsPage.LOGS) },
         onAskWifiList = { askWifiList.launch(StartAsks.LOCATION.toTypedArray()) },
         onDeleteLogs = { withRecordings, done -> deleteLogs(this, withRecordings, done) },

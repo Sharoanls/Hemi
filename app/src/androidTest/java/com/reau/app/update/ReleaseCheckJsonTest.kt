@@ -10,16 +10,16 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ReleaseCheckJsonTest {
     /** The shape of GitHub's "latest release": other `html_url`s nest in the author and the assets, the release's own is on top. */
-    private val answer = """{"url":"https://api.github.com/repos/Murkiriel/reau/releases/1","html_url":"https://github.com/Murkiriel/reau/releases/tag/v0.2.0",
+    private val answer = """{"url":"https://api.github.com/repos/Sharoanls/Hemi/releases/1","html_url":"https://github.com/Sharoanls/Hemi/releases/tag/v0.2.0",
         "id":1,"author":{"login":"x","html_url":"https://github.com/x"},"tag_name":"v0.2.0","name":"REau 0.2.0","draft":false,"prerelease":false,
-        "assets":[{"name":"REau-0.2.0-completa.apk","browser_download_url":"https://github.com/Murkiriel/reau/releases/download/v0.2.0/REau-0.2.0-completa.apk"}],
+        "assets":[{"name":"Hemi-0.2.0.apk","browser_download_url":"https://github.com/Sharoanls/Hemi/releases/download/v0.2.0/Hemi-0.2.0.apk"}],
         "body":"a \"quoted\" note, with { braces } and a tag_name text"}"""
 
     @Test
     fun theReleaseIsReadFromTheTopOfTheAnswer() {
         val latest = ReleaseCheck.parse(answer) as ReleaseCheck.Result.Latest
         assertEquals("v0.2.0", latest.tag)
-        assertEquals("https://github.com/Murkiriel/reau/releases/tag/v0.2.0", latest.pageUrl)
+        assertEquals("https://github.com/Sharoanls/Hemi/releases/tag/v0.2.0", latest.pageUrl)
     }
 
     @Test

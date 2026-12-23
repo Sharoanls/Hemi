@@ -28,10 +28,10 @@ class PrivacyGuardTest {
     /** City centres and a made-up point, used as sample places by the tests. */
     private val samplePlaces = setOf("-23.5505, -46.6333", "-10.1234, -50.5678")
 
-    private val binary = setOf("png", "ttf", "jar", "so", "webp", "ogg", "mp3", "keystore", "jks", "bin", "jpg", "jpeg", "gif", "ico", "zip", "gz", "tar")
+    private val binary = setOf("png", "ttf", "onnx", "pbf", "jar", "so", "webp", "ogg", "mp3", "keystore", "jks", "bin", "jpg", "jpeg", "gif", "ico", "zip", "gz", "tar")
 
-    /** Hemi: the built three.js bundle, whose tables of numbers look like coordinates. Its source, garage3d/src, is checked. */
-    private val bundle = "app/src/main/assets/www/js/bike3d.js"
+    /** Hemi: the built three.js bundle (its source, garage3d/src, is checked) and MapLibre's, unchanged: their tables of numbers look like coordinates. */
+    private val bundles = setOf("app/src/main/assets/www/js/bike3d.js", "app/src/main/assets/www/js/maplibre-gl.js")
 
     private fun root(): File = generateSequence(File("").absoluteFile) { it.parentFile }.first { File(it, "settings.gradle.kts").isFile }
 
@@ -48,7 +48,7 @@ class PrivacyGuardTest {
         val files = trackedFiles(root)
         assumeTrue("git is not available here", files != null)
         val text = files!!.filter { it.isFile && it.extension.lowercase() !in binary && !it.path.replace('\\', '/').contains("/aa/proto/") }
-            .filter { !it.path.replace('\\', '/').endsWith(bundle) }
+            .filter { file -> bundles.none { file.path.replace('\\', '/').endsWith(it) } }
         assertTrue("the tracked files were found", text.size > 200)
         val found = text.flatMap { f ->
             val content = runCatching { f.readText() }.getOrNull() ?: return@flatMap emptyList()

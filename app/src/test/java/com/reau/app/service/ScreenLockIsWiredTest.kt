@@ -51,9 +51,12 @@ class ScreenLockIsWiredTest {
             }
         }
         val manifest = File("src/main/AndroidManifest.xml").readText()
-        assertFalse("no activity of its own", "ScreenKeepActivity" in manifest || "showWhenLocked" in manifest || "turnScreenOn" in manifest)
+        assertFalse("no activity of its own", "ScreenKeepActivity" in manifest)
+        // One activity shows over the lock screen: Hemi's crash alert.
+        for (flag in listOf("showWhenLocked", "turnScreenOn")) assertEquals(flag, listOf("com.himalayan450.garage.CrashActivity"),
+            Regex("<activity\\b.*?/?>", RegexOption.DOT_MATCHES_ALL).findAll(manifest).map { it.value }.filter { flag in it }.map { it.substringAfter("android:name=\"").substringBefore('"') }.toList())
         assertEquals("WAKE_LOCK was already there", 1, Regex("""android\.permission\.WAKE_LOCK""").findAll(manifest).count())
-        for (permission in listOf("SYSTEM_ALERT_WINDOW", "USE_FULL_SCREEN_INTENT", "BIND_DEVICE_ADMIN", "BIND_ACCESSIBILITY_SERVICE")) assertFalse(permission, permission in manifest)
+        for (permission in listOf("SYSTEM_ALERT_WINDOW", "BIND_DEVICE_ADMIN", "BIND_ACCESSIBILITY_SERVICE")) assertFalse(permission, permission in manifest)
     }
 
     @Test

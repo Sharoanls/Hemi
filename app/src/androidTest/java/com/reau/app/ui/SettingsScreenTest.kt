@@ -15,7 +15,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.reau.app.settings.AppLanguage
 import com.reau.app.settings.Fit
 import com.reau.app.settings.PlanSettings
 import org.junit.Assert.assertEquals
@@ -33,7 +32,6 @@ class SettingsScreenTest {
     private var settings by mutableStateOf(PlanSettings.PLAN)
     private var back = 0
     private var joystick = 0
-    private var language: AppLanguage? = null
 
     @Before
     fun setUp() {
@@ -41,7 +39,7 @@ class SettingsScreenTest {
             SettingsScreen(
                 settings,
                 // Kept as handed over: the screen itself must hand every change over sanitized.
-                SettingsActions({ settings = it }, {}, {}, { back++ }, onLanguage = { language = it }),
+                SettingsActions({ settings = it }, {}, {}, { back++ }),
                 onOpenJoystick = { joystick++ },
             )
         }
@@ -53,22 +51,6 @@ class SettingsScreenTest {
 
     private fun text(tag: String, expected: String) {
         compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertTextEquals(expected)
-    }
-
-    // ── the language ───────────────────────────────────────────────────────────────────────────────────────
-
-    /** The run speaks Portuguese (KeepAppStateRunner); the language names are the languages' own, "Auto" the app's. */
-    @Test
-    fun theLanguageRowOffersAutomaticPortugueseAndEnglishAndHandsTheChoiceOver() {
-        compose.onNodeWithTag("group_language").performScrollTo().assertIsDisplayed()
-        text("language_AUTO", "Auto")
-        text("language_PT", "Português")
-        text("language_EN", "English")
-        assertEquals(null, language)
-        tap("language_EN")
-        assertEquals(AppLanguage.EN, language)
-        tap("language_AUTO")
-        assertEquals(AppLanguage.AUTO, language)
     }
 
     // ── the map and the location ───────────────────────────────────────────────────────────────────────────

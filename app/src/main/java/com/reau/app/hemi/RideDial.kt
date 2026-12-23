@@ -57,12 +57,12 @@ data class DialFace(val big: String, val small: String, val fuel: Float? = null,
 
 private val Lime = Color(HanleInk.LIME)
 private val Amber = Color(HanleInk.AMBER)
-private val Red = Color(0xFFFF5D50)
-private val Track = Color(0xFF23262C)
+private val Red = Color(0xFFFF4D5E)
+private val Track = Color(0xFF241F1B)
 
 /**
  * The main screen's dial, the size and the shape of the bike's own round dash. The left half of its rim is Android Auto and the right half the bike: each is dark while
- * off, has a light running up it while it connects, fills with lime when it is ready and glows red when it needs the rider; both full, they close at the top. The ticks
+ * off, has a light running up it while it connects, fills with orange when it is ready and glows red when it needs the rider; both full, they close at the top. The ticks
  * inside are the fuel. Night over Hanle in the glass, always dark, as the dash is. With Android's "remove animations" everything stands still in its place.
  */
 @Composable
@@ -89,7 +89,7 @@ fun RideDial(androidAuto: StatusKind, dash: StatusKind, on: Boolean, face: DialF
                 fontSize = 92.sp, lineHeight = 88.sp, modifier = Modifier.testTag("dial_big"),
             )
             Text(
-                face.small, color = if (face.warn) Amber else Color(0xFFC9CDD4), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+                face.small, color = if (face.warn) Amber else Color(0xFFD6CDC4), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
                 modifier = Modifier.testTag("dial_small"),
             )
         }
@@ -135,12 +135,12 @@ private fun Glass(clock: State<Float>?) {
             val side = size.minDimension.toInt().coerceAtLeast(1)
             val sky = HanleSky.picture(side, side).asImageBitmap()
             val round = Path().apply { addOval(androidx.compose.ui.geometry.Rect(Offset.Zero, size)) }
-            val shade = Brush.radialGradient(0f to Color(0x8A05060A), .62f to Color(0x3305060A), 1f to Color(0xB305060A))
+            val shade = Brush.radialGradient(0f to Color(0x99000000), .6f to Color(0x40000000), 1f to Color(0xB3000000))
             onDrawBehind {
                 clipPath(round) {
                     drawImage(sky)
                     val ms = (clock?.value ?: 0f).toLong()
-                    for (star in HanleSky.bright) drawCircle(Color(0xFFEEF3FF), star.r * 1.1.dp.toPx() * .7f, Offset(star.x * size.width, star.y * size.height), alpha = HanleSky.glow(star, ms))
+                    for (star in HanleSky.bright) drawCircle(Color(0xFFFFF4E8), star.r * 1.1.dp.toPx() * .7f, Offset(star.x * size.width, star.y * size.height), alpha = HanleSky.glow(star, ms))
                     drawRect(shade)
                 }
             }
@@ -186,7 +186,7 @@ private fun DrawScope.ticks(face: DialFace, needle: Float) {
         val long = i % 5 == 0
         val degrees = TICKS_FROM + TICKS_SWEEP * share
         drawLine(
-            if (share <= lit && lit > 0f) ink else Color(0xFF4A5058), polar(degrees, outer), polar(degrees, outer - (if (long) 11 else 6).dp.toPx()),
+            if (share <= lit && lit > 0f) ink else Color(0xFF574E46), polar(degrees, outer), polar(degrees, outer - (if (long) 11 else 6).dp.toPx()),
             strokeWidth = (if (long) 2.4f else 1.5f).dp.toPx(), cap = StrokeCap.Round,
         )
     }

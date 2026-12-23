@@ -197,8 +197,10 @@ class RiderAlertsTest {
             "ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE", "ANSWER_PHONE_CALLS", "CHANGE_NETWORK_STATE",
             "CHANGE_WIFI_STATE", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_CONNECTED_DEVICE", "FOREGROUND_SERVICE_LOCATION", "FOREGROUND_SERVICE_MICROPHONE",
             "INTERNET", "MODIFY_AUDIO_SETTINGS", "POST_NOTIFICATIONS", "READ_PHONE_STATE", "RECORD_AUDIO", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", "WAKE_LOCK",
+            // Hemi's crash alert (com/himalayan450/garage/RideService).
+            "SEND_SMS", "USE_FULL_SCREEN_INTENT", "VIBRATE",
         )
-        assertEquals("the permissions are the ones of before the three alerts (18)", before, permissions)
+        assertEquals("the permissions are the ones of before the three alerts (18), and Hemi's three", before, permissions)
     }
 
     // -- (c) the hung dash in the earphone ---------------------------------------------------------------------------

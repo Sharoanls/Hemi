@@ -29,7 +29,7 @@ import org.json.JSONObject;
 /** Builds the three widget layouts from the summary the app syncs. */
 public final class WidgetRender {
     static final int FL = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
-    static final int LIME = 0xFFD6F36B, AMBER = 0xFFF5A524, INK = 0xFFEEF0F2, MUTE = 0xFFA3A8B0;
+    static final int LIME = 0xFFFF6B00, AMBER = 0xFFFFC53D, INK = 0xFFF7F3EE, MUTE = 0xFFB3AAA1;
 
     private WidgetRender() { }
 
@@ -129,7 +129,7 @@ public final class WidgetRender {
             v.setViewVisibility(R.id.rideChrono, View.VISIBLE);
             long base = SystemClock.elapsedRealtime() - (System.currentTimeMillis() - st);
             v.setChronometer(R.id.rideChrono, base, "■  %s", true);
-            v.setOnClickPendingIntent(R.id.rideChrono, dialog(c, RideDoneActivity.class, 31));
+            v.setOnClickPendingIntent(R.id.rideChrono, RideService.live != null ? openApp(c, "live", 33) : dialog(c, RideDoneActivity.class, 31));
         } else {
             v.setViewVisibility(R.id.rideBtn, View.VISIBLE);
             v.setViewVisibility(R.id.rideChrono, View.GONE);
@@ -351,7 +351,7 @@ public final class WidgetRender {
         p.setStrokeCap(Paint.Cap.ROUND);
         float in = 3f * d;
         RectF r = new RectF(in, in, s - in, s - in);
-        p.setColor(0xFF26282D);
+        p.setColor(0xFF2A2521);
         cv.drawArc(r, 0, 360, false, p);
         p.setColor(LIME);
         if (pct > 0) cv.drawArc(r, -90, Math.min(100, pct) * 3.6f, false, p);

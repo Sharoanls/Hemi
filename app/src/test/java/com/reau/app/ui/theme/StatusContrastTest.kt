@@ -53,14 +53,15 @@ class StatusContrastTest {
     }
 
     @Test
-    fun `the rain pill's amount is blue and reads at 4_5 to 1 on the pill, and the pill steps from the card, in both themes`() {
+    fun `the rain pill's amount is warm like the rest and reads at 4_5 to 1 on the pill, and the pill steps from the card, in both themes`() {
         // 22/11/2026: in the light theme the amount was Grafite; the pill has its own fill, so the amount is measured on it (and on the card).
         for ((status, card) in listOf(REauStatusDark to REauDark.surfaceContainer, REauStatusLight to REauLight.surfaceContainer)) {
             assertTrue("rain amount on the pill: ${contrast(status.rainText, status.rainChip)}", contrast(status.rainText, status.rainChip) >= 4.5)
             assertTrue("rain amount on the card: ${contrast(status.rainText, card)}", contrast(status.rainText, card) >= 4.5)
             assertTrue("the pill steps from the card: ${contrast(status.rainChip, card)}", contrast(status.rainChip, card) >= 1.1)
-            assertTrue("the amount is blue: ${status.rainText}", status.rainText.blue > status.rainText.red && status.rainText.blue > status.rainText.green)
-            assertTrue("the pill is bluish: ${status.rainChip}", status.rainChip.blue > status.rainChip.red)
+            // Hemi 6 has one accent, orange, on black and warm greys: no blue.
+            assertTrue("the amount is warm: ${status.rainText}", status.rainText.red >= status.rainText.blue)
+            assertTrue("the pill is warm: ${status.rainChip}", status.rainChip.red >= status.rainChip.blue)
         }
         assertTrue("the light pill is no longer the gold outline", REauStatusLight.rainChip != REauLight.outlineVariant)
         assertTrue("the two themes' pills differ", REauStatusLight.rainChip != REauStatusDark.rainChip)

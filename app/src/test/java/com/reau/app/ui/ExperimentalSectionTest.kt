@@ -33,9 +33,9 @@ class ExperimentalSectionTest {
     }
 
     @Test
-    fun `the section is the first of the list, above Compatibilidade do celular, then the language and the rest as they were`() {
+    fun `the section is the first of the list, above Compatibilidade do celular, then the rest as they were`() {
         val screen = main("ui/SettingsScreen.kt")
-        val order = listOf("ExperimentalGroup(settings, change)", "ScreenKeepGroup(settings, change)", "LanguageGroup(", "MapGroup(", "OnDashGroup(")
+        val order = listOf("ExperimentalGroup(settings, change)", "ScreenKeepGroup(settings, change)", "MapGroup(", "OnDashGroup(")
         val at = order.map { screen.indexOf(it) }
         assertTrue("$at", at.all { it >= 0 } && at == at.sorted())
         assertTrue("the top of the list is the section", screen.indexOf("NowStrip()") < screen.indexOf("ExperimentalGroup(settings, change)"))

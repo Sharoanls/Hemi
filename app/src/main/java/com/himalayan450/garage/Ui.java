@@ -16,7 +16,7 @@ import android.widget.TextView;
 
 /** Small helpers so the widget pop-ups match the app's dark look. */
 final class Ui {
-    static final int INK = 0xFFEEF0F2, MUTE = 0xFFA3A8B0, DIM = 0xFF717680, LIME = 0xFFD6F36B, RED = 0xFFFF5D50;
+    static final int INK = 0xFFF7F3EE, MUTE = 0xFFB3AAA1, DIM = 0xFF8C837A, LIME = 0xFFFF6B00, RED = 0xFFFF4D5E;
 
     private Ui() { }
 
@@ -35,7 +35,9 @@ final class Ui {
         t.setText(s);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        // The app's own two typefaces: the tall one for headings and numbers, the plain one for reading.
+        try { t.setTypeface(a.getResources().getFont(bold && sp >= 20 ? R.font.big_shoulders_900 : bold ? R.font.geist_700 : R.font.geist_400)); }
+        catch (android.content.res.Resources.NotFoundException e) { if (bold) t.setTypeface(Typeface.DEFAULT_BOLD); }
         return t;
     }
 
@@ -67,7 +69,7 @@ final class Ui {
     }
 
     static TextView button(Activity a, String s, int kind) {
-        TextView b = text(a, s, 15, kind == 1 ? 0xFF14170A : kind == 2 ? 0xFFFFB3AB : INK, true);
+        TextView b = text(a, s, 15, kind == 1 ? 0xFF140800 : kind == 2 ? 0xFFFFB0B8 : INK, true);
         b.setGravity(Gravity.CENTER);
         int p = dp(a, 18);
         b.setPadding(p, 0, p, 0);
@@ -75,7 +77,7 @@ final class Ui {
         GradientDrawable g = new GradientDrawable();
         g.setCornerRadius(dp(a, 24));
         if (kind == 1) g.setColor(LIME);
-        else { g.setColor(0xFF1B1C20); g.setStroke(dp(a, 1), kind == 2 ? 0x80FF5D50 : 0xFF30333A); }
+        else { g.setColor(0xFF1E1B18); g.setStroke(dp(a, 1), kind == 2 ? 0x80FF4D5E : 0xFF3A342F); }
         b.setBackground(g);
         b.setClickable(true);
         b.setFocusable(true);

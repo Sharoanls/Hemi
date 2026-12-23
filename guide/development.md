@@ -29,12 +29,19 @@ Then set these variables and build without `-PreauDebugSigned`:
 
 Android installs an update only when it has the same key as the installed app. Back the key up: without it you cannot update your own installs.
 
+The release has the 64-bit and 32-bit ARM libraries that phones use. For an emulator, add `-PhemiX86`.
+
 ## Test
 
 ```
 ./gradlew :app:testDebugUnitTest
 ./gradlew :app:detekt :app:lintDebug
 ```
+
+The unit tests take about ten minutes: some replay a connection to the dash in real time. `com.himalayan450.garage` has the ones for recorded rides, the
+crash alert and group rides. The tests in `androidTest` are REau's and expect its four languages, which Hemi does not build in.
+
+What no test here covers: the real motorcycle, a real fall, and photos of real pumps. [Check it on the bike](bike-test.md) after each change to those.
 
 `.github/workflows/` has REau's automatic checks, some on a schedule. They were written for REau's repository and have not been adapted to this one; turn
 them off in the repository's **Actions** tab if you do not want them. [CONTRIBUTING.md](../CONTRIBUTING.md) is also REau's.
@@ -45,14 +52,13 @@ Everything is in `app/src/main/assets/www/index.html`, with no build step. Open 
 
 | To change | Edit |
 |---|---|
-| Your starting point | `CITIES.Home`, as `[latitude, longitude]` |
 | A skill | `SK`: id, track, tier 1–4, name, what it is, how to practise, tip |
 | The dream ladder | `RUNGS`: kilometres, level and skills (1–3) for each rung |
 | Levels and terrain XP | `LEVELS`, `TMULT` |
 | Checklists | `KIT` |
 | A built-in destination | `DESTS`, with its road in `ROUTES`, its photo in `img/` and the photo's credit in `CREDITS` |
 
-`CITIES.Home` affects the routes you add. The built-in lines in `ROUTES` are stored, so they stay as they are.
+The roads in `ROUTES` start from the centre of Bengaluru. A rider who sets a starting point gets them measured again, on the phone.
 
 Do not commit your home address to a public repository.
 
@@ -68,7 +74,12 @@ This rebuilds `app/src/main/assets/www/js/bike3d.js` from `src/bike3d.js`.
 
 ## Release a version
 
-Set Hemi's version in `app/build.gradle.kts`, next to `reauBaseVersion`. The version code must go up each time, or Android refuses the update.
+1. Set Hemi's version in `app/build.gradle.kts`, next to `reauBaseVersion`. The version code must go up each time, or Android refuses the update.
+2. Build with your own key.
+3. Publish a GitHub release with the tag `v` and the version, for example `v6.0.0`, and attach the APK.
+
+Installed copies look at this repository's latest release once a day and tell the rider about a newer one. They can only see it if the repository is
+public.
 
 ## Licence
 

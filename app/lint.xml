@@ -38,4 +38,29 @@
     <issue id="CustomX509TrustManager">
         <ignore path="src/main/java/com/reau/app/aa/NoCheckTrustManager.kt" />
     </issue>
+
+    <!-- Hemi: the app is built in English only (localeFilters); REau's translations stay in res/ for whoever wants them back, and with them the
+         texts of the choice of language. -->
+    <issue id="UnusedTranslation" severity="ignore" />
+    <issue id="UnusedResources">
+        <ignore regexp="R\.string\.(language_|group_language|terms_lang_)" />
+    </issue>
+
+    <!-- Hemi: the garage and its widgets are in English only, and their layouts are read left to right. The texts written in the widgets' layouts are
+         samples: WidgetRender replaces them. The attributes of Android 12 make them nicer there and do nothing before. -->
+    <issue id="HardcodedText"><ignore regexp="layout/w_(small|medium|large)\.xml" /></issue>
+    <issue id="RtlHardcoded"><ignore regexp="layout/w_(small|medium|large)\.xml" /></issue>
+    <issue id="RtlSymmetry"><ignore regexp="layout/w_(small|medium|large)\.xml" /></issue>
+    <issue id="SmallSp"><ignore regexp="layout/w_(small|medium|large)\.xml" /></issue>
+    <!-- A spacer: home screens do not accept Space or View in a widget. -->
+    <issue id="UselessLeaf"><ignore path="src/main/res/layout/w_small.xml" /></issue>
+    <issue id="UnusedAttribute">
+        <ignore regexp="layout/w_large\.xml" />
+        <ignore regexp="xml/w_(small|medium|large)_info\.xml" />
+    </issue>
+    <!-- Two halves side by side, each with a line that fills it: a handful of views, laid out when the widget changes. -->
+    <issue id="NestedWeights"><ignore path="src/main/res/layout/w_medium.xml" /></issue>
+    <!-- The adaptive icon is only found by the build in a folder that says v26. -->
+    <issue id="ObsoleteSdkInt"><ignore path="src/main/res/mipmap-anydpi-v26" /></issue>
+    <issue id="SetTextI18n"><ignore regexp="com/himalayan450/garage/" /></issue>
 </lint>

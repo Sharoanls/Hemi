@@ -63,19 +63,13 @@ class AppLanguagesTest {
         assertEquals("hi", AppLanguage.HI.tag)
     }
 
+    /** Hemi 6: the garage is in English, so the whole app is; REau's translations stay in res/ for whoever builds them in again. */
     @Test
-    fun `o Android conhece os quatro idiomas do app pela lista de locais, e o seletor tem o nome de cada um`() {
+    fun `Hemi is built, listed and started in English only`() {
         val locales = Regex("""<locale android:name="([^"]+)" />""").findAll(File("src/main/res/xml/locales_config.xml").readText()).map { it.groupValues[1] }.toList()
-        assertEquals(listOf("en", "pt-BR", "es", "hi"), locales)
-        assertEquals("a lista de locais tem os idiomas do app, sem o Auto", AppLanguage.entries.filter { it != AppLanguage.AUTO }.map { it.tag }.toSet(), locales.toSet())
-        val names = File("src/main/res/values/strings_language.xml").readText()
-        for (language in AppLanguage.entries.filter { it != AppLanguage.AUTO }) {
-            assertTrue(language.name, Regex("""<string name="language_${language.name.lowercase()}" translatable="false">[^<]+</string>""").containsMatchIn(names))
-        }
-        assertTrue("o nome do hindi no seletor, na propria escrita", names.contains(">\u0939\u093F\u0928\u094D\u0926\u0940</string>"))
-        val screen = File("src/main/java/com/reau/app/ui/SettingsScreen.kt").readText()
-        for (language in AppLanguage.entries.filter { it != AppLanguage.AUTO }) {
-            assertTrue(language.name, "AppLanguage.${language.name} to R.string.language_${language.name.lowercase()}" in screen)
-        }
+        assertEquals(listOf("en"), locales)
+        assertTrue("localeFilters += \"en\"" in File("build.gradle.kts").readText())
+        assertTrue("AppLanguage.EN" in File("src/main/java/com/reau/app/MainActivity.kt").readText())
+        assertTrue("no choice of language on the screen", "LanguageGroup" !in File("src/main/java/com/reau/app/ui/SettingsScreen.kt").readText())
     }
 }

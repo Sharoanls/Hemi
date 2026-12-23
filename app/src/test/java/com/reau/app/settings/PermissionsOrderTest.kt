@@ -31,6 +31,7 @@ class PermissionsOrderTest {
                 "POST_NOTIFICATIONS", // the projection's own notification and its off button
                 "ANSWER_PHONE_CALLS", "READ_PHONE_STATE", // calls by the joystick (a switch)
                 "RECORD_AUDIO", // Gemini by the joystick (a switch)
+                "SEND_SMS", // Hemi's crash alert (a switch of the garage)
             ),
             rowsOf(AppPermissions.Kind.ASKED),
         )
@@ -45,6 +46,7 @@ class PermissionsOrderTest {
                 "WAKE_LOCK", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", // staying alive with the screen off
                 "FOREGROUND_SERVICE_LOCATION", // the Wi-Fi list behind another app, and the info ring's GPS card
                 "FOREGROUND_SERVICE_MICROPHONE", "MODIFY_AUDIO_SETTINGS", // only for Gemini
+                "USE_FULL_SCREEN_INTENT", "VIBRATE", // only for Hemi's crash alert
             ),
             rowsOf(AppPermissions.Kind.INSTALL),
         )

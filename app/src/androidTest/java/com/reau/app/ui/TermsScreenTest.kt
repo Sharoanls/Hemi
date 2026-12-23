@@ -2,8 +2,6 @@ package com.reau.app.ui
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -59,11 +57,10 @@ class TermsScreenTest {
     }
 
     @Test
-    fun theGateShowsThePortugueseTextAndBothButtons() {
+    fun theGateShowsTheTextAndBothButtons() {
         show(gate = true)
         readToTheEnd()
-        compose.onNodeWithTag("terms_lang_pt").assertIsSelected()
-        compose.onAllNodesWithText("Termos de Uso").assertCountEquals(1)
+        compose.onAllNodesWithText("Terms of Use").assertCountEquals(1)
         compose.onNodeWithTag("terms_accept").assertIsDisplayed()
         compose.onNodeWithTag("terms_decline").assertIsDisplayed()
         compose.onNodeWithTag("back").assertDoesNotExist()
@@ -80,30 +77,11 @@ class TermsScreenTest {
     }
 
     @Test
-    fun theEnglishTextIsOneTapAway() {
-        show(gate = true)
-        compose.onNodeWithTag("terms_lang_en").performClick()
-        compose.onNodeWithTag("terms_lang_en").assertIsSelected()
-        compose.onAllNodesWithText("Terms of Use").assertCountEquals(1)
-    }
-
-    @Test
-    fun theSpanishTextIsOneTapAwayAndHasItsOwnButtons() {
-        show(gate = true)
-        compose.onNodeWithTag("terms_lang_es").performClick()
-        compose.onNodeWithTag("terms_lang_es").assertIsSelected()
-        compose.onAllNodesWithText("Términos de Uso").assertCountEquals(1)
-        readToTheEnd()
-        compose.onNodeWithTag("terms_accept").assertTextContains("Lo leí y acepto")
-        compose.onNodeWithTag("terms_decline").assertTextContains("No acepto")
-    }
-
-    @Test
     fun readFromTheSettingsThereAreNoButtonsAndBackLeaves() {
         show(gate = false)
         compose.onNodeWithTag("terms_accept").assertDoesNotExist()
         compose.onNodeWithTag("terms_decline").assertDoesNotExist()
-        // Already accepted: no language tabs, only the app's own language.
+        // No language tabs: Hemi is in English only.
         compose.onNodeWithTag("terms_lang_pt").assertDoesNotExist()
         compose.onNodeWithTag("terms_lang_en").assertDoesNotExist()
         compose.onNodeWithTag("terms_lang_es").assertDoesNotExist()

@@ -9,23 +9,23 @@ import org.junit.Test
 
 /** The manual check for a newer release on GitHub: how the answer is read and how the versions are compared (nothing is downloaded). */
 class ReleaseCheckTest {
-    private fun page(tag: String) = "https://github.com/Murkiriel/reau/releases/tag/$tag"
+    private fun page(tag: String) = "https://github.com/Sharoanls/Hemi/releases/tag/$tag"
 
     @Test
     fun `the latest release is read from its tag and its page`() {
         val latest = ReleaseCheck.fromFields("v0.2.0", page("v0.2.0")) as ReleaseCheck.Result.Latest
         assertEquals("v0.2.0", latest.tag)
-        assertEquals("https://github.com/Murkiriel/reau/releases/tag/v0.2.0", latest.pageUrl)
+        assertEquals("https://github.com/Sharoanls/Hemi/releases/tag/v0.2.0", latest.pageUrl)
     }
 
     @Test
     fun `a page that is not the project's own is not opened, the project's releases are`() {
         val latest = ReleaseCheck.fromFields("v0.2.0", "https://evil.example/download") as ReleaseCheck.Result.Latest
-        assertEquals("https://github.com/Murkiriel/reau/releases", latest.pageUrl)
+        assertEquals("https://github.com/Sharoanls/Hemi/releases", latest.pageUrl)
         val other = ReleaseCheck.fromFields("v0.2.0", "https://github.com/Someone/else/releases/tag/v0.2.0") as ReleaseCheck.Result.Latest
         assertTrue(other.pageUrl.startsWith(ReleaseCheck.RELEASES_PREFIX))
         val none = ReleaseCheck.fromFields("v0.2.0", "") as ReleaseCheck.Result.Latest
-        assertEquals("https://github.com/Murkiriel/reau/releases", none.pageUrl)
+        assertEquals("https://github.com/Sharoanls/Hemi/releases", none.pageUrl)
     }
 
     @Test
@@ -70,7 +70,7 @@ class ReleaseCheckTest {
 
     @Test
     fun `the address asked is the project's latest release on GitHub's API, over https`() {
-        assertEquals("https://api.github.com/repos/Murkiriel/reau/releases/latest", ReleaseCheck.URL)
+        assertEquals("https://api.github.com/repos/Sharoanls/Hemi/releases/latest", ReleaseCheck.URL)
         assertTrue(ReleaseCheck.RELEASES_PREFIX.startsWith("https://"))
     }
 }

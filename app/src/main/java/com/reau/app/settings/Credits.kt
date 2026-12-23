@@ -110,11 +110,17 @@ object Credits {
                     "JetBrains Mono", "© 2020 The JetBrains Mono Project Authors", OFL, R.string.credit_role_jetbrains_mono,
                     "https://github.com/JetBrains/JetBrainsMono",
                 ),
+                // Hemi: the maps, and the reader of a pump's photo with its models (texts in licenses/).
+                Entry("MapLibre GL JS", "© 2023 MapLibre contributors", "BSD-3-Clause", R.string.credit_role_maplibre, "https://github.com/maplibre/maplibre-gl-js"),
+                Entry("ONNX Runtime", "© Microsoft Corporation", MIT, R.string.credit_role_onnx, "https://github.com/microsoft/onnxruntime"),
                 // The equations behind the day/night theme (data/SolarClock.kt, REau's own code); NOAA's pages are public domain.
                 Entry("NOAA solar position equations", "NOAA Global Monitoring Laboratory", PUBLIC_DOMAIN, R.string.credit_role_noaa,
                     "https://gml.noaa.gov/grad/solcalc/azel.html"),
                 // CC BY 4.0 asks for the credit; the free API asks for "Weather data by Open-Meteo.com" with a link.
                 Entry("Open-Meteo", "© Open-Meteo.com", "CC-BY-4.0", R.string.credit_role_open_meteo, "https://open-meteo.com"),
+                // ODbL asks for the credit; the tiles come from OpenFreeMap in the OpenMapTiles layout (NOTICE).
+                Entry("OpenStreetMap", "© OpenStreetMap contributors", "ODbL-1.0", R.string.credit_role_osm, "https://www.openstreetmap.org/copyright"),
+                Entry("PaddleOCR", "© PaddlePaddle Authors", APACHE, R.string.credit_role_paddle, "https://github.com/PaddlePaddle/PaddleOCR"),
                 // MIT asks for the notice to travel with the code: the licence text is in assets/web/jmuxer.LICENSE, inside the APK.
                 Entry("JMuxer", "© 2018 Samir Das", MIT, R.string.credit_role_jmuxer, "https://github.com/webstream-labs/jmuxer"),
                 Entry("three.js", "© 2010-2026 three.js authors", MIT, R.string.credit_role_threejs, "https://github.com/mrdoob/three.js"),

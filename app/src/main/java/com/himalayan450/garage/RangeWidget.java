@@ -8,6 +8,7 @@ import android.os.Bundle;
 public class RangeWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+        Backup.maybe(c);
         for (int id : ids) WidgetRender.render(c, m, id, RangeWidget.class);
     }
 

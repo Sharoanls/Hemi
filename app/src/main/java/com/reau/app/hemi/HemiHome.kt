@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -125,11 +126,11 @@ private fun NextRide(garage: HemiLink.Garage, say: (String) -> Unit) {
     val shape = MaterialTheme.shapes.large
     val failed = stringResource(R.string.hemi_navigate_failed)
     Box(
-        Modifier.fillMaxWidth().height(168.dp).clip(shape).background(Color(0xFF121820)).border(1.dp, hairline(0.22f), shape)
+        Modifier.fillMaxWidth().height(168.dp).clip(shape).background(Color(0xFF14100D)).border(1.dp, hairline(0.22f), shape)
             .clickable(role = Role.Button) { openGarage(context, if (garage.nextId.isEmpty()) "routes" else "dest-${garage.nextId}") }.testTag("hemi_next_ride"),
     ) {
         photo?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color(0x4D05060A), .4f to Color(0x3305060A), 1f to Color(0xEB05060A))))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color(0x4D000000), .4f to Color(0x33000000), 1f to Color(0xF2000000))))
         Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.hemi_next_ride), color = Color(HanleInk.LIME), style = MaterialTheme.typography.labelMedium)
@@ -137,7 +138,7 @@ private fun NextRide(garage: HemiLink.Garage, say: (String) -> Unit) {
                     Text(stringResource(R.string.hemi_next_none), color = Color(HanleInk.INK), style = MaterialTheme.typography.titleMedium)
                 } else {
                     Text(garage.nextName, color = Color(HanleInk.INK), style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(stringResource(R.string.hemi_next_km, garage.nextKm.toString()), color = Color(0xFFD5D9DF), style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.hemi_next_km, garage.nextKm.toString()), color = Color(0xFFE0D8CF), style = MaterialTheme.typography.bodySmall)
                 }
             }
             if (garage.nextUrl.isNotEmpty()) GoldButton(CardAction(stringResource(R.string.hemi_navigate), "hemi_navigate") { if (!openWeb(context, garage.nextUrl)) say(failed) })
@@ -200,32 +201,33 @@ fun HemiCard(say: (String) -> Unit) {
 private enum class Place(@param:DrawableRes val icon: Int, val label: Int, val page: String?) {
     DASH(R.drawable.ic_hemi_dash, R.string.nav_dash, null),
     COCKPIT(R.drawable.ic_hemi_cockpit, R.string.nav_cockpit, "cockpit"),
-    FUEL(R.drawable.ic_hemi_fuel, R.string.nav_fuel, "fuel"),
-    RIDES(R.drawable.ic_hemi_rides, R.string.nav_rides, "rides"),
+    RIDE(R.drawable.ic_hemi_ride, R.string.nav_ride, "live"),
     ROUTES(R.drawable.ic_hemi_routes, R.string.nav_routes, "routes"),
     MORE(R.drawable.ic_hemi_more, R.string.nav_more, "more"),
 }
 
-/** The bar at the foot, the same six places in the same order as the garage's own, so the two halves read as one app. */
+/** The bar at the foot, the same five places in the same order as the garage's own, with the ride in the middle, so the two halves read as one app. */
 @Composable
 fun HemiBar() {
     val context = LocalContext.current
     val dark = com.reau.app.ui.theme.LocalREauDark.current
     val colors = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().background(if (dark) Color(0xFF0D0E10) else colors.surfaceContainer)) {
+    Column(Modifier.fillMaxWidth().background(if (dark) Color(0xFF050403) else colors.surfaceContainer)) {
         HorizontalDivider(thickness = 1.dp, color = hairline(0.16f, 0.4f))
         Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp)) {
             for (place in Place.entries) {
                 val here = place.page == null
-                val ink = if (here) (if (dark) colors.primary else colors.onSurface) else Color(0xFF8C919A).takeIf { dark } ?: colors.onSurfaceVariant
+                val ride = place == Place.RIDE
+                val ink = if (ride) colors.onPrimary else if (here) (if (dark) colors.primary else colors.onSurface) else Color(0xFF9A9087).takeIf { dark } ?: colors.onSurfaceVariant
                 Column(
-                    Modifier.weight(1f).heightIn(min = 52.dp).clip(MaterialTheme.shapes.small)
+                    Modifier.weight(1f).heightIn(min = 52.dp).clip(MaterialTheme.shapes.medium)
+                        .then(if (ride) Modifier.background(colors.primary) else Modifier)
                         .clickable(enabled = !here, role = Role.Tab) { openGarage(context, place.page.orEmpty()) }
                         .semantics { selected = here }.testTag("nav_${place.name.lowercase()}"),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                 ) {
                     MsIcon(place.icon, 23.dp, ink)
-                    Text(stringResource(place.label), color = ink, fontSize = 12.sp, lineHeight = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                    Text(stringResource(place.label), color = ink, fontSize = 12.sp, lineHeight = 15.sp, fontWeight = if (ride) FontWeight.Bold else null, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                 }
             }
         }

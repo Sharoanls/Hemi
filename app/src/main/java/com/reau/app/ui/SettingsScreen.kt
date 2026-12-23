@@ -34,8 +34,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.reau.app.R
-import com.reau.app.settings.AppLanguage
-import com.reau.app.settings.AppLanguages
 import com.reau.app.settings.MapTheme
 import com.reau.app.settings.REauSettings
 import com.reau.app.ui.components.Info
@@ -84,7 +82,6 @@ fun SettingsScreen(
                     ExperimentalGroup(settings, change)
                     // Then REau's lock mode and the video's encoder: the two most important settings together (the lock mode first since 0.4.1, an official feature now).
                     ScreenKeepGroup(settings, change)
-                    LanguageGroup(actions.onLanguage)
                     MapGroup(settings, change)
                     OnDashGroup(settings, change)
                     JoystickGroup(settings, change, onOpenJoystick)
@@ -100,32 +97,6 @@ fun SettingsScreen(
             }
         }
     }
-}
-
-/** The language of the app: the phone's own, Portuguese, English, Spanish or Hindi; the screens are redrawn at once. */
-@Composable
-private fun LanguageGroup(onLanguage: (AppLanguage) -> Unit) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val names = mapOf(
-        AppLanguage.AUTO to R.string.language_auto, AppLanguage.PT to R.string.language_pt, AppLanguage.EN to R.string.language_en,
-        AppLanguage.ES to R.string.language_es, AppLanguage.HI to R.string.language_hi,
-    )
-    // Held here, not read from the system at each draw: choosing the language the phone already speaks (Portuguese on a
-    // Portuguese phone, or back to Automatic from it) changes no configuration, so the system recreates nothing and
-    // nothing would redraw the highlight. A real change recreates the screen and this starts again from the saved choice.
-    var chosen by remember { mutableStateOf(AppLanguages.current(context)) }
-    SettingsGroup(R.drawable.ic_ms_tune, stringResource(R.string.group_language), listOf(
-        {
-            SegmentedRow(
-                stringResource(R.string.language_title), AppLanguage.entries.map { stringResource(names.getValue(it)) to "language_${it.name}" },
-                AppLanguage.entries.indexOf(chosen), {
-                    chosen = AppLanguage.entries[it]
-                    onLanguage(chosen)
-                },
-                sub = stringResource(R.string.language_sub), now = true, tag = "language",
-            )
-        },
-    ), tag = "group_language")
 }
 
 /** The strip on top: the NA HORA chip and what it means; a tap (or its (i)) opens the whole text. */

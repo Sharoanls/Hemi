@@ -23,10 +23,10 @@ plugins {
 // installed blocked every release signed with the same key. Debug builds of one version share the code (Android reinstalls over an equal
 // versionCode; the time stamp of the build stays in the versionName).
 // Hemi: this is a MODIFIED version of REau (AGPL-3.0). REAU_BASE is the REau release it is built on; the two lines after it are Hemi's own version,
-// by the same scheme (5.0.0 is 35_000_000, above hemi.apk 4.0's versionCode 4, so it installs over it and keeps the garage's data).
+// by the same scheme (5.0.0 was 35_000_000, above hemi.apk 4.0's versionCode 4, so it installs over it and keeps the garage's data).
 val reauBaseVersion = "0.4.1"
-val appVersionName = "5.0.0"
-val releaseVersionCode = 35_000_000
+val appVersionName = "6.0.0"
+val releaseVersionCode = 36_000_000
 val buildTimestamp: String = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yy.MM.dd-HH.mm"))
 val debugVersionCode = releaseVersionCode + 99
 // The commit the APK was built from, for the ride log header; "?" outside a git checkout (so a check of the published APK needs a clone with
@@ -77,6 +77,8 @@ android {
         // ConnectivityManager.requestNetwork(specifier), both added in API 29.
         minSdk = 29
         targetSdk = 36
+        // Hemi: phones only. An emulator's build asks for its own with -PhemiX86.
+        ndk { abiFilters += if (providers.gradleProperty("hemiX86").isPresent) listOf("x86", "x86_64") else listOf("arm64-v8a", "armeabi-v7a") }
         versionCode = releaseVersionCode
         versionName = appVersionName
         buildConfigField("String", "GIT_COMMIT", "\"$buildGitCommit\"")
@@ -147,6 +149,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    // Hemi speaks one language: REau's other texts stay in the source, for bringing in its changes, and out of the APK.
+    androidResources { localeFilters += "en" }
+    // Hemi: the text reader's library is big, so it travels compressed.
+    packaging { jniLibs { useLegacyPackaging = true } }
     buildFeatures {
         compose = true
         buildConfig = true
@@ -213,6 +219,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.protobuf.java)
     implementation(libs.conscrypt.android)
+    // Hemi: runs the two small models that read a photo of a pump, on the phone (MIT).
+    implementation(libs.onnxruntime.android)
     testImplementation(libs.junit)
     // Jazzer (guided fuzzing of the parsers, app/src/test/java/com/reau/app/fuzz): JUnit 5 for its tests, the vintage engine for the JUnit 4 ones.
     testImplementation(platform(libs.junit.bom))

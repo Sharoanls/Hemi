@@ -68,7 +68,7 @@ const grilleTex = () => canvasTex(128, 128, (g, w) => {
 });
 const floorTex = () => canvasTex(512, 512, (g, w) => {
   const c = w / 2, gr = g.createRadialGradient(c, c, 0, c, c, c);
-  gr.addColorStop(0, 'rgba(40,44,52,1)'); gr.addColorStop(.55, 'rgba(22,24,28,1)'); gr.addColorStop(1, 'rgba(11,12,14,0)');
+  gr.addColorStop(0, 'rgba(44,37,31,1)'); gr.addColorStop(.55, 'rgba(22,18,15,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = gr; g.fillRect(0, 0, w, w);
   g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1;
   for (let i = 0; i <= w; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, w); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); }
@@ -92,7 +92,7 @@ function roadTex(dirt) {
 function stoneTex(name, km) {
   return canvasTex(256, 320, (g, w, h) => {
     g.fillStyle = '#f2f0ea'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#f2c230'; g.beginPath(); g.arc(w / 2, 96, w / 2, Math.PI, 0); g.lineTo(w, 96); g.lineTo(0, 96); g.fill(); g.fillRect(0, 60, w, 40);
+    g.fillStyle = '#ff6b00'; g.beginPath(); g.arc(w / 2, 96, w / 2, Math.PI, 0); g.lineTo(w, 96); g.lineTo(0, 96); g.fill(); g.fillRect(0, 60, w, 40);
     g.fillStyle = '#111'; g.textAlign = 'center'; g.font = '700 34px Geist, sans-serif';
     const n = String(name || 'Leh').toUpperCase().slice(0, 12); g.fillText(n, w / 2, 160);
     g.font = '900 86px "Big Shoulders Display", Geist, sans-serif'; g.fillText(String(Math.max(0, Math.round(km))), w / 2, 260);
@@ -174,12 +174,12 @@ export function mount(host, ctx = {}) {
   const camera = new PerspectiveCamera(34, 1, .05, 120);
 
   /* lights */
-  const hemi = new HemisphereLight(0x9aa6b8, 0x0b0c0e, .55); scene.add(hemi);
+  const hemi = new HemisphereLight(0xb8aca2, 0x0b0908, .55); scene.add(hemi);
   const key = new DirectionalLight(0xffffff, 2.4); key.position.set(2.2, 4.2, 2.6); key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -1.8, right: 1.8, top: 1.8, bottom: -1.8, near: .5, far: 12 }); key.shadow.radius = 4; key.shadow.bias = -.0004;
   scene.add(key);
-  const rim = new DirectionalLight(0xd6f36b, .9); rim.position.set(-3, 2.2, -2.4); scene.add(rim);
-  const fill = new DirectionalLight(0x9db8ff, .6); fill.position.set(-1.5, 1.2, 3.2); scene.add(fill);
+  const rim = new DirectionalLight(0xff6b00, .9); rim.position.set(-3, 2.2, -2.4); scene.add(rim);
+  const fill = new DirectionalLight(0xffe2c8, .45); fill.position.set(-1.5, 1.2, 3.2); scene.add(fill);
 
   /* materials */
   const P0 = PAINTS[ctx.colour] || PAINTS['Hanle Black'];
@@ -412,7 +412,7 @@ export function mount(host, ctx = {}) {
   const studio = new Group(); scene.add(studio);
   mk(new PlaneGeometry(6, 6), new MeshBasicMaterial({ map: floorTex(), transparent: true, depthWrite: false, toneMapped: false }), studio, V(0, -.001, 0), [-Math.PI / 2, 0, 0], false);
   const shadowPlane = mk(new PlaneGeometry(8, 8), new ShadowMaterial({ opacity: .55 }), scene, V(0, 0, 0), [-Math.PI / 2, 0, 0], false); shadowPlane.receiveShadow = true;
-  const ringMat = new MeshBasicMaterial({ color: 0xd6f36b, transparent: true, opacity: .35, blending: AdditiveBlending, depthWrite: false });
+  const ringMat = new MeshBasicMaterial({ color: 0xff6b00, transparent: true, opacity: .35, blending: AdditiveBlending, depthWrite: false });
   const ring = mk(new RingGeometry(1.42, 1.435, 128), ringMat, studio, V(0, .002, 0), [-Math.PI / 2, 0, 0], false);
 
   const world = new Group(); world.visible = false; scene.add(world);
@@ -420,15 +420,15 @@ export function mount(host, ctx = {}) {
   [roadT, dirtT].forEach(t => t.repeat.set(10, 1));
   const roadMat = new MeshStandardMaterial({ map: roadT, roughness: .95 });
   const road = mk(new PlaneGeometry(60, 4.2), roadMat, world, V(0, -.002, .9), [-Math.PI / 2, 0, 0], false); road.receiveShadow = true;
-  const sideMat = new MeshStandardMaterial({ color: 0x1d2219, roughness: 1 });
+  const sideMat = new MeshStandardMaterial({ color: 0x15110d, roughness: 1 });
   [1, -1].forEach(s => mk(new PlaneGeometry(60, 30), sideMat, world, V(0, -.004, .9 + s * 17.1), [-Math.PI / 2, 0, 0], false));
-  const treeN = 46, trees = new InstancedMesh(new ConeGeometry(.55, 2.2, 6), new MeshStandardMaterial({ color: 0x23301f, roughness: 1, flatShading: true }), treeN);
+  const treeN = 46, trees = new InstancedMesh(new ConeGeometry(.55, 2.2, 6), new MeshStandardMaterial({ color: 0x2a2118, roughness: 1, flatShading: true }), treeN);
   const treeP = []; for (let i = 0; i < treeN; i++) treeP.push({ x: -30 + Math.random() * 60, z: (i % 2 ? 1 : -1) * (3.6 + Math.random() * 9) + .9, s: .7 + Math.random() * .9 });
   world.add(trees);
   const stoneG = new Group(); world.add(stoneG);
   const stoneFace = new MeshBasicMaterial({ map: stoneTex(ctx.next && ctx.next.name, 0) });
   mk(new BoxGeometry(.12, .42, .26), new MeshStandardMaterial({ color: 0xefede6, roughness: .8 }), stoneG, V(0, .21, 0));
-  mk(new CylinderGeometry(.13, .13, .12, 24, 1, false, 0, Math.PI), new MeshStandardMaterial({ color: 0xf2c230, roughness: .6 }), stoneG, V(0, .42, 0), [0, 0, Math.PI / 2]);
+  mk(new CylinderGeometry(.13, .13, .12, 24, 1, false, 0, Math.PI), new MeshStandardMaterial({ color: 0xff6b00, roughness: .6 }), stoneG, V(0, .42, 0), [0, 0, Math.PI / 2]);
   mk(new PlaneGeometry(.25, .32), stoneFace, stoneG, V(-.061, .25, 0), [0, -Math.PI / 2, 0], false);
   stoneG.position.set(14, 0, -1.55);
   const dustN = 140, dustGeo = new BufferGeometry(), dustPos = new Float32Array(dustN * 3), dustV = [];
@@ -442,7 +442,7 @@ export function mount(host, ctx = {}) {
 
   /* ---------- measurement lines ---------- */
   const meas = new Group(); meas.visible = false; scene.add(meas);
-  const lm = new LineBasicMaterial({ color: 0xd6f36b, transparent: true, opacity: .9 });
+  const lm = new LineBasicMaterial({ color: 0xff6b00, transparent: true, opacity: .9 });
   const line = (a, b) => { const g = new BufferGeometry().setFromPoints([a, b]); meas.add(new Line(g, lm)); };
   const zM = .5;
   line(V(-.28, 0, zM), V(-.28, .825 + .3 * 0, zM)); line(V(-.34, .825, zM), V(-.22, .825, zM));
@@ -517,24 +517,24 @@ export function mount(host, ctx = {}) {
     const sweep = since < 1.4 ? Math.sin(Math.min(1, since / 1.4) * Math.PI) : null;
     const rpmF = sweep != null ? sweep : st.rpm / 9000;
     g.lineWidth = 26; g.lineCap = 'round'; g.strokeStyle = '#1c1f24'; g.beginPath(); g.arc(c, c, c - 34, Math.PI * .75, Math.PI * 2.25); g.stroke();
-    g.strokeStyle = rpmF > .92 ? '#ff5d50' : '#d6f36b'; g.beginPath(); g.arc(c, c, c - 34, Math.PI * .75, Math.PI * (.75 + 1.5 * clamp(rpmF, 0, 1))); g.stroke();
+    g.strokeStyle = rpmF > .92 ? '#ff5d50' : '#ff6b00'; g.beginPath(); g.arc(c, c, c - 34, Math.PI * .75, Math.PI * (.75 + 1.5 * clamp(rpmF, 0, 1))); g.stroke();
     g.fillStyle = '#ff5d50'; g.beginPath(); g.arc(c, c, c - 34, Math.PI * (.75 + 1.5 * .92), Math.PI * 2.25); g.arc(c, c, c - 50, Math.PI * 2.25, Math.PI * (.75 + 1.5 * .92), true); g.globalAlpha = .35; g.fill(); g.globalAlpha = 1;
     g.textAlign = 'center'; g.fillStyle = '#eef0f2';
     const D = getD();
     if (st.ride || st.speed > .5) {
       g.font = '900 170px "Big Shoulders Display", Geist, sans-serif'; g.fillText(String(Math.round(st.speed)), c, c + 40);
       g.font = '600 30px Geist, sans-serif'; g.fillStyle = '#a3a8b0'; g.fillText('km/h', c, c + 84);
-      g.fillStyle = '#d6f36b'; g.font = '800 30px Geist, sans-serif'; g.fillText(st.dirt ? 'ECO' : 'PERFORMANCE', c, c - 112);
+      g.fillStyle = '#ff6b00'; g.font = '800 30px Geist, sans-serif'; g.fillText(st.dirt ? 'ECO' : 'PERFORMANCE', c, c - 112);
       g.fillStyle = '#a3a8b0'; g.font = '500 26px Geist, sans-serif'; g.fillText('TRIP ' + st.trip.toFixed(2) + ' km', c, c + 140);
     } else {
       const d = new Date(); g.font = '600 32px Geist, sans-serif'; g.fillStyle = '#a3a8b0'; g.fillText(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), c, c - 112);
       g.fillStyle = '#eef0f2'; g.font = '900 92px "Big Shoulders Display", Geist, sans-serif'; g.fillText(D.odo != null ? Math.round(D.odo).toLocaleString('en-IN') : '—', c, c + 10);
       g.font = '600 24px Geist, sans-serif'; g.fillStyle = '#a3a8b0'; g.fillText('ODO km', c, c + 44);
-      g.fillStyle = '#d6f36b'; g.font = '700 28px Geist, sans-serif'; g.fillText(D.range != null ? 'RANGE ' + Math.round(D.range) + ' km' : 'RANGE —', c, c + 92);
+      g.fillStyle = '#ff6b00'; g.font = '700 28px Geist, sans-serif'; g.fillText(D.range != null ? 'RANGE ' + Math.round(D.range) + ' km' : 'RANGE —', c, c + 92);
       if (D.next) { g.fillStyle = '#eef0f2'; g.font = '600 24px Geist, sans-serif'; g.fillText('▲ ' + D.next.name + ' · ' + Math.round(D.next.km) + ' km', c, c + 140); }
     }
-    g.fillStyle = '#0b0c0e'; g.strokeStyle = '#d6f36b'; g.lineWidth = 4; g.beginPath(); g.arc(c + 150, c + 10, 34, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = '#d6f36b'; g.font = '900 46px "Big Shoulders Display", Geist, sans-serif'; g.fillText(st.gear ? String(st.gear) : 'N', c + 150, c + 26);
+    g.fillStyle = '#0b0c0e'; g.strokeStyle = '#ff6b00'; g.lineWidth = 4; g.beginPath(); g.arc(c + 150, c + 10, 34, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#ff6b00'; g.font = '900 46px "Big Shoulders Display", Geist, sans-serif'; g.fillText(st.gear ? String(st.gear) : 'N', c + 150, c + 26);
     const fl = D.fuelFrac != null ? D.fuelFrac : .6; for (let i = 0; i < 8; i++) { g.fillStyle = i < Math.round(fl * 8) ? (fl < .2 ? '#f5a524' : '#eef0f2') : '#24262b'; g.fillRect(c - 196 + i * 11, c - 14 - i * 4, 8, 24 + i * 4); }
     g.restore(); tftTex.needsUpdate = true;
   }
@@ -625,7 +625,7 @@ export function mount(host, ctx = {}) {
         if (p.l > 0) { p.l -= dt; p.x += (p.vx - ms) * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.vy -= .6 * dt; dustPos[i * 3] = p.x; dustPos[i * 3 + 1] = p.l > 0 ? Math.max(0, p.y) : -5; dustPos[i * 3 + 2] = p.z; }
       }
       dustGeo.attributes.position.needsUpdate = true;
-      scene.fog = scene.fog || new Fog(0x0b0c0e, 7, 26);
+      scene.fog = scene.fog || new Fog(0x000000, 7, 26);
     } else { scene.fog = null; ring.material.opacity = .22 + Math.sin(now * .002) * .12; }
     // lights / night
     st.nightT += ((st.night ? 1 : 0) - st.nightT) * Math.min(1, dt * 3);

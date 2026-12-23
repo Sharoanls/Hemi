@@ -62,14 +62,9 @@ import kotlinx.coroutines.withContext
 @Composable
 fun TermsScreen(gate: Boolean, onAccept: () -> Unit, onDecline: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
-    val appLanguage = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
-    val appIndex = Terms.tabOf(appLanguage)
-    var picked by rememberSaveable { mutableIntStateOf(appIndex) }
-    // Before accepting, the three tabs (the rider may read any); once accepted, only the app's own language.
-    val language = if (gate) picked else appIndex
-    val portuguese = remember { Terms.load(context, Terms.ASSET_PT) }
+    // Hemi speaks English only; REau's terms in Portuguese and Spanish stay in the source.
+    val language = Terms.TAB_EN
     val english = remember { Terms.load(context, Terms.ASSET_EN) }
-    val spanish = remember { Terms.load(context, Terms.ASSET_ES) }
     BackHandler(onBack = if (gate) onDecline else onBack)
     val scroll = rememberScrollState()
     // Once the end was reached it stays reached (the other tab, a turn of the phone): the rider has read the terms.
@@ -83,21 +78,11 @@ fun TermsScreen(gate: Boolean, onAccept: () -> Unit, onDecline: () -> Unit, onBa
                     .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp).testTag("terms_text"),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                if (gate) {
-                    TabRail(
-                        listOf(
-                            TabOption(stringResource(R.string.terms_lang_pt), null, "terms_lang_pt"),
-                            TabOption(stringResource(R.string.terms_lang_en), null, "terms_lang_en"),
-                            TabOption(stringResource(R.string.terms_lang_es), null, "terms_lang_es"),
-                        ),
-                        language, { picked = it },
-                    )
-                }
                 Text(
                     stringResource(R.string.hemi_terms_note), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.testTag("hemi_terms_note"),
                 )
-                when (language) { Terms.TAB_PT -> portuguese; Terms.TAB_ES -> spanish; else -> english }.forEach { BlockView(it) }
+                english.forEach { BlockView(it) }
             }
             if (gate) TermsFoot(readToEnd, language, scroll, onAccept, onDecline)
         }

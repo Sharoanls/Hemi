@@ -6,49 +6,48 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// Hemi's palette, "Hanle": the gloss black of the bike, the lime of the garage, and the night sky of Hanle. The names are REau's (Ouro was its gold,
+// Hemi's palette, "First light": the true black of Hanle's night and the orange that comes up behind the ridges. One accent, warm greys, nothing else. The names are REau's (Ouro was its gold,
 // Carvao its charcoal, Marfim its ivory): kept, so that a change of REau's screens can still be brought in; only the values are Hemi's.
 
 // The 5 brand colours
-val Ouro = Color(0xFFD6F36B)       // main action, active states
-val OuroSuave = Color(0xFFA3A8B0)  // borders, supporting text
-val Carvao = Color(0xFF16181C)     // surface (dark) · chrome (light)
-val Grafite = Color(0xFF0B0C0E)    // background (dark) · text (light)
-val Marfim = Color(0xFFEEF0F2)     // text (dark) · background (light)
+val Ouro = Color(0xFFFF6B00)       // main action, active states
+val OuroSuave = Color(0xFFB3AAA1)  // borders, supporting text
+val Carvao = Color(0xFF131110)     // surface (dark) · chrome (light)
+val Grafite = Color(0xFF000000)    // background (dark) · text (light)
+val Marfim = Color(0xFFF7F3EE)     // text (dark) · background (light)
 // The 4 status colours of the dark theme (the light one has darker tones of its own, below)
-val StatusErro = Color(0xFFFF5D50)
-val StatusSucesso = Color(0xFF57C98A)
-val StatusAtencao = Color(0xFFF5A524)
-val StatusInfo = Color(0xFF6FA8FF)
+val StatusErro = Color(0xFFFF4D5E)
+val StatusSucesso = Color(0xFFFF9A4D)
+val StatusAtencao = Color(0xFFFFC53D)
+val StatusInfo = Color(0xFFC9BFB5)
 // The error colour as TEXT (an experimental row's letters, "Delete", "Forget"): StatusErro reads at 3.9:1 on Carvão and 3.5:1 on Marfim,
 // under the 4.5:1 small text needs. A lighter red on the dark theme and a darker one on the light theme; the status icons keep StatusErro.
-val ErroTextoNoEscuro = Color(0xFFFF7A6E)
+val ErroTextoNoEscuro = Color(0xFFFF7C88)
 val ErroTextoNoClaro = Color(0xFFB3261E)
 // The other states as TEXT in the dark theme (a card's title, "Granted", "Servidor ligado"): the brand's green (4.0:1 on Carvão), orange
 // (4.3:1) and blue (4.2:1) are under the 4.5:1 small text needs. Lighter ones for the letters; the icons and borders keep the brand's,
 // which read at 3:1 or more on every ground. In the light theme the letters are Grafite (the icon carries the colour).
-val SucessoTextoNoEscuro = Color(0xFF74D69F)
-val AtencaoTextoNoEscuro = Color(0xFFF8B84E)
-val InfoTextoNoEscuro = Color(0xFF8AB8FF)
-// The rain pill of the Clima screen: the amount in a deep blue in the light theme (5.2:1 on Marfim; the dark theme writes it in
-// InfoTextoNoEscuro), on a pill of its own: the rain blue of the icons (0xFF1E88E5) at 14% over Carvao in the dark theme and at 12% over
-// Marfim in the light one (each is the most the text still reads at 4.5:1 on, and the pill still steps 1.1:1 or more from the card).
-val ChuvaTextoNoClaro = Color(0xFF1A5FA8)
-val ChuvaFundoNoEscuro = Color(0xFF1F2C3D)
-val ChuvaFundoNoClaro = Color(0xFFD3E0EE)
+val SucessoTextoNoEscuro = Color(0xFFFFB378)
+val AtencaoTextoNoEscuro = Color(0xFFFFD166)
+val InfoTextoNoEscuro = Color(0xFFD9CFC5)
+// The rain pill of the Clima screen: its amount and its fill, warm like the rest, reading at 4.5:1 or more on the pill and on the card, with the
+// pill stepping 1.1:1 or more from the card (StatusContrastTest). In the dark theme the amount is InfoTextoNoEscuro.
+val ChuvaTextoNoClaro = Color(0xFF7A3A08)
+val ChuvaFundoNoEscuro = Color(0xFF241D17)
+val ChuvaFundoNoClaro = Color(0xFFF1E3D6)
 
 // The light theme's cards, and its status icons (the dark theme's are too pale for 3:1 on a light ground).
 val Papel = Color(0xFFFFFFFF)
 val ErroNoClaro = Color(0xFFD23A2E)
-val SucessoNoClaro = Color(0xFF1E8751)
+val SucessoNoClaro = Color(0xFFB84A00)
 val AtencaoNoClaro = Color(0xFFB05E00)
-val InfoNoClaro = Color(0xFF2F6FD0)
+val InfoNoClaro = Color(0xFF6B5F54)
 
 // Blends worked out beforehand (Material 3 wants solid colours)
-private val OuroSobreGrafite12 = Color(0xFF232819)  // Ouro 12% over Grafite
-private val OuroSobreMarfim12 = Color(0xFFEBF0E2)   // Ouro 12% over Marfim
-private val OuroSuaveSobreGrafite22 = Color(0xFF2B2E34)
-private val Grafite62SobreMarfim = Color(0xFF5A5F68) // supporting text in the light theme
+private val OuroSobreGrafite12 = Color(0xFF1F0D00)  // Ouro 12% over Grafite
+private val OuroSobreMarfim12 = Color(0xFFF9E3D0)   // Ouro 12% over Marfim
+private val OuroSuaveSobreGrafite22 = Color(0xFF2B2622)
+private val Grafite62SobreMarfim = Color(0xFF655C54) // supporting text in the light theme
 
 val REauDark = darkColorScheme(
     primary = Ouro, onPrimary = Grafite,
@@ -97,7 +96,7 @@ data class REauStatusColors(
     val errorText: Color = ErroTextoNoEscuro,
     /** The rain pill's amount ("4,2 mm"): blue in both themes, 4.5:1 on the pill and on the card. */
     val rainText: Color = InfoTextoNoEscuro,
-    /** The rain pill's fill: a faint blue, a step from the card (the border is the rain blue of the icons), solid. */
+    /** The rain pill's fill: a step from the card, solid. */
     val rainChip: Color = ChuvaFundoNoEscuro,
 )
 

@@ -19,7 +19,11 @@ What Hemi changes, and where:
   - com/himalayan450/garage/ and assets/www/ (new): the garage (fuel, rides,
     routes, skills, the 3D motorcycle) and its home-screen widgets, in a process
     of their own.
-  - The check for a new version compares the REau that Hemi is built on.
+  - com/himalayan450/garage/RideService and the classes around it (new in 6.0):
+    recorded rides, the crash alert, group rides, maps kept on the phone, the
+    weekly backup and the reader of a pump's photo.
+  - The check for a new version looks at Hemi's own releases, and the app is in
+    English only (REau's translations stay in res/ and are not built in).
   The dash's protocol, the video, the Wi-Fi and Android Auto's receiver are
   REau's, not changed. The texts of the interface say Hemi where they said REau;
   the terms of use are REau's own.
@@ -28,6 +32,32 @@ three.js (MIT License)
   Copyright (c) 2010-2026 three.js authors. https://github.com/mrdoob/three.js
   Bundled in assets/www/js/bike3d.js, which draws the garage's 3D motorcycle (the
   motorcycle itself is Hemi's own code). Text in licenses/three.js-MIT.txt.
+
+MapLibre GL JS 4.7.1 (BSD 3-Clause License)
+  Copyright (c) 2023, MapLibre contributors; Copyright (c) 2020, Mapbox.
+  https://github.com/maplibre/maplibre-gl-js
+  assets/www/js/maplibre-gl.js and .css, unchanged. It draws the garage's maps.
+  Text in licenses/maplibre-gl-js-BSD-3-Clause.txt.
+
+Map data and tiles
+  (c) OpenStreetMap contributors, under the Open Database License 1.0:
+  https://www.openstreetmap.org/copyright
+  The tiles are OpenFreeMap's (https://openfreemap.org), in the OpenMapTiles
+  layout ((c) OpenMapTiles, https://www.openmaptiles.org). The petrol pumps on a
+  route are read from the same tiles. None of this data is inside the APK: the
+  phone fetches it, and keeps the roads the rider saves.
+
+ONNX Runtime 1.22.0 (MIT License)
+  Copyright (c) Microsoft Corporation. https://github.com/microsoft/onnxruntime
+  It runs the two models below on the phone. Text in licenses/onnxruntime-MIT.txt.
+
+PaddleOCR (Apache License 2.0)
+  Copyright (c) PaddlePaddle Authors. https://github.com/PaddlePaddle/PaddleOCR
+  assets/ocr/det.onnx and rec.onnx are its PP-OCRv3 models for finding and for
+  reading text, as RapidOCR (Apache License 2.0, https://github.com/RapidAI/RapidOCR)
+  converts them to ONNX. Changed for Hemi: the reader keeps only the characters
+  listed in chars.txt, and its numbers are stored in 16 bits. The code that uses
+  them (PumpReader.java) is Hemi's own. Text in licenses/Apache-2.0.txt.
 
 The photographs in assets/www/img come from Wikimedia Commons, each under the
 licence its author gave it: the garage credits every one of them beside the photo

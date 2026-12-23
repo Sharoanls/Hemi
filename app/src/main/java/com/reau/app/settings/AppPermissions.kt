@@ -34,6 +34,7 @@ object AppPermissions {
         Explained(P + "ANSWER_PHONE_CALLS", Kind.ASKED, R.string.perm_answer_calls_title, R.string.perm_answer_calls_why),
         Explained(P + "READ_PHONE_STATE", Kind.ASKED, R.string.perm_phone_state_title, R.string.perm_phone_state_why),
         Explained(P + "RECORD_AUDIO", Kind.ASKED, R.string.perm_microphone_title, R.string.perm_microphone_why),
+        Explained(P + "SEND_SMS", Kind.ASKED, R.string.perm_sms_title, R.string.perm_sms_why),
         Explained(P + "INTERNET", Kind.INSTALL, R.string.perm_internet_title, R.string.perm_internet_why),
         Explained(P + "FOREGROUND_SERVICE", Kind.INSTALL, R.string.perm_foreground_title, R.string.perm_foreground_why),
         Explained(P + "FOREGROUND_SERVICE_CONNECTED_DEVICE", Kind.INSTALL, R.string.perm_foreground_device_title, R.string.perm_foreground_device_why),
@@ -46,6 +47,8 @@ object AppPermissions {
         Explained(P + "FOREGROUND_SERVICE_LOCATION", Kind.INSTALL, R.string.perm_foreground_location_title, R.string.perm_foreground_location_why),
         Explained(P + "FOREGROUND_SERVICE_MICROPHONE", Kind.INSTALL, R.string.perm_foreground_mic_title, R.string.perm_foreground_mic_why),
         Explained(P + "MODIFY_AUDIO_SETTINGS", Kind.INSTALL, R.string.perm_audio_settings_title, R.string.perm_audio_settings_why),
+        Explained(P + "USE_FULL_SCREEN_INTENT", Kind.INSTALL, R.string.perm_full_screen_title, R.string.perm_full_screen_why),
+        Explained(P + "VIBRATE", Kind.INSTALL, R.string.perm_vibrate_title, R.string.perm_vibrate_why),
     )
     private val byName = catalog.associateBy { it.permission }
 
@@ -57,6 +60,7 @@ object AppPermissions {
 
     private const val TIRAMISU = 33
     private const val MICROPHONE = P + "RECORD_AUDIO"
+    private const val SMS = P + "SEND_SMS"
     private val PHONE = listOf(P + "ANSWER_PHONE_CALLS", P + "READ_PHONE_STATE")
     private const val FINE_LOCATION = P + "ACCESS_FINE_LOCATION"
     private const val COARSE_LOCATION = P + "ACCESS_COARSE_LOCATION"
@@ -98,6 +102,8 @@ object AppPermissions {
     fun optional(row: Row, functions: Functions, locationAllowed: Boolean): Boolean = when (row.explained.permission) {
         in PHONE -> !functions.answerCalls
         MICROPHONE -> !functions.gemini
+        // The garage asks for it when the rider turns the crash alert on.
+        SMS -> true
         in LOCATION -> !locationAllowed
         else -> false
     }

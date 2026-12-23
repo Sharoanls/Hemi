@@ -33,7 +33,8 @@ class CreditsTest {
         assertEquals(
             listOf(
                 "Big Shoulders Display", "Geist", "AndroidX and Jetpack Compose", "Conscrypt", "Material Symbols", "protobuf-java",
-                "Kotlin and kotlinx-coroutines", "JetBrains Mono", "NOAA solar position equations", "Open-Meteo", "JMuxer", "three.js",
+                "Kotlin and kotlinx-coroutines", "JetBrains Mono", "MapLibre GL JS", "ONNX Runtime", "NOAA solar position equations", "Open-Meteo",
+                "OpenStreetMap", "PaddleOCR", "JMuxer", "three.js",
             ),
             libs.map { it.name },
         )
@@ -53,6 +54,8 @@ class CreditsTest {
             "NOAA solar position equations" to "Public domain",
             // The player of the page the web server gives the browsers, inside the APK's assets.
             "JMuxer" to "MIT",
+            // Hemi's maps and the reader of a pump's photo.
+            "MapLibre GL JS" to "BSD-3-Clause", "ONNX Runtime" to "MIT", "OpenStreetMap" to "ODbL-1.0", "PaddleOCR" to "Apache-2.0",
             // The fonts and the icons inside the APK.
             "Big Shoulders Display" to "OFL-1.1", "Geist" to "OFL-1.1", "three.js" to "MIT", "JetBrains Mono" to "OFL-1.1", "Material Symbols" to "Apache-2.0",
         )

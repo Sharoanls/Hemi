@@ -26,6 +26,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Hemi: the crash alert's text to the contacts the rider chose, its screen over the lock screen, and its vibration. -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- The joystick answers and ends calls, behind a switch (on by default; asked on the permissions page, or when switched on again). -->
     <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
@@ -41,6 +45,8 @@
 
     <!-- Reading which Android Auto is installed (its version goes in the diagnostics log). Without this entry
          Android 11+ answers "no such package" for any app this one does not otherwise see. -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
     <queries>
         <package android:name="com.google.android.projection.gearhead" />
         <!-- The store app and the browser that can show Android Auto's page, when it is not installed (market: first, then https:). -->
@@ -135,6 +141,24 @@
             android:process=":garage"
             android:taskAffinity=""
             android:theme="@style/WDialog" />
+        <!-- Hemi: records the ride, watches for a crash and shares the place with the group, in the garage's process. -->
+        <service
+            android:name="com.himalayan450.garage.RideService"
+            android:exported="false"
+            android:foregroundServiceType="location"
+            android:process=":garage" />
+        <activity
+            android:name="com.himalayan450.garage.CrashActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:process=":garage"
+            android:screenOrientation="portrait"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/AppTheme"
+            android:turnScreenOn="true"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
         <receiver android:name="com.himalayan450.garage.RangeWidget" android:exported="true" android:label="@string/w_small" android:process=":garage">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_small_info" />

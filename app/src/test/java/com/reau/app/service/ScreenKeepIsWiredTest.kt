@@ -247,7 +247,8 @@ class ScreenKeepIsWiredTest {
         assertFalse(File("src/main/java/com/reau/app/ui/ScreenKeepActivity.kt").exists())
         assertEquals("WAKE_LOCK was already there", 1, Regex("""android\.permission\.WAKE_LOCK""").findAll(manifest).count())
         assertFalse("no permission to draw over other apps", "SYSTEM_ALERT_WINDOW" in manifest)
-        assertFalse("no full-screen intent", "USE_FULL_SCREEN_INTENT" in manifest)
+        // Hemi's crash alert uses it; the screen keeper does not.
+        assertFalse("no full-screen intent", "setFullScreenIntent" in source("service/ScreenKeeper.kt"))
     }
 
     @Test

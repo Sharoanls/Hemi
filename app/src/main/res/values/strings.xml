@@ -203,7 +203,7 @@
     <string name="joystick_action_open_music">Open music</string>
     <string name="joystick_ghost_side">This side sometimes fires together with the center.</string>
     <string name="permissions_title">Permissions</string>
-    <string name="permissions_intro">What leaves the phone goes to the dash, to your network only with the network server on, and to the internet only for weather and updates (more in \"Hemi and your data\").</string>
+    <string name="permissions_intro">What leaves the phone goes to the dash, to your network only with the network server on, and to the internet for weather, updates and the garage (more in \"Hemi and your data\").</string>
     <string name="permissions_open_app_settings">Open Hemi’s permissions in Android</string>
     <string name="permissions_section_special">Special access (you turn these on yourself)</string>
     <string name="permissions_section_asked">Up to you (Android asks, or you allow them in settings)</string>
@@ -227,7 +227,7 @@
     <string name="perm_location_title">Location (approximate and precise)</string>
     <string name="perm_location_why">Lets Hemi find the dash in the Wi-Fi list behind another app; with \"Use location\", the position rounded to 11 km for sun and weather, and the GPS heading on the ring.</string>
     <string name="perm_internet_title">Open network connections</string>
-    <string name="perm_internet_why">Android requires it for any connection, but Hemi uses the internet only for the optional weather (Open-Meteo) and the update check (GitHub), when you tap or once a day.</string>
+    <string name="perm_internet_why">Android requires it for any connection: Hemi uses it for the weather (Open-Meteo), the update check (GitHub) and the garage’s maps, routes, photos and group rides.</string>
     <string name="perm_network_state_title">View networks</string>
     <string name="perm_network_state_why">Know whether the dash Wi-Fi is connected and notice when it drops, to reconnect.</string>
     <string name="perm_wifi_state_title">View Wi-Fi</string>
@@ -248,6 +248,12 @@
     <string name="perm_wake_lock_why">Keep the processor and Wi-Fi awake with the screen off while the projection is on; released when it turns off.</string>
     <string name="perm_audio_settings_title">Audio settings</string>
     <string name="perm_audio_settings_why">Choose the Bluetooth headset’s microphone for Gemini by joystick.</string>
+    <string name="perm_sms_title">Text messages</string>
+    <string name="perm_sms_why">Sends your place to your chosen contacts when nobody answers the crash alert.</string>
+    <string name="perm_full_screen_title">Full screen over the lock screen</string>
+    <string name="perm_full_screen_why">Shows the crash alert, with its \"I\'m OK\" button, when the phone is locked.</string>
+    <string name="perm_vibrate_title">Vibration</string>
+    <string name="perm_vibrate_why">Vibrates the phone while the crash alert counts down.</string>
     <string name="perm_battery_request_title">Ask to leave battery optimization</string>
     <string name="perm_battery_request_why">Lets Hemi show Android’s request to leave battery optimization, and on its own it changes nothing.</string>
     <string name="perm_library_title">Internal library permission</string>
@@ -263,13 +269,15 @@
     <string name="about_data_what_title">What Hemi is</string>
     <string name="about_data_what">A local bridge between the phone’s Android Auto and the motorcycle’s dash: it adapts the picture, with music, caller and phone status, and sends it over the dash’s Wi-Fi.</string>
     <string name="about_data_leaves_title">What leaves the phone</string>
-    <string name="about_data_leaves">To the dash, over its Wi-Fi: the picture and, with switches on, music, caller and phone status; to the internet, only the optional weather and the update check, on a tap or daily.</string>
+    <string name="about_data_leaves">To the dash, over its Wi-Fi: the picture and, with switches on, music, caller and phone status; to the internet: the weather, the update check, on a tap or daily, and the garage.</string>
+    <string name="about_data_garage_title">The garage online</string>
+    <string name="about_data_garage">Maps, routes and photos come from public services that see the place asked for; group positions go encrypted, and an unanswered crash alert texts yours to your contacts.</string>
     <string name="about_data_web_title">The browser (only if you turn it on)</string>
     <string name="about_data_web">With \"Turn on the network server\" on (off by default), anyone on your network who enters the PIN sees the Android Auto picture, unencrypted, so don’t use it on strangers’ networks.</string>
     <string name="about_data_stays_title">What stays on the phone</string>
     <string name="about_data_stays">The diagnostic log has no position, streets, songs or caller; optional recordings (off by default) do; all stay on the phone, the crash report even with log off, and leave only through \"Share\".</string>
     <string name="about_data_sensors_title">The phone’s sensors</string>
-    <string name="about_data_sensors">Lock mode reads proximity and light only on the phone; nothing leaves it, and the log keeps each sensor’s name, maker, type and readings (near/far, light), never a position or what identifies you.</string>
+    <string name="about_data_sensors">On the phone only, lock mode reads proximity and light and the crash alert reads motion; the log keeps the lock sensors’ name, maker, type and readings, never your position.</string>
     <string name="about_data_kept_title">What Hemi remembers about the dash</string>
     <string name="about_data_kept">The dash’s Wi-Fi name and password and what it reported, encrypted with a key kept by Android, and the rounded position and last weather, if they exist, in the app’s folder.</string>
     <string name="about_data_control_title">What you control</string>
@@ -729,7 +737,7 @@
     <string name="permissions_count">%1$d/%2$d</string>
 
     <!-- The redesign's "O REau e os seus dados". -->
-    <string name="about_summary_internet">Uses the internet only for weather (on the dash or in the info ring), once the location is allowed, and to check for a new version, when you tap or once a day.</string>
+    <string name="about_summary_internet">Uses the internet for weather, once the location is allowed, to check for a new version, when you tap or once a day, and for the garage’s maps, routes and groups.</string>
     <string name="about_summary_dash">Sends data only to your motorcycle’s dash (and, if you turn on the network server, to your local network).</string>
     <string name="about_summary_log">The log stays on the phone, without your location.</string>
     <string name="about_open_all">Expand all</string>
@@ -931,7 +939,7 @@
     <string name="update_button_check">Check now</string>
     <string name="update_button_open">See the release</string>
     <string name="update_notice_title">Notify when there is an update</string>
-    <string name="update_notice_sub">Once a day, with internet, REau asks GitHub (api.github.com) for the latest version, with no account and nothing about you, and tells you once per version. Nothing is downloaded or installed.</string>
+    <string name="update_notice_sub">Once a day, with internet, Hemi asks GitHub (api.github.com) for the latest version, with no account and nothing about you, and tells you once per version. Nothing is downloaded or installed.</string>
 
     <string name="warn_wifi_off_title">Phone Wi-Fi is off</string>
     <string name="wifi_off_warning">Phone Wi-Fi is off: turn on Wi-Fi to connect to the dash</string>
@@ -1082,13 +1090,16 @@
     <string name="aa_repair_warning">Android Auto stopped answering after the USB changed (the cable or the charger). Tap the button, then in Android Auto’s developer settings tap ⋮ and choose \"Stop head unit server\", then ⋮ and \"Start head unit server\" (not \"Exit developer mode\", which is right below). Hemi connects again by itself.</string>
     <string name="lock_aa_repair">Android Auto froze. Stop the bike and unlock to fix it.</string>
     <string name="credit_role_threejs">Draws the 3D motorcycle in the garage</string>
+    <string name="credit_role_maplibre">Draws the garage\'s maps</string>
+    <string name="credit_role_onnx">Runs the models that read a pump\'s photo, on the phone</string>
+    <string name="credit_role_osm">The maps\' data, with the tiles of OpenFreeMap</string>
+    <string name="credit_role_paddle">The models that find and read the text in a photo</string>
 
     <!-- Hemi: the dial, the garage on the main screen, the bar shared with the garage, and what says this is a modified version. -->
     <string name="hemi_dial_range">km left, from the bike</string>
     <string name="hemi_dial_range_est">km left, estimated</string>
     <string name="hemi_dial_low">Low fuel</string>
     <string name="hemi_dial_ready">Himalayan 450</string>
-    <string name="hemi_dial_on_for">on for</string>
     <string name="hemi_dial_cd">Dashboard dial</string>
     <string name="hemi_garage">Garage</string>
     <string name="hemi_next_ride">Next ride</string>
@@ -1110,8 +1121,7 @@
     <string name="hemi_terms_note">Hemi is a modified version of REau, whose terms of use follow and apply to the dash link. REau’s author is not responsible for Hemi.</string>
     <string name="nav_dash">Dash</string>
     <string name="nav_cockpit">Cockpit</string>
-    <string name="nav_fuel">Fuel</string>
-    <string name="nav_rides">Rides</string>
+    <string name="nav_ride">Ride</string>
     <string name="nav_routes">Routes</string>
     <string name="nav_more">More</string>
 </resources>

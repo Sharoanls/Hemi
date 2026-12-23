@@ -91,7 +91,7 @@ class LockModeDefaultTest {
         // 03/12/2026: the section Experimental is above it, and it draws nothing in a release (ExperimentalSectionTest); in every build the lock mode is the first setting.
         assertEquals("ExperimentalGroup", groups.first())
         assertEquals("and it is there once", 1, groups.count { it == "ScreenKeepGroup" })
-        assertEquals(listOf("ExperimentalGroup", "ScreenKeepGroup", "LanguageGroup", "MapGroup", "OnDashGroup"), groups.take(5))
+        assertEquals(listOf("ExperimentalGroup", "ScreenKeepGroup", "MapGroup", "OnDashGroup"), groups.take(4))
     }
 
     @Test

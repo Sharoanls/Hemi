@@ -71,8 +71,8 @@ internal object UpdateNoticeAndroid {
             return
         }
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val result = ReleaseCheck.fetch("REau/${BuildConfig.VERSION_NAME}")
-        val decision = UpdateNotice.decide(true, BuildConfig.REAU_BASE, result, prefs.getString(KEY_LAST_TOLD, null))
+        val result = ReleaseCheck.fetch("Hemi/${BuildConfig.VERSION_NAME}")
+        val decision = UpdateNotice.decide(true, BuildConfig.VERSION_NAME, result, prefs.getString(KEY_LAST_TOLD, null))
         RideDiagnostics.log("update", UpdateNotice.logLine(decision, result))
         if (decision == UpdateNotice.Decision.NOTIFY && result is ReleaseCheck.Result.Latest && post(context, result)) {
             prefs.edit { putString(KEY_LAST_TOLD, result.tag) }

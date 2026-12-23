@@ -171,7 +171,7 @@ class UpdateNoticeTest {
         assertTrue(code, code.contains(".setPeriodic(UpdateNotice.PERIOD_MS)"))
         assertTrue(code, code.contains(".setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)"))
         assertFalse("persisting needs RECEIVE_BOOT_COMPLETED", code.contains("setPersisted(true)"))
-        assertTrue(code, code.contains("""ReleaseCheck.fetch("REau/${'$'}{BuildConfig.VERSION_NAME}")"""))
+        assertTrue(code, code.contains("""ReleaseCheck.fetch("Hemi/${'$'}{BuildConfig.VERSION_NAME}")"""))
         assertTrue(code, code.contains("UpdateNotice.plan(UpdateNotice.jobWanted(enabled, BuildConfig.DEBUG), pending = scheduler.getPendingJob(UpdateNotice.JOB_ID) != null)"))
         assertTrue("the switch off cancels", code.contains("scheduler.cancel(UpdateNotice.JOB_ID)"))
         assertTrue("one notification per version: the tag is kept only when it was posted", code.contains("post(context, result)") && code.contains("putString(KEY_LAST_TOLD, result.tag)"))

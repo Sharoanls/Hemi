@@ -201,7 +201,7 @@
     <string name="joystick_action_open_music">Abrir música</string>
     <string name="joystick_ghost_side">Este lado a veces se dispara junto con el centro.</string>
     <string name="permissions_title">Permisos</string>
-    <string name="permissions_intro">Lo que sale del teléfono va al tablero, a tu red solo con el servidor de red y a internet solo para el clima y las actualizaciones (mira \"Hemi y tus datos\").</string>
+    <string name="permissions_intro">Lo que sale del teléfono va al tablero, a tu red solo con el servidor de red y a internet para clima, actualizaciones y garaje (mira \"Hemi y tus datos\").</string>
     <string name="permissions_open_app_settings">Abrir los permisos de Hemi en Android</string>
     <string name="permissions_section_special">Acceso especial (los activas tú)</string>
     <string name="permissions_section_asked">Depende de ti (Android pregunta, o los permites en los ajustes)</string>
@@ -225,7 +225,7 @@
     <string name="perm_location_title">Ubicación (aproximada y precisa)</string>
     <string name="perm_location_why">Deja que Hemi halle el tablero en el Wi-Fi tras otra app; con \"Usar la ubicación\", la posición redondeada a 11 km para sol y clima, y el rumbo GPS del anillo.</string>
     <string name="perm_internet_title">Abrir conexiones de red</string>
-    <string name="perm_internet_why">Android la exige para cualquier conexión, pero Hemi solo usa internet para el clima opcional (Open-Meteo) y para la búsqueda de actualizaciones (GitHub), al tocar o una vez al día.</string>
+    <string name="perm_internet_why">Android lo exige para cualquier conexión: Hemi lo usa para el clima (Open-Meteo), las actualizaciones (GitHub) y los mapas, rutas, fotos y grupos del garaje.</string>
     <string name="perm_network_state_title">Ver las redes</string>
     <string name="perm_network_state_why">Saber si el Wi-Fi del tablero está conectado y notar cuándo se cae, para reconectar.</string>
     <string name="perm_wifi_state_title">Ver el Wi-Fi</string>
@@ -246,6 +246,12 @@
     <string name="perm_wake_lock_why">Mantener despiertos el procesador y el Wi-Fi con la pantalla apagada mientras la proyección está encendida; se libera al apagarla.</string>
     <string name="perm_audio_settings_title">Ajustes de audio</string>
     <string name="perm_audio_settings_why">Elegir el micrófono del auricular Bluetooth para Gemini con el joystick.</string>
+    <string name="perm_sms_title">Mensajes de texto</string>
+    <string name="perm_sms_why">Envía tu ubicación a tus contactos elegidos cuando nadie responde a la alerta de caída.</string>
+    <string name="perm_full_screen_title">Pantalla completa sobre el bloqueo</string>
+    <string name="perm_full_screen_why">Muestra la alerta de caída, con su botón para cancelarla, con el teléfono bloqueado.</string>
+    <string name="perm_vibrate_title">Vibración</string>
+    <string name="perm_vibrate_why">Hace vibrar el teléfono durante la cuenta atrás de la alerta de caída.</string>
     <string name="perm_battery_request_title">Pedir salir de la optimización de batería</string>
     <string name="perm_battery_request_why">Permite a Hemi mostrar la solicitud de Android para salir de la optimización de batería, y por sí solo no cambia nada.</string>
     <string name="perm_library_title">Permiso interno de una librería</string>
@@ -261,7 +267,9 @@
     <string name="about_data_what_title">Qué es Hemi</string>
     <string name="about_data_what">Un puente local entre Android Auto y el tablero de la moto: adapta la imagen, con música, quién llama y estado del teléfono, y la envía por el Wi-Fi del tablero.</string>
     <string name="about_data_leaves_title">Qué sale del teléfono</string>
-    <string name="about_data_leaves">Al tablero, por Wi-Fi: la imagen y, con interruptores activados, música, quién llama y estado del teléfono; a internet, solo el clima opcional y la búsqueda de actualizaciones al tocar o a diario.</string>
+    <string name="about_data_leaves">Al tablero, por Wi-Fi: la imagen y, con interruptores activados, música, quién llama y estado del teléfono; a internet: el clima, la búsqueda de actualizaciones y el garaje.</string>
+    <string name="about_data_garage_title">El garaje en internet</string>
+    <string name="about_data_garage">Mapas, rutas y fotos vienen de servicios públicos que ven el lugar pedido; la posición del grupo va cifrada, y la alerta de caída sin respuesta envía la tuya a tus contactos.</string>
     <string name="about_data_web_title">El navegador (solo si lo activas)</string>
     <string name="about_data_web">Solo con \"Encender el servidor de red\" (apagado por defecto), quien esté en la misma red e ingrese el PIN ve la imagen de Android Auto sin cifrado; evita redes de desconocidos.</string>
     <string name="about_data_stays_title">Qué se queda en el teléfono</string>
@@ -716,7 +724,7 @@
     <string name="permissions_count">%1$d/%2$d</string>
 
     <!-- The redesign's "O REau e os seus dados". -->
-    <string name="about_summary_internet">Usa internet solo para el clima (en el tablero o en el anillo de información), cuando se concede la ubicación, y para buscar una versión nueva, al tocar o una vez al día.</string>
+    <string name="about_summary_internet">Usa internet para el clima, cuando se concede la ubicación, para buscar una versión nueva, al tocar o una vez al día, y para los mapas, rutas y grupos del garaje.</string>
     <string name="about_summary_dash">Envía datos solo al tablero de tu moto (y, si activas el servidor de red, a tu red local).</string>
     <string name="about_summary_log">El registro se queda en el teléfono, sin tu ubicación.</string>
     <string name="about_open_all">Expandir todo</string>
@@ -919,7 +927,7 @@
     <string name="update_button_check">Buscar ahora</string>
     <string name="update_button_open">Ver la versión</string>
     <string name="update_notice_title">Avisar cuando haya una actualización</string>
-    <string name="update_notice_sub">Una vez al día, con internet, REau le pregunta a GitHub (api.github.com) cuál es la última versión, sin cuenta y sin nada sobre ti, y avisa una vez por versión. No se descarga ni se instala nada.</string>
+    <string name="update_notice_sub">Una vez al día, con internet, Hemi le pregunta a GitHub (api.github.com) cuál es la última versión, sin cuenta y sin nada sobre ti, y avisa una vez por versión. No se descarga ni se instala nada.</string>
 
     <string name="warn_wifi_off_title">Wi-Fi del teléfono apagado</string>
     <string name="wifi_off_warning">Wi-Fi del teléfono apagado: enciende el Wi-Fi para conectar al tablero</string>
@@ -1070,13 +1078,16 @@
     <string name="aa_repair_warning">Android Auto dejó de responder tras el cambio de USB (el cable o el cargador). Toca el botón y, en la configuración para desarrolladores de Android Auto, toca ⋮ y elige \"Detener servidor de unidad principal\", luego ⋮ y \"Iniciar servidor de unidad principal\" (no \"Salir del modo de desarrollador\", que está justo debajo). Hemi se conecta de nuevo sola.</string>
     <string name="lock_aa_repair">Android Auto se bloqueó. Detén la moto y desbloquea para repararlo.</string>
     <string name="credit_role_threejs">Dibuja la moto en 3D en el garaje</string>
+    <string name="credit_role_maplibre">Dibuja los mapas del garaje</string>
+    <string name="credit_role_onnx">Ejecuta en el teléfono los modelos que leen la foto del surtidor</string>
+    <string name="credit_role_osm">Los datos de los mapas, con las teselas de OpenFreeMap</string>
+    <string name="credit_role_paddle">Los modelos que encuentran y leen el texto de una foto</string>
 
     <!-- Hemi: the dial, the garage on the main screen, the bar shared with the garage, and what says this is a modified version. -->
     <string name="hemi_dial_range">km restantes, de la moto</string>
     <string name="hemi_dial_range_est">km restantes, estimado</string>
     <string name="hemi_dial_low">Combustible bajo</string>
     <string name="hemi_dial_ready">Himalayan 450</string>
-    <string name="hemi_dial_on_for">encendido hace</string>
     <string name="hemi_dial_cd">Reloj del tablero</string>
     <string name="hemi_garage">Garaje</string>
     <string name="hemi_next_ride">Próximo viaje</string>
@@ -1098,8 +1109,7 @@
     <string name="hemi_terms_note">Hemi es una versión modificada de REau, cuyos términos de uso siguen y se aplican a la conexión con el tablero. El autor de REau no responde por Hemi.</string>
     <string name="nav_dash">Tablero</string>
     <string name="nav_cockpit">Cabina</string>
-    <string name="nav_fuel">Gasolina</string>
-    <string name="nav_rides">Viajes</string>
+    <string name="nav_ride">Rodar</string>
     <string name="nav_routes">Rutas</string>
     <string name="nav_more">Más</string>
 </resources>

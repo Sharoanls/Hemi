@@ -47,7 +47,7 @@ internal fun UpdateGroup(settings: REauSettings, change: (REauSettings) -> Unit)
         if (state != UpdateState.Checking) {
             state = UpdateState.Checking
             scope.launch {
-                val result = withContext(Dispatchers.IO) { ReleaseCheck.fetch("REau/${BuildConfig.VERSION_NAME}") }
+                val result = withContext(Dispatchers.IO) { ReleaseCheck.fetch("Hemi/${BuildConfig.VERSION_NAME}") }
                 state = UpdateState.Done(result)
             }
         }
@@ -75,7 +75,7 @@ internal fun UpdateGroup(settings: REauSettings, change: (REauSettings) -> Unit)
 @Composable
 internal fun UpdateRow(state: UpdateState, onCheck: () -> Unit, onOpen: (String) -> Unit) {
     // Hemi has a version of its own: what is compared with GitHub is the REau it is built on.
-    val current = BuildConfig.REAU_BASE
+    val current = BuildConfig.VERSION_NAME
     val latest = ((state as? UpdateState.Done)?.result as? ReleaseCheck.Result.Latest)
     val verdict = latest?.let { ReleaseCheck.verdict(current, it.tag) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

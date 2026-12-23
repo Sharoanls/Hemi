@@ -19,7 +19,8 @@ public class WidgetActions extends BroadcastReceiver {
             if (RIDE.equals(a)) {
                 if (WidgetData.rideStart(c) == 0) {
                     WidgetData.setRideStart(c, System.currentTimeMillis());
-                    Toast.makeText(c, "Ride timer started. Tap the timer when you're back.", Toast.LENGTH_LONG).show();
+                    boolean gps = RideService.go(c, RideService.START, null);
+                    Toast.makeText(c, gps ? "Recording your ride. Tap the timer when you're back." : "Ride timer started. Tap the timer when you're back.", Toast.LENGTH_LONG).show();
                 }
             } else if (SKILL.equals(a)) {
                 JSONObject sk = WidgetData.skillOfDay(c, WidgetData.sum(c));

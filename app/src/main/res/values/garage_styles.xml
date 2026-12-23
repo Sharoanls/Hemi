@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#FF0B0C0E</color>
-    <color name="lime">#FFD6F36B</color>
+    <color name="bg">#FF000000</color>
+    <color name="lime">#FFFF6B00</color>
     <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>
@@ -13,8 +13,8 @@
         <item name="android:windowBackground">@drawable/w_dialog_bg</item>
         <item name="android:colorAccent">@color/lime</item>
         <item name="android:colorControlActivated">@color/lime</item>
-        <item name="android:textColorPrimary">#FFEEF0F2</item>
-        <item name="android:textColorSecondary">#FFA3A8B0</item>
+        <item name="android:textColorPrimary">#FFF7F3EE</item>
+        <item name="android:textColorSecondary">#FFB3AAA1</item>
         <item name="android:windowMinWidthMajor">88%</item>
         <item name="android:windowMinWidthMinor">94%</item>
         <item name="android:windowCloseOnTouchOutside">true</item>

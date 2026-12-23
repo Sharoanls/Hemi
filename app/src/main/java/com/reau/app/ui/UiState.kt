@@ -1,7 +1,6 @@
 package com.reau.app.ui
 
 import com.reau.app.service.Projection
-import com.reau.app.settings.AppLanguage
 import com.reau.app.settings.REauSettings
 
 /** What the main screen shows. [cardName] is the picture the card mode sends; null is the legibility card. */
@@ -121,8 +120,6 @@ class SettingsActions(
     val onPickCardImage: () -> Unit = {},
     /** Share the logs (with the recordings when true). */
     val onShareLogs: (withRecordings: Boolean) -> Unit = {},
-    /** The language of the app's texts, chosen on the settings (the screens are redrawn in it). */
-    val onLanguage: (AppLanguage) -> Unit = {},
     /** "Ver o registro": the logs, inside the app. */
     val onViewLogs: () -> Unit = {},
     /**

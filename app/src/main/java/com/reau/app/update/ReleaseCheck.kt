@@ -7,16 +7,16 @@ import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
 /**
- * Asks GitHub which release of REau is the latest, when the rider taps "Check now" and, once a day by itself while the switch "Notify when there is an update" is on ([UpdateNotice]): one `GET` of
+ * Asks GitHub which release of Hemi is the latest, when the rider taps "Check now" and, once a day by itself while the switch "Notify when there is an update" is on ([UpdateNotice]): one `GET` of
  * [URL], with no account, no key and nothing about the rider in it (GitHub sees the phone's address, as any site does). It only
  * says whether a newer version is published; it downloads and installs nothing, and the page of the release opens in the browser.
  * Pure but for [fetch], so the JVM tests cover the reading of the answer and the comparison of the versions.
  */
 internal object ReleaseCheck {
-    const val URL = "https://api.github.com/repos/Murkiriel/reau/releases/latest"
+    const val URL = "https://api.github.com/repos/Sharoanls/Hemi/releases/latest"
 
     /** The release pages that may be opened: the project's own. */
-    const val RELEASES_PREFIX = "https://github.com/Murkiriel/reau/"
+    const val RELEASES_PREFIX = "https://github.com/Sharoanls/Hemi/"
     private const val TIMEOUT_MS = 10_000
     private const val MAX_BODY_BYTES = 1_000_000
 

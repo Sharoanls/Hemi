@@ -2,30 +2,49 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>ComplexCondition:VideoDecoder.kt$VideoDecoder$buffer[j].toInt() == 0 &amp;&amp; buffer[j + 1].toInt() == 0 &amp;&amp; (buffer[j + 2].toInt() == 1 || (buffer[j + 2].toInt() == 0 &amp;&amp; buffer[j + 3].toInt() == 1))</ID>
     <ID>CyclomaticComplexMethod:AapReadSingleMessage.kt$AapReadSingleMessage$@Suppress("TooGenericExceptionCaught") // a failed message is logged and skipped; the read loop goes on override fun doRead(connection: AccessoryConnection): Int</ID>
     <ID>CyclomaticComplexMethod:AapSslContext.kt$AapSslContext$override fun performHandshake(connection: AccessoryConnection): Boolean</ID>
     <ID>CyclomaticComplexMethod:AapTransport.kt$AapTransport$@Suppress("TooGenericExceptionCaught") // any handshake failure is logged and ends the attempt private fun handshake(connection: AccessoryConnection): Boolean</ID>
     <ID>CyclomaticComplexMethod:DashSession.kt$DashSession$@Suppress("TooGenericExceptionCaught") // the button handler must never end the receive loop internal fun dispatchIncoming(pkt: ByteArray, sock: DashSocket)</ID>
     <ID>CyclomaticComplexMethod:VideoDecoder.kt$VideoDecoder$@Suppress("TooGenericExceptionCaught") // a codec failure is counted and restarts the decoder private fun outputThreadLoop()</ID>
-    <ID>CyclomaticComplexMethod:VideoDecoder.kt$VideoDecoder$private fun forEachNalUnit(buffer: ByteArray, offset: Int, size: Int, callback: (ByteArray, Int) -&gt; Unit)</ID>
     <ID>CyclomaticComplexMethod:VideoFragmentAssembler.kt$VideoFragmentAssembler$fun onMessage(flags: Int, payloadStartsAt10: Boolean, payloadStartsAt2: Boolean): Decision</ID>
     <ID>LongMethod:AapReadSingleMessage.kt$AapReadSingleMessage$@Suppress("TooGenericExceptionCaught") // a failed message is logged and skipped; the read loop goes on override fun doRead(connection: AccessoryConnection): Int</ID>
     <ID>LongMethod:AapSslContext.kt$AapSslContext$override fun performHandshake(connection: AccessoryConnection): Boolean</ID>
     <ID>LongMethod:AapTransport.kt$AapTransport$@Suppress("TooGenericExceptionCaught") // any handshake failure is logged and ends the attempt private fun handshake(connection: AccessoryConnection): Boolean</ID>
+    <ID>LongMethod:CreditsScreen.kt$@Composable fun CreditsScreen(onBack: () -&gt; Unit, onCopy: (String) -&gt; Unit)</ID>
     <ID>LongMethod:DashSession.kt$DashSession$@Suppress("TooGenericExceptionCaught") // the button handler must never end the receive loop internal fun dispatchIncoming(pkt: ByteArray, sock: DashSocket)</ID>
+    <ID>LongMethod:MainScreen.kt$@Suppress("LongParameterList") // the state, its four ways out, and the clock the tests set @Composable fun MainScreen( state: MainUiState, onToggle: () -&gt; Unit, onOpenAndroidAutoSettings: () -&gt; Unit, onOpenSettings: () -&gt; Unit, extras: MainExtras = MainExtras(), clock: () -&gt; Long = { android.os.SystemClock.elapsedRealtime() }, )</ID>
+    <ID>LongParameterList:HanleFace.kt$HanleSky$(canvas: Canvas, points: FloatArray, w: Int, h: Int, fill: Int, edge: Int)</ID>
     <ID>LoopWithTooManyJumpStatements:AapReadMultipleMessages.kt$AapReadMultipleMessages$while</ID>
     <ID>LoopWithTooManyJumpStatements:AapTransport.kt$AapTransport$while</ID>
     <ID>LoopWithTooManyJumpStatements:DashSession.kt$DashSession$for</ID>
     <ID>LoopWithTooManyJumpStatements:DashSession.kt$DashSession$while</ID>
-    <ID>LoopWithTooManyJumpStatements:VideoDecoder.kt$VideoDecoder$for</ID>
     <ID>LoopWithTooManyJumpStatements:VideoDecoder.kt$VideoDecoder$while</ID>
+    <ID>MatchingDeclarationName:RideDial.kt$DialFace</ID>
+    <ID>MaxLineLength:Cards.kt$Text(title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface, modifier = Modifier.alpha(fade).padding(end = if (external) 12.dp else 0.dp))</ID>
+    <ID>MaxLineLength:Credits.kt$Credits$Entry("MapLibre GL JS", "© 2023 MapLibre contributors", "BSD-3-Clause", R.string.credit_role_maplibre, "https://github.com/maplibre/maplibre-gl-js")</ID>
+    <ID>MaxLineLength:HanleFace.kt$HanleFace$canvas.drawLine(cx + inner * cos(a).toFloat(), cy + inner * sin(a).toFloat(), cx + (RING - 12f) * cos(a).toFloat(), cy + (RING - 12f) * sin(a).toFloat(), paint)</ID>
+    <ID>MaxLineLength:HanleFace.kt$HanleSky$intArrayOf(0xFF000000.toInt(), 0xFF0A0300.toInt(), 0xFF3A1400.toInt(), 0xFFB34A00.toInt(), 0xFFFF8A2B.toInt())</ID>
+    <ID>MaxLineLength:HemiHome.kt$.</ID>
+    <ID>MaxLineLength:HemiHome.kt$Modifier.fillMaxWidth().clickable(role = Role.Button) { if (!openWeb(context, Credits.HEMI_URL)) say(Credits.HEMI_URL) }.padding(16.dp).testTag("hemi_about")</ID>
+    <ID>MaxLineLength:HemiHome.kt$Row</ID>
+    <ID>MaxLineLength:HemiHome.kt$ShortcutTile(R.drawable.ic_hemi_ladder, stringResource(R.string.hemi_ladder), ladder, { openGarage(context, "ladder") }, Modifier.weight(1f).fillMaxHeight(), tag = "hemi_ladder")</ID>
+    <ID>MaxLineLength:HemiHome.kt$Text(Credits.HEMI_URL.removePrefix("https://"), style = MaterialTheme.typography.bodyMedium, color = if (com.reau.app.ui.theme.LocalREauDark.current) colors.primary else colors.onSurface)</ID>
+    <ID>MaxLineLength:HemiHome.kt$Text(garage.nextName, color = Color(HanleInk.INK), style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)</ID>
+    <ID>MaxLineLength:HemiHome.kt$Text(stringResource(R.string.hemi_about, BuildConfig.VERSION_NAME, Credits.HEMI_AUTHOR), style = MaterialTheme.typography.titleSmall, color = colors.onSurface)</ID>
+    <ID>MaxLineLength:HemiHome.kt$Text(stringResource(R.string.hemi_about_sub, BuildConfig.REAU_BASE), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:HemiHome.kt$Text(stringResource(place.label), color = ink, fontSize = 12.sp, lineHeight = 15.sp, fontWeight = if (ride) FontWeight.Bold else null, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)</ID>
+    <ID>MaxLineLength:HemiHome.kt$if (garage.nextUrl.isNotEmpty()) GoldButton(CardAction(stringResource(R.string.hemi_navigate), "hemi_navigate") { if (!openWeb(context, garage.nextUrl)) say(failed) })</ID>
+    <ID>MaxLineLength:HemiHome.kt$val ink = if (ride) colors.onPrimary else if (here) (if (dark) colors.primary else colors.onSurface) else Color(0xFF9A9087).takeIf { dark } ?: colors.onSurfaceVariant</ID>
+    <ID>MaxLineLength:HemiHome.kt$val ladder = if (garage.ladderName.isEmpty()) stringResource(R.string.hemi_ladder_none) else stringResource(R.string.hemi_ladder_sub, garage.ladderName, garage.ladderPct)</ID>
+    <ID>MaxLineLength:HemiLink.kt$HemiLink$if</ID>
+    <ID>MaxLineLength:RideDial.kt$Box</ID>
+    <ID>MaxLineLength:RideDial.kt$for (star in HanleSky.bright) drawCircle(Color(0xFFFFF4E8), star.r * 1.1.dp.toPx() * .7f, Offset(star.x * size.width, star.y * size.height), alpha = HanleSky.glow(star, ms))</ID>
     <ID>NestedBlockDepth:AapReadSingleMessage.kt$AapReadSingleMessage$@Suppress("TooGenericExceptionCaught") // a failed message is logged and skipped; the read loop goes on override fun doRead(connection: AccessoryConnection): Int</ID>
     <ID>NestedBlockDepth:AapSslContext.kt$AapSslContext$override fun performHandshake(connection: AccessoryConnection): Boolean</ID>
     <ID>NestedBlockDepth:AapTransport.kt$AapTransport$@Suppress("TooGenericExceptionCaught") // any handshake failure is logged and ends the attempt private fun handshake(connection: AccessoryConnection): Boolean</ID>
     <ID>NestedBlockDepth:DashSession.kt$DashSession$@Suppress("TooGenericExceptionCaught") // the button handler must never end the receive loop internal fun dispatchIncoming(pkt: ByteArray, sock: DashSocket)</ID>
     <ID>NestedBlockDepth:VideoDecoder.kt$VideoDecoder$@Suppress("TooGenericExceptionCaught") // a codec failure is counted and restarts the decoder private fun outputThreadLoop()</ID>
-    <ID>NestedBlockDepth:VideoDecoder.kt$VideoDecoder$private fun forEachNalUnit(buffer: ByteArray, offset: Int, size: Int, callback: (ByteArray, Int) -&gt; Unit)</ID>
     <ID>ReturnCount:AapControl.kt$AapControlGateway$override fun execute(message: AapMessage): Int</ID>
     <ID>ReturnCount:AapControl.kt$AapControlMedia$override fun execute(message: AapMessage): Int</ID>
     <ID>ReturnCount:AapControl.kt$AapControlService$override fun execute(message: AapMessage): Int</ID>
@@ -38,11 +57,10 @@
     <ID>ReturnCount:AapTransport.kt$AapTransport$@Suppress("TooGenericExceptionCaught") // any handshake failure is logged and ends the attempt private fun handshake(connection: AccessoryConnection): Boolean</ID>
     <ID>ReturnCount:VideoDecoder.kt$SpsParser$fun parse(sps: ByteArray, offset: Int, size: Int): SpsData?</ID>
     <ID>ReturnCount:VideoDecoder.kt$VideoDecoder$@Suppress("TooGenericExceptionCaught") // any codec failure is logged; the frame is dropped private fun feedInputBuffer(buffer: ByteBuffer): Boolean</ID>
-    <ID>ReturnCount:VideoDecoder.kt$VideoDecoder$fun decode(buffer: ByteArray, offset: Int, size: Int)</ID>
-    <ID>ReturnCount:VideoDecoder.kt$VideoDecoder$private fun isCodecConfigData(data: ByteArray, offset: Int, size: Int): Boolean</ID>
     <ID>TooManyFunctions:AapSslContext.kt$AapSslContext : AapSsl</ID>
     <ID>TooManyFunctions:AapTransport.kt$AapTransport</ID>
     <ID>TooManyFunctions:DashWifiManager.kt$DashWifiManager</ID>
+    <ID>TooManyFunctions:HemiLink.kt$HemiLink</ID>
     <ID>TooManyFunctions:VideoDecoder.kt$VideoDecoder</ID>
   </CurrentIssues>
 </SmellBaseline>

@@ -6,40 +6,48 @@ Made by [Sharoan Luke Shibu](https://github.com/Sharoanls). · [Español](README
 
 <p>
   <img src="guide/img/home.jpg" width="200" alt="Hemi's main screen with the range dial">
-  <img src="guide/img/home-garage.jpg" width="200" alt="The next ride, the 3D bike and the dream ladder">
-  <img src="guide/img/home-shortcuts.jpg" width="200" alt="Shortcuts and the face on the dash">
+  <img src="guide/img/cockpit.jpg" width="200" alt="Cockpit: the next ride, its distance on a milestone, and the range">
+  <img src="guide/img/ride.jpg" width="200" alt="A ride being recorded, on the map">
+  <img src="guide/img/route-map.jpg" width="200" alt="The road to Coorg">
 </p>
 
 <h2>On the bike</h2>
 
 * **Android Auto on the TFT:** maps, turns, music and calls on the Himalayan's dash, with the phone in your pocket.
-* **A live dial:** kilometres left, from the bike or from your fuel log, turning amber on low fuel.
-* **A face on the dash:** a night sky with your next ride and the range while Android Auto starts, instead of a black screen.
+* **Recorded rides:** distance, time, height and your track, by themselves when the dash is on. The ride is then ready to log.
+* **Crash alert:** after a hard knock with the bike stopped, the phone rings for 60 seconds. With no answer, it texts your place to your contacts.
+* **Group rides:** share a code and see everyone on the map. The places are encrypted; only riders with the code can read them.
+* **A face on the dash:** your next ride and the range while Android Auto starts, instead of a black screen.
 
 <img src="guide/img/waiting-face.jpg" width="420" alt="The face on the dash: Hemi, the next ride and the range">
+
+<h2>Before you go</h2>
+
+<p>
+  <img src="guide/img/routes.jpg" width="200" alt="Routes around Bengaluru">
+  <img src="guide/img/fuel-stops.jpg" width="200" alt="Fuel stops on the road to Coorg">
+  <img src="guide/img/fuel.jpg" width="200" alt="Fuel log">
+  <img src="guide/img/planner.jpg" width="200" alt="Planner">
+</p>
+
+* **Routes:** 22 rides around Bengaluru and across India, measured from your own starting point. Add yours by name.
+* **Fuel stops:** the pumps on the road, the longest stretch without one, and where to fill up.
+* **Offline maps:** keep a route's map on the phone for Spiti, Ladakh and other places with no signal.
+* **Fuel log:** mileage by the full-to-full method. Take a photo of the pump or the bill and Hemi reads it, on the phone.
 
 <h2>In the garage</h2>
 
 <p>
-  <img src="guide/img/cockpit.jpg" width="200" alt="Cockpit">
-  <img src="guide/img/fuel.jpg" width="200" alt="Fuel log">
-  <img src="guide/img/rides.jpg" width="200" alt="Ride log">
   <img src="guide/img/skills.jpg" width="200" alt="Skill tree">
-</p>
-<p>
   <img src="guide/img/ladder.jpg" width="200" alt="Dream ladder">
   <img src="guide/img/bike.jpg" width="200" alt="The Himalayan in 3D">
-  <img src="guide/img/routes.jpg" width="200" alt="Routes around Bengaluru">
-  <img src="guide/img/route-map.jpg" width="200" alt="An animated road map to Coorg">
+  <img src="guide/img/rides.jpg" width="200" alt="Ride log">
 </p>
 
-* **Fuel:** mileage by the full-to-full method, cost per km and range left.
-* **Rides:** distance, time, terrain and altitude. When the dash was connected, the ride is ready to log.
 * **Skills:** 59 skills in six tracks, from standing on the pegs to track days, with XP and levels.
 * **Dream ladder:** the kilometres, level and skills between a Himalayan and a BMW S 1000 RR.
 * **3D Himalayan:** spin it, take it apart, tap a part to see what it does, or ride it.
-* **Routes:** 22 rides around Bengaluru and across India, each with a photo and an animated road map. Add your own by name.
-* **Planner:** fuel for a trip, a range check for long gaps between pumps, and checklists.
+* **Weekly backup:** to a folder on the phone or to Google Drive.
 
 <h2>On the home screen</h2>
 
@@ -48,12 +56,11 @@ Made by [Sharoan Luke Shibu](https://github.com/Sharoanls). · [Español](README
   <img src="guide/img/widget-large.jpg" width="380" alt="Ride board widget">
 </p>
 
-Three widgets show your range, mileage, next ride with its weather, and the skill of the day. Log a fill-up or time a ride without opening the app.
-
 <h2>Documentation</h2>
 
 * [Getting started](guide/getting-started.md): install it, connect it to the bike, fix a connection that fails
 * [User guide](guide/user-guide.md): every screen and widget, and how the numbers are worked out
+* [Check it on the bike](guide/bike-test.md): the first ride with a new version, step by step
 * [How it works](guide/architecture.md): the two halves, the data format, and what leaves the phone
 * [Building and changing it](guide/development.md): build, sign, test, add routes and skills
 

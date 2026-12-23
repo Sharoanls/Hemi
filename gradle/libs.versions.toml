@@ -2,6 +2,7 @@
 # receiver was tested against (its gradle/libs.versions.toml, commit 0abbe2a: 3.25.1 and 2.5.3); they moved on 30/10/2026 (plan 20), each with its reason below.
 # Do not bump on a lint hint.
 [versions]
+onnxruntime = "1.22.0"
 agp = "9.2.1"
 kotlin = "2.2.10"
 coreKtx = "1.10.1"
@@ -26,6 +27,7 @@ junitBom = "5.11.4"
 macrobenchmark = "1.5.0"
 
 [libraries]
+onnxruntime-android = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnxruntime" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 # collectAsStateWithLifecycle: a state flow read by a screen stops being collected while the app is in the background. Same version as the line above

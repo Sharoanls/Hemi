@@ -11,9 +11,10 @@ The garage opens with example data so that you can see every page working. Your 
   <img src="img/home-shortcuts.jpg" width="230" alt="Shortcuts and the switch for the face on the dash">
 </p>
 
-- **The dial** shows the kilometres left: "from the bike" when the dash gave a range, "estimated" when it comes from your fuel log. It turns amber on
+- **The dial** shows the kilometres left: "from the bike" when the dash gave a range, "estimated" when it comes from your fuel log. It turns yellow on
   low fuel.
 - **Turn on** connects Android Auto to the bike.
+- **The bar at the foot** is the same in the whole app. The orange button opens the ride.
 - **Garage** has your next ride with a **Navigate** button, the 3D bike and the dream ladder.
 - **Shortcuts** has the Android Auto screen, bike data, settings, permissions and weather.
 
@@ -21,15 +22,48 @@ The garage opens with example data so that you can see every page working. Your 
 
 <img src="img/waiting-face.jpg" width="360" alt="The face on the dash: Hemi, the next ride and the range">
 
-While Android Auto starts, the TFT shows a night sky with your next ride and the range instead of a black screen. **Hemi face on the dash**
+While Android Auto starts, the TFT shows a sunrise over the ridges with your next ride and the range instead of a black screen. **Hemi face on the dash**
 turns it off.
 
 ## Cockpit
 
 <img src="img/cockpit.jpg" width="230" alt="Cockpit">
 
-The summary: odometer, average, a map of your destinations, papers that expire soon, and the bike's last reported range. A ride that the dash was
-connected for appears here, ready to log.
+Your next ride with its distance on a milestone, how far the fuel goes, and what needs a look: papers that expire soon, a recorded ride to add, the
+ladder. If you have not chosen a next ride, it is the nearest one in season.
+
+## Ride
+
+<p>
+  <img src="img/ride.jpg" width="230" alt="A ride being recorded">
+  <img src="img/group.jpg" width="230" alt="A group ride with two other riders">
+  <img src="img/crash.jpg" width="230" alt="The crash alert counting down">
+</p>
+
+**Start ride** records distance, time, height, top speed and your track, with the screen off too. With **Record with the dash** on, it starts when you
+turn the projection on and ends with it. The finished ride waits in the Cockpit: **Add it** fills in the ride form for you. A ride that the phone cuts
+short (an empty battery, a restart) is kept up to that moment.
+
+The map shows your track, your next ride's road, and the next pump on it if you looked up its fuel stops.
+
+### Crash alert
+
+It works while a ride is being recorded. All of these must happen together: the bike was moving at 25 km/h or more, a hard knock, a stop within
+seconds, the phone at another angle than before (or a very hard knock), and ten seconds with no movement.
+
+Then the phone rings, over the lock screen, for 60 seconds. **I'm OK** ends it. With no answer, it texts your name and a map link to your contacts, and
+tries again if there is no signal. If you are fine after all, **I'm OK, tell them** sends that too.
+
+**It is a helper, not a promise.** It has been tested with made-up readings, never in a real fall. It can miss a crash or ring without one, it needs a
+mobile signal, and each text costs what your plan says. It does not call an ambulance; the number in India is 112.
+
+### Group rides
+
+**Start a group** gives a code of 12 letters and numbers. Friends with Hemi tap **Join with a code**. Everyone then sees the others on the map, how far
+ahead or behind they are, and whose crash alert went off. Your place is shared only while you are in the group: tap **Leave** when you are done.
+
+It needs mobile data. The positions go through two free public relays (EMQX and HiveMQ), encrypted with a key made from the code. Nobody guarantees that
+those relays are always up.
 
 ## Fuel
 
@@ -40,6 +74,8 @@ Log the date, odometer, price, and either the litres or the amount paid; the oth
 - **Mileage** uses the full-to-full method: the litres added since the last full tank, divided into the distance between the two. A part fill is
   carried into the next full tank, so mileage appears from the second full tank on.
 - **Range** uses the last three full tanks. If the bike reported a range in the last 24 hours, and after your last fill-up, that figure is used instead.
+- **From a photo** reads the amount, litres and price from the pump's display or the bill. It happens on the phone. If the three numbers agree with each
+  other, Hemi says so; if not, it asks you to check them. Add the odometer yourself.
 - **Export CSV** saves the log for a spreadsheet.
 
 ## Rides
@@ -98,14 +134,29 @@ a picture.
   <img src="img/route-map.jpg" width="230" alt="The animated road map to Coorg">
 </p>
 
-There are 13 routes around Bengaluru and 9 across India. Each has a photo, the best months, an animated road map with the stops, and a link to Google
-Maps in bike mode. **Set as next ride** puts a route on the main screen, the TFT face and the widgets.
+There are 13 routes around Bengaluru and 9 across India. Each has a photo, the best months, a road map with the stops, and a link to Google Maps in
+bike mode. **Set as next ride** puts a route on the main screen, the TFT face and the widgets.
 
-**Add a route** takes a place name. Hemi finds the place, a photo of it and the road from your home base; you can swap the photo for another or your
-own. This needs the internet.
+**Starting point** (in **Garage and data**) is where every route starts. When you change it, Hemi measures all of them again; this needs the internet and
+takes a minute or two.
 
-**Home base** sets where your own routes start. The built-in ones always start from the centre of Bengaluru. Check road conditions, permits and fuel
-stops with a current source before you leave.
+**Add a route** takes a place name. Hemi finds the place, a photo of it and the road; you can swap the photo for another or your own.
+
+### Fuel stops
+
+<img src="img/fuel-stops.jpg" width="230" alt="Fuel stops on the road to Coorg">
+
+**Find the pumps** shows every pump on the road, the longest stretch without one, and whether your tank covers it with the reserve untouched. If not, it
+says how much spare petrol to carry. It also lists the fewest places to fill up.
+
+The pumps come from OpenStreetMap. It does not know every pump, and one may be closed or dry: ask locally before a long gap.
+
+### Offline map
+
+**Save this map** keeps the road's map on the phone, up to 50 MB, for places with no signal. On very long routes the finest detail is kept for the last
+part. **Maps on this phone**, in Garage and data, lists them and removes them.
+
+Check road conditions and permits with a current source before you leave.
 
 ## Planner
 
@@ -122,8 +173,10 @@ stops with a current source before you leave.
 
 The bike's name, photo, odometer, tank and papers with their expiry dates, and **Your data**.
 
-**Back up your logs.** They are stored on the phone only, and uninstalling the app erases them. **Your data** exports one JSON file and restores
-from it.
+**Automatic backup** copies your logs every week to a folder on the phone (the last eight are kept) or to one file in Google Drive or another app. Without
+it, the logs are on the phone only, and uninstalling the app erases them.
+
+**Your data** exports one JSON file and restores from it.
 
 ## Widgets
 
@@ -140,5 +193,5 @@ Long-press the home screen, tap **Widgets** and look for Hemi.
 | Dashboard | 4 × 2 | Range, mileage and its trend, this month, **+ Fuel**, **Ride**, **Go** |
 | Ride board | 4 × 4 | Next ride with its photo and weather, the ladder, the skill of the day, quick actions |
 
-**+ Fuel** logs a fill-up from the home screen. **Ride** starts a timer; tap it again when you are back to log the ride. What you log on a widget
+**+ Fuel** logs a fill-up from the home screen. **Ride** starts recording the ride; tap it again to see it. What you log on a widget
 enters the garage the next time you open it.

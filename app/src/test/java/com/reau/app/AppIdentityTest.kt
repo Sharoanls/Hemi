@@ -37,8 +37,8 @@ class AppIdentityTest {
     }
 
     @Test
-    fun `this is the 5 0 line of Hemi, built on REau 0 4`() {
-        assertTrue(BuildConfig.VERSION_NAME, BuildConfig.VERSION_NAME.startsWith("5.0.") && BuildConfig.REAU_BASE.startsWith("0.4."))
+    fun `this is the 6 0 line of Hemi, built on REau 0 4`() {
+        assertTrue(BuildConfig.VERSION_NAME, BuildConfig.VERSION_NAME.startsWith("6.0.") && BuildConfig.REAU_BASE.startsWith("0.4."))
     }
 
     @Test

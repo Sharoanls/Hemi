@@ -44,6 +44,8 @@ object HemiLink {
         val nextImage: String = "",
         val ladderName: String = "",
         val ladderPct: Int = 0,
+        /** The rider wants every ride with the dash recorded. */
+        val autoRecord: Boolean = true,
     ) {
         /** The garage's own guess of the range, from the last fill-up and the average. */
         val estimatedRangeKm: Int? get() = if (avgKmpl == null || fuelLeftL == null) null else (avgKmpl * fuelLeftL).roundToInt()
@@ -56,6 +58,7 @@ object HemiLink {
     private const val PREFS = "hemi"
     private const val KEY_FACE = "face_on_dash"
     private const val SYNC_RECEIVER = "com.himalayan450.garage.DashSync"
+    private const val RIDE_SERVICE = "com.himalayan450.garage.RideService"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1))
     private val garageState = MutableStateFlow(Garage())
@@ -65,6 +68,7 @@ object HemiLink {
     private var saved: DashFacts? = null
     private var told: DashFacts? = null
     private var savedAtMs = 0L
+    private var wasOn: Boolean? = null
 
     /** Called once, by the projection's process as it starts. */
     fun start(context: Context) {
@@ -115,6 +119,7 @@ object HemiLink {
     private fun took(app: Context, facts: DashFacts) {
         HanleFace.rangeKm = facts.rangeKm
         HanleFace.lowFuel = facts.lowFuel == true
+        recordWith(app, facts)
         val now = System.currentTimeMillis()
         // The last moment of a ride is the one the link leaves "ready" at, so a leaving link is seen once more.
         if (facts.link == "ready" || saved?.link == "ready") spans = RideSpans.seen(spans, now)
@@ -125,6 +130,21 @@ object HemiLink {
         if (!DashFactsPace.tell(told, facts)) return
         told = facts
         app.sendBroadcast(Intent().setClassName(app.packageName, SYNC_RECEIVER))
+    }
+
+    /** The ride's recording starts as the projection is turned on, while the app is in front, and ends with it. */
+    private fun recordWith(app: Context, facts: DashFacts) {
+        val on = facts.androidAuto != "off"
+        if (on == wasOn) return
+        val first = wasOn == null
+        wasOn = on
+        if (on && garageState.value.autoRecord && app.checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            val start = Intent("com.himalayan450.garage.RIDE_START").setClassName(app.packageName, RIDE_SERVICE).putExtra("auto", true)
+            // Android refuses it from the background: the ride is then only timed, as before.
+            runCatching { app.startForegroundService(start) }.onFailure { RideDiagnostics.log("hemi", "the ride is not recorded: ${it.javaClass.simpleName}") }
+        } else if (!on && !first) {
+            app.sendBroadcast(Intent().setClassName(app.packageName, SYNC_RECEIVER).putExtra("off", true))
+        }
     }
 
     private fun write(app: Context, facts: DashFacts) {
@@ -172,6 +192,7 @@ object HemiLink {
             nextImage = next?.optString("img").orEmpty().takeIf { IMAGE.matches(it) }.orEmpty(),
             ladderName = ladder?.optString("n").orEmpty(),
             ladderPct = (ladder?.optInt("pct") ?: 0).coerceIn(0, 100),
+            autoRecord = o.optBoolean("autoRec", true),
         )
     }
 

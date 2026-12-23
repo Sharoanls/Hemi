@@ -192,7 +192,7 @@
     <string name="joystick_action_open_music">संगीत खोलें</string>
     <string name="joystick_ghost_side">यह तरफ़ कभी-कभी बीच वाले बटन के साथ दब जाती है।</string>
     <string name="permissions_title">अनुमतियाँ</string>
-    <string name="permissions_intro">फ़ोन से जो कुछ बाहर जाता है, वह डैश को जाता है; आपके नेटवर्क पर तभी जब नेटवर्क सर्वर चालू हो; और इंटरनेट पर सिर्फ़ मौसम और अपडेट के लिए (ज़्यादा जानकारी \"Hemi और आपका डेटा\" में)।</string>
+    <string name="permissions_intro">फ़ोन से जो बाहर जाता है वह डैश को, नेटवर्क सर्वर चालू होने पर आपके नेटवर्क को, और मौसम, अपडेट व गैराज के लिए इंटरनेट को जाता है (देखें \"Hemi और आपका डेटा\")।</string>
     <string name="permissions_open_app_settings">Android में Hemi की अनुमतियाँ खोलें</string>
     <string name="permissions_section_special">विशेष एक्सेस (इन्हें आप खुद चालू करते हैं)</string>
     <string name="permissions_section_asked">आपके हाथ में (Android पूछता है, या आप सेटिंग्स में देते हैं)</string>
@@ -216,7 +216,7 @@
     <string name="perm_location_title">लोकेशन (अनुमानित और सटीक)</string>
     <string name="perm_location_why">Hemi को दूसरे ऐप के पीछे भी वाई-फ़ाई सूची में डैश ढूँढने देती है; \"लोकेशन इस्तेमाल करें\" चालू हो तो सूर्य और मौसम के लिए 11 km तक गोल की गई जगह, और रिंग पर GPS की दिशा।</string>
     <string name="perm_internet_title">नेटवर्क कनेक्शन खोलना</string>
-    <string name="perm_internet_why">Android को किसी भी कनेक्शन के लिए यह चाहिए, पर Hemi इंटरनेट सिर्फ़ वैकल्पिक मौसम (Open-Meteo) और अपडेट जाँच (GitHub) के लिए इस्तेमाल करता है, जब आप टैप करें या दिन में एक बार।</string>
+    <string name="perm_internet_why">Android को किसी भी कनेक्शन के लिए यह चाहिए: Hemi इसे मौसम (Open-Meteo), अपडेट (GitHub) और गैराज के नक्शों, रास्तों, फ़ोटो और ग्रुप के लिए इस्तेमाल करता है।</string>
     <string name="perm_network_state_title">नेटवर्क देखना</string>
     <string name="perm_network_state_why">जानने के लिए कि डैश का वाई-फ़ाई जुड़ा है या नहीं, और टूटने पर दोबारा जुड़ने के लिए।</string>
     <string name="perm_wifi_state_title">वाई-फ़ाई देखना</string>
@@ -237,6 +237,12 @@
     <string name="perm_wake_lock_why">प्रोजेक्शन चालू रहने तक स्क्रीन बंद होने पर भी प्रोसेसर और वाई-फ़ाई को जगाए रखती है; बंद होने पर छोड़ दी जाती है।</string>
     <string name="perm_audio_settings_title">ऑडियो सेटिंग्स</string>
     <string name="perm_audio_settings_why">जॉयस्टिक से Gemini के लिए ब्लूटूथ हेडसेट का माइक्रोफ़ोन चुनने के लिए।</string>
+    <string name="perm_sms_title">टेक्स्ट मैसेज</string>
+    <string name="perm_sms_why">दुर्घटना अलर्ट का जवाब न मिलने पर आपकी जगह चुने हुए संपर्कों को भेजता है।</string>
+    <string name="perm_full_screen_title">लॉक स्क्रीन के ऊपर पूरी स्क्रीन</string>
+    <string name="perm_full_screen_why">फ़ोन लॉक होने पर दुर्घटना अलर्ट और उसे रोकने का बटन दिखाता है।</string>
+    <string name="perm_vibrate_title">वाइब्रेशन</string>
+    <string name="perm_vibrate_why">दुर्घटना अलर्ट की गिनती के दौरान फ़ोन को वाइब्रेट करता है।</string>
     <string name="perm_battery_request_title">बैटरी ऑप्टिमाइज़ेशन से बाहर निकलने का अनुरोध</string>
     <string name="perm_battery_request_why">Hemi को बैटरी ऑप्टिमाइज़ेशन से बाहर निकलने का Android का अनुरोध दिखाने देती है, और अकेले कुछ नहीं बदलती।</string>
     <string name="perm_library_title">आंतरिक लाइब्रेरी की अनुमति</string>
@@ -252,7 +258,9 @@
     <string name="about_data_what_title">Hemi क्या है</string>
     <string name="about_data_what">फ़ोन के Android Auto और बाइक के डैश के बीच एक लोकल ब्रिज: यह तस्वीर को डैश के हिसाब से ढालता है, संगीत, कॉल करने वाले और फ़ोन की स्थिति के साथ, और उसे डैश के वाई-फ़ाई से भेजता है।</string>
     <string name="about_data_leaves_title">फ़ोन से क्या बाहर जाता है</string>
-    <string name="about_data_leaves">डैश को, उसके वाई-फ़ाई से: तस्वीर और, स्विच चालू होने पर, संगीत, कॉल करने वाला और फ़ोन की स्थिति; इंटरनेट पर, सिर्फ़ वैकल्पिक मौसम और अपडेट की जाँच, टैप करने पर या रोज़।</string>
+    <string name="about_data_leaves">डैश को, उसके वाई-फ़ाई से: तस्वीर और, स्विच चालू होने पर, संगीत, कॉल करने वाला और फ़ोन की स्थिति; इंटरनेट पर: मौसम, अपडेट की जाँच और गैराज।</string>
+    <string name="about_data_garage_title">गैराज और इंटरनेट</string>
+    <string name="about_data_garage">नक्शे, रास्ते और फ़ोटो सार्वजनिक सेवाओं से आते हैं जो माँगी गई जगह देखती हैं; ग्रुप की जगह एन्क्रिप्ट होकर जाती है, और दुर्घटना अलर्ट का जवाब न मिलने पर आपकी जगह संपर्कों को जाती है।</string>
     <string name="about_data_web_title">ब्राउज़र (सिर्फ़ आप चालू करें तो)</string>
     <string name="about_data_web">\"नेटवर्क सर्वर चालू करें\" चालू होने पर (डिफ़ॉल्ट रूप से बंद), आपके नेटवर्क पर जो भी PIN डालता है, उसे Android Auto की तस्वीर बिना एन्क्रिप्शन के दिखती है, इसलिए अनजान लोगों के नेटवर्क पर इसका इस्तेमाल न करें।</string>
     <string name="about_data_stays_title">फ़ोन में क्या रहता है</string>
@@ -689,7 +697,7 @@
     <string name="call_note_nothing_ringing">घंटी बजते समय ऊपर और नीचे कुछ नहीं करते, इसलिए गलती से हुआ टैप न वॉल्यूम बदलता है, न पेज हिलाता है।</string>
     <string name="permissions_ask_all_n">बाकी की अनुमति माँगें (%1$d)</string>
     <string name="permissions_count">%1$d/%2$d</string>
-    <string name="about_summary_internet">इंटरनेट का इस्तेमाल सिर्फ़ मौसम के लिए करता है (डैश पर या इन्फ़ो रिंग में), लोकेशन की अनुमति मिलने के बाद, और नया वर्शन जाँचने के लिए, जब आप टैप करें या दिन में एक बार।</string>
+    <string name="about_summary_internet">इंटरनेट का इस्तेमाल मौसम के लिए करता है, लोकेशन की अनुमति मिलने के बाद, नया वर्शन जाँचने के लिए, जब आप टैप करें या दिन में एक बार, और गैराज के नक्शों, रास्तों और ग्रुप के लिए।</string>
     <string name="about_summary_dash">डेटा सिर्फ़ आपकी बाइक के डैश को भेजता है (और, अगर आप नेटवर्क सर्वर चालू करें, तो आपके लोकल नेटवर्क को)।</string>
     <string name="about_summary_log">लॉग फ़ोन पर ही रहता है, आपकी लोकेशन के बिना।</string>
     <string name="about_open_all">सब खोलें</string>
@@ -880,7 +888,7 @@
     <string name="update_button_check">अभी जाँचें</string>
     <string name="update_button_open">रिलीज़ देखें</string>
     <string name="update_notice_title">अपडेट होने पर सूचित करें</string>
-    <string name="update_notice_sub">दिन में एक बार, इंटरनेट होने पर, REau GitHub (api.github.com) से नवीनतम वर्शन पूछता है, बिना किसी खाते के और आपके बारे में कुछ भेजे बिना, और हर वर्शन पर एक बार बताता है। कुछ भी डाउनलोड या इंस्टॉल नहीं होता।</string>
+    <string name="update_notice_sub">दिन में एक बार, इंटरनेट होने पर, Hemi GitHub (api.github.com) से नवीनतम वर्शन पूछता है, बिना किसी खाते के और आपके बारे में कुछ भेजे बिना, और हर वर्शन पर एक बार बताता है। कुछ भी डाउनलोड या इंस्टॉल नहीं होता।</string>
     <string name="warn_wifi_off_title">फ़ोन का वाई-फ़ाई बंद है</string>
     <string name="wifi_off_warning">फ़ोन का वाई-फ़ाई बंद है: डैश से जुड़ने के लिए वाई-फ़ाई चालू करें</string>
     <string name="action_wifi_on">वाई-फ़ाई चालू करें</string>
@@ -1025,13 +1033,16 @@
     <string name="aa_repair_warning">USB बदलने के बाद (केबल या चार्जर) Android Auto ने जवाब देना बंद कर दिया। बटन दबाएँ, फिर Android Auto की डेवलपर सेटिंग्स में ⋮ पर टैप करके \"Stop head unit server\" चुनें, फिर ⋮ और \"Start head unit server\" (\"Exit developer mode\" नहीं, जो ठीक उसके नीचे है)। Hemi अपने आप फिर जुड़ जाता है।</string>
     <string name="lock_aa_repair">Android Auto अटक गया। बाइक रोकें और ठीक करने के लिए अनलॉक करें।</string>
     <string name="credit_role_threejs">गैराज में 3D मोटरसाइकिल बनाता है</string>
+    <string name="credit_role_maplibre">गैराज के नक्शे बनाता है</string>
+    <string name="credit_role_onnx">पंप की फ़ोटो पढ़ने वाले मॉडल फ़ोन पर चलाता है</string>
+    <string name="credit_role_osm">नक्शों का डेटा, OpenFreeMap की टाइलों के साथ</string>
+    <string name="credit_role_paddle">फ़ोटो में लिखा टेक्स्ट ढूँढने और पढ़ने वाले मॉडल</string>
 
     <!-- Hemi: the dial, the garage on the main screen, the bar shared with the garage, and what says this is a modified version. -->
     <string name="hemi_dial_range">किमी बाकी, बाइक के अनुसार</string>
     <string name="hemi_dial_range_est">किमी बाकी, अनुमान</string>
     <string name="hemi_dial_low">ईंधन कम है</string>
     <string name="hemi_dial_ready">Himalayan 450</string>
-    <string name="hemi_dial_on_for">चालू समय</string>
     <string name="hemi_dial_cd">डैशबोर्ड डायल</string>
     <string name="hemi_garage">गैराज</string>
     <string name="hemi_next_ride">अगली राइड</string>
@@ -1053,8 +1064,7 @@
     <string name="hemi_terms_note">Hemi, REau का बदला हुआ संस्करण है। नीचे REau की उपयोग शर्तें हैं, जो डैश के कनेक्शन पर लागू होती हैं। REau के लेखक Hemi के लिए ज़िम्मेदार नहीं हैं।</string>
     <string name="nav_dash">डैश</string>
     <string name="nav_cockpit">कॉकपिट</string>
-    <string name="nav_fuel">ईंधन</string>
-    <string name="nav_rides">राइड</string>
+    <string name="nav_ride">राइड</string>
     <string name="nav_routes">रूट</string>
     <string name="nav_more">और</string>
 </resources>

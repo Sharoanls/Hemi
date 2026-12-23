@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
@@ -22,10 +23,10 @@ import kotlin.random.Random
 
 /** The colours and the fonts of what Hemi draws by hand (the dash's waiting face and the main screen's dial). */
 object HanleInk {
-    const val LIME = 0xFFD6F36B.toInt()
-    const val INK = 0xFFEEF0F2.toInt()
-    const val MUTE = 0xFFA3A8B0.toInt()
-    const val AMBER = 0xFFF5A524.toInt()
+    const val LIME = 0xFFFF6B00.toInt()
+    const val INK = 0xFFF7F3EE.toInt()
+    const val MUTE = 0xFFB3AAA1.toInt()
+    const val AMBER = 0xFFFFC53D.toInt()
 
     @Volatile var black: Typeface = Typeface.create("sans-serif-condensed", Typeface.BOLD)
         private set
@@ -40,7 +41,7 @@ object HanleInk {
     }
 }
 
-/** Hanle's night: a clear sky over two ridges. One picture, always the same stars, drawn once for a size. */
+/** First light over Hanle: stars, two ridges and the sun still behind them. One picture, always the same stars, drawn once for a size. */
 object HanleSky {
     /** A star that twinkles, in shares of the picture's size. */
     data class Star(val x: Float, val y: Float, val r: Float, val phase: Float)
@@ -50,7 +51,7 @@ object HanleSky {
     private const val BRIGHT = 26
 
     /** The stars drawn over the picture at each frame, to twinkle; the faint ones are in the picture itself. */
-    val bright: List<Star> = Random(SEED).let { r -> List(BRIGHT) { Star(r.nextFloat(), r.nextFloat() * 0.62f, 0.8f + r.nextFloat() * 1.3f, r.nextFloat()) } }
+    val bright: List<Star> = Random(SEED).let { r -> List(BRIGHT) { Star(r.nextFloat(), r.nextFloat() * 0.48f, 0.8f + r.nextFloat() * 1.3f, r.nextFloat()) } }
 
     private val FAR = floatArrayOf(0f, .80f, .10f, .72f, .20f, .77f, .33f, .60f, .42f, .69f, .52f, .63f, .63f, .74f, .76f, .62f, .87f, .73f, 1f, .66f)
     private val NEAR = floatArrayOf(0f, .93f, .14f, .84f, .27f, .90f, .41f, .78f, .55f, .89f, .70f, .81f, .84f, .91f, 1f, .83f)
@@ -65,17 +66,23 @@ object HanleSky {
         val bitmap = createBitmap(w, h)
         val canvas = Canvas(bitmap)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        paint.shader = LinearGradient(0f, 0f, 0f, h.toFloat(), intArrayOf(0xFF05060A.toInt(), 0xFF0B1018.toInt(), 0xFF1A2530.toInt()), floatArrayOf(0f, .5f, .85f), Shader.TileMode.CLAMP)
+        paint.shader = LinearGradient(
+            0f, 0f, 0f, h.toFloat(),
+            intArrayOf(0xFF000000.toInt(), 0xFF0A0300.toInt(), 0xFF3A1400.toInt(), 0xFFB34A00.toInt(), 0xFFFF8A2B.toInt()), floatArrayOf(0f, .36f, .56f, .70f, .84f), Shader.TileMode.CLAMP,
+        )
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
+        // The sun is not up yet: only the place it will come from is brighter.
+        paint.shader = RadialGradient(w * .47f, h * .76f, w * .42f, intArrayOf(0xB3FFC27A.toInt(), 0x00FF6B00), null, Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
         paint.shader = null
         val unit = min(w, h) / 300f
         val r = Random(SEED + 1)
         repeat(FAINT) {
-            paint.color = Color.argb(40 + r.nextInt(110), 225, 232, 245)
-            canvas.drawCircle(r.nextFloat() * w, r.nextFloat() * h * .66f, (0.4f + r.nextFloat() * .6f) * unit, paint)
+            paint.color = Color.argb(40 + r.nextInt(110), 255, 240, 224)
+            canvas.drawCircle(r.nextFloat() * w, r.nextFloat() * h * .5f, (0.4f + r.nextFloat() * .6f) * unit, paint)
         }
-        ridge(canvas, FAR, w, h, 0xFF111820.toInt(), 0x66A9B8C6)
-        ridge(canvas, NEAR, w, h, 0xFF080A0D.toInt(), 0x33A9B8C6)
+        ridge(canvas, FAR, w, h, 0xFF2A0F02.toInt(), 0x66FFB066)
+        ridge(canvas, NEAR, w, h, 0xFF000000.toInt(), 0x33FF6B00)
         return bitmap
     }
 
@@ -121,7 +128,7 @@ class HanleFace(private val w: Int, private val h: Int) {
         canvas.drawBitmap(sky, 0f, 0f, null)
         paint.style = Paint.Style.FILL
         for (star in HanleSky.bright) {
-            paint.color = Color.argb((HanleSky.glow(star, ms) * 255).toInt(), 238, 243, 255)
+            paint.color = Color.argb((HanleSky.glow(star, ms) * 255).toInt(), 255, 244, 232)
             canvas.drawCircle(star.x * w, star.y * h, star.r, paint)
         }
         dial(ms)
@@ -133,7 +140,7 @@ class HanleFace(private val w: Int, private val h: Int) {
         paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND
         paint.strokeWidth = 9f
-        paint.color = 0xFF22262C.toInt()
+        paint.color = 0xFF241F1B.toInt()
         canvas.drawArc(ring, FROM, SWEEP, false, paint)
         paint.color = HanleInk.LIME
         val (at, length) = sweep(ms)
@@ -142,7 +149,7 @@ class HanleFace(private val w: Int, private val h: Int) {
         for (i in 0..TICKS) {
             val a = (FROM + SWEEP * i / TICKS) * PI / 180
             val inner = if (i % 5 == 0) RING - 24f else RING - 18f
-            paint.color = if (i.toFloat() / TICKS in at..(at + length)) HanleInk.LIME else 0xFF4A5058.toInt()
+            paint.color = if (i.toFloat() / TICKS in at..(at + length)) HanleInk.LIME else 0xFF574E46.toInt()
             canvas.drawLine(cx + inner * cos(a).toFloat(), cy + inner * sin(a).toFloat(), cx + (RING - 12f) * cos(a).toFloat(), cy + (RING - 12f) * sin(a).toFloat(), paint)
         }
     }
