@@ -8,7 +8,7 @@
 
 ## Install
 
-Download the APK from this repository's **Releases** page on the phone and open it. Android asks you to allow installs from the app you opened it with.
+Download the APK from the [download branch](https://github.com/Sharoanls/Hemi/tree/download) on the phone and open it. Android asks you to allow installs from the app you opened it with.
 You can also [build it yourself](development.md#build-the-app).
 
 A newer version with the same key installs over the old one and keeps your logs. Export a backup first all the same

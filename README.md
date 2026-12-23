@@ -11,6 +11,8 @@ Made by [Sharoan Luke Shibu](https://github.com/Sharoanls). · [Español](README
   <img src="guide/img/route-map.jpg" width="200" alt="The road to Coorg">
 </p>
 
+**[Download Hemi 6.0 for Android](https://github.com/Sharoanls/Hemi/blob/download/Hemi-6.0.0.apk)** (58 MB, Android 10 or newer). [How to install it](guide/getting-started.md)
+
 <h2>On the bike</h2>
 
 * **Android Auto on the TFT:** maps, turns, music and calls on the Himalayan's dash, with the phone in your pocket.
