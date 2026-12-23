@@ -6,10 +6,24 @@ Hemi 5.0 is a **modified version of [REau](https://github.com/Murkiriel/reau) 0.
 [Sharoan Luke Shibu](https://github.com/Sharoanls). It is free software under the [GNU AGPL v3.0](LICENSE), like REau. What was changed, and every
 project it stands on, is in [NOTICE](NOTICE). REau's author did not make Hemi and does not answer for it.
 
+<p>
+  <img src="guide/img/home.jpg" width="190" alt="Hemi's main screen">
+  <img src="guide/img/cockpit.jpg" width="190" alt="Cockpit">
+  <img src="guide/img/bike.jpg" width="190" alt="The Himalayan in 3D">
+  <img src="guide/img/route-map.jpg" width="190" alt="An animated road map">
+</p>
+
 * **Dash:** REau's projection, unchanged: map, turns, music, calls, joystick, info ring, lock mode. On top of it, a new look, a live dial, and a face
   on the bike's TFT while Android Auto starts.
 * **Garage:** fuel log, rides, skills, routes, the dream ladder, a 3D Himalayan to take apart and ride, and three home-screen widgets.
 * **Together:** the range the bike gives goes to the garage and the widgets, and the time the dash was connected becomes a ride to log.
+
+<h2>Documentation</h2>
+
+* [Getting started](guide/getting-started.md): install it, connect it to the bike, fix a connection that fails
+* [User guide](guide/user-guide.md): every screen and widget, and how the numbers are worked out
+* [How it works](guide/architecture.md): the two halves, the data format, and what leaves the phone
+* [Building and changing it](guide/development.md): build, sign, test, add routes and skills
 
 Build it with JDK 21 and the Android SDK: `./gradlew :app:assembleRelease -PreauDebugSigned=true`. The 3D bike's source is in `garage3d/`
 (`npm install && npm run build`). Hemi is not affiliated with Royal Enfield, Google or REau.

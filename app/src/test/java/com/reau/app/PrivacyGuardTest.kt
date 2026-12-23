@@ -30,6 +30,9 @@ class PrivacyGuardTest {
 
     private val binary = setOf("png", "ttf", "jar", "so", "webp", "ogg", "mp3", "keystore", "jks", "bin", "jpg", "jpeg", "gif", "ico", "zip", "gz", "tar")
 
+    /** Hemi: the built three.js bundle, whose tables of numbers look like coordinates. Its source, garage3d/src, is checked. */
+    private val bundle = "app/src/main/assets/www/js/bike3d.js"
+
     private fun root(): File = generateSequence(File("").absoluteFile) { it.parentFile }.first { File(it, "settings.gradle.kts").isFile }
 
     private fun trackedFiles(root: File): List<File>? = runCatching {
@@ -45,6 +48,7 @@ class PrivacyGuardTest {
         val files = trackedFiles(root)
         assumeTrue("git is not available here", files != null)
         val text = files!!.filter { it.isFile && it.extension.lowercase() !in binary && !it.path.replace('\\', '/').contains("/aa/proto/") }
+            .filter { !it.path.replace('\\', '/').endsWith(bundle) }
         assertTrue("the tracked files were found", text.size > 200)
         val found = text.flatMap { f ->
             val content = runCatching { f.readText() }.getOrNull() ?: return@flatMap emptyList()
