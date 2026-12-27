@@ -28,6 +28,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
 import com.reau.app.R
 import com.reau.app.ui.components.CardAction
 import com.reau.app.ui.components.ExpandableBlock
@@ -59,7 +61,7 @@ fun AboutDataScreen(onBack: () -> Unit, onOpenCredits: () -> Unit = {}, onOpenTe
                     Summary(R.drawable.ic_ms_folder_managed, R.string.about_summary_log)
                 }
                 val shape = MaterialTheme.shapes.large
-                Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer).border(1.dp, hairline(0.18f), shape)) {
+                Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
                     PARTS.forEachIndexed { i, part ->
                         if (i > 0) HorizontalDivider(thickness = 1.dp, color = hairline(0.14f, 0.6f))
                         ExpandableBlock(

@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.reau.app.ui.components.sheetFill
 import com.reau.app.R
 import com.reau.app.settings.REauSettings
 import com.reau.app.ui.components.ActionsRow
@@ -188,7 +189,7 @@ private fun ForgetDashDialog(onCancel: () -> Unit, onForget: () -> Unit) {
                 Text(stringResource(R.string.action_cancel), color = colors.onSurfaceVariant)
             }
         },
-        containerColor = colors.surfaceContainer,
+        containerColor = sheetFill(),
         shape = RoundedCornerShape(24.dp),
     )
 }

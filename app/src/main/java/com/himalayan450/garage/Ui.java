@@ -16,7 +16,7 @@ import android.widget.TextView;
 
 /** Small helpers so the widget pop-ups match the app's dark look. */
 final class Ui {
-    static final int INK = 0xFFF7F3EE, MUTE = 0xFFB3AAA1, DIM = 0xFF8C837A, LIME = 0xFFFF6B00, RED = 0xFFFF4D5E;
+    static final int INK = 0xFFF7F3EE, MUTE = 0xFFD9D0C7, DIM = 0xFFA89E94, LIME = 0xFFFF6B00, RED = 0xFFFF4D5E;
 
     private Ui() { }
 
@@ -76,8 +76,9 @@ final class Ui {
         b.setMinHeight(dp(a, 48));
         GradientDrawable g = new GradientDrawable();
         g.setCornerRadius(dp(a, 24));
-        if (kind == 1) g.setColor(LIME);
-        else { g.setColor(0xFF1E1B18); g.setStroke(dp(a, 1), kind == 2 ? 0x80FF4D5E : 0xFF3A342F); }
+        g.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+        g.setColors(kind == 1 ? new int[]{0xFFFF8A30, 0xFFFF6200} : kind == 2 ? new int[]{0x4DFF4D5E, 0x26FF4D5E} : new int[]{0x33FFFFFF, 0x17FFFFFF});
+        g.setStroke(dp(a, 1), kind == 1 ? 0x80FFD9B8 : kind == 2 ? 0x99FF7884 : 0x47FFFFFF);
         b.setBackground(g);
         b.setClickable(true);
         b.setFocusable(true);

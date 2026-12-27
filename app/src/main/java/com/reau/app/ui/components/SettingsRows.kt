@@ -51,7 +51,7 @@ fun SettingsGroup(@DrawableRes icon: Int?, title: String?, rows: List<@Composabl
     val shape = MaterialTheme.shapes.large
     Column(modifier.fillMaxWidth().testTag(tag), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (title != null) GroupLabel(icon, title)
-        Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer).border(1.dp, hairline(0.18f), shape)) {
+        Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
             rows.forEachIndexed { i, row ->
                 if (i > 0) HorizontalDivider(thickness = 1.dp, color = hairline(0.14f, 0.6f))
                 row()

@@ -11,7 +11,8 @@ import androidx.compose.ui.graphics.Color
 
 // The 5 brand colours
 val Ouro = Color(0xFFFF6B00)       // main action, active states
-val OuroSuave = Color(0xFFB3AAA1)  // borders, supporting text
+val OuroSuave = Color(0xFFB3AAA1)  // borders
+val SuaveClaro = Color(0xFFCDC3B9) // supporting text (dark): lighter than the borders, because its cards are glass over a sunrise
 val Carvao = Color(0xFF131110)     // surface (dark) · chrome (light)
 val Grafite = Color(0xFF000000)    // background (dark) · text (light)
 val Marfim = Color(0xFFF7F3EE)     // text (dark) · background (light)
@@ -55,7 +56,7 @@ val REauDark = darkColorScheme(
     secondary = OuroSuave, onSecondary = Grafite,
     background = Grafite, onBackground = Marfim,
     surface = Grafite, onSurface = Marfim,
-    surfaceVariant = Carvao, onSurfaceVariant = OuroSuave,
+    surfaceVariant = Carvao, onSurfaceVariant = SuaveClaro,
     surfaceContainerLowest = Grafite, surfaceContainerLow = Carvao,
     surfaceContainer = Carvao, surfaceContainerHigh = Carvao, surfaceContainerHighest = Carvao,
     outline = OuroSuave, outlineVariant = OuroSuaveSobreGrafite22,

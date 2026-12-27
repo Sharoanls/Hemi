@@ -148,7 +148,7 @@ public class GarageActivity extends Activity {
     String allowed() {
         JSONObject o = new JSONObject();
         try {
-            o.put("place", has(Manifest.permission.ACCESS_FINE_LOCATION)).put("sms", has(Manifest.permission.SEND_SMS))
+            o.put("place", has(Manifest.permission.ACCESS_FINE_LOCATION)).put("here", canPlace()).put("sms", has(Manifest.permission.SEND_SMS))
                     .put("notes", Build.VERSION.SDK_INT < 33 || has(Manifest.permission.POST_NOTIFICATIONS))
                     .put("full", Build.VERSION.SDK_INT < 34 || getSystemService(NotificationManager.class).canUseFullScreenIntent())
                     .put("gps", getSystemService(LocationManager.class).isProviderEnabled(LocationManager.GPS_PROVIDER))
@@ -203,14 +203,19 @@ public class GarageActivity extends Activity {
             if (RideService.allowed(this)) ride(w, waitingJson);
             else say("window.__h450Ride&&window.__h450Ride('denied')");
         } else if (request == ASK_HERE) {
-            if (RideService.allowed(this)) whereAmI();
+            if (canPlace()) whereAmI();
             else say("window.__h450Here&&window.__h450Here(null)");
         }
         say("window.__h450Allowed&&window.__h450Allowed()");
     }
 
+    /** Whether the rider lets the app see at least about where the phone is. */
+    private boolean canPlace() {
+        return has(Manifest.permission.ACCESS_COARSE_LOCATION) || RideService.allowed(this);
+    }
+
     void whereAmI() {
-        if (!RideService.allowed(this)) { requestPermissions(place(), ASK_HERE); return; }
+        if (!canPlace()) { requestPermissions(place(), ASK_HERE); return; }
         LocationManager lm = getSystemService(LocationManager.class);
         final boolean[] told = {false};
         LocationListener l = new LocationListener() {
@@ -223,11 +228,15 @@ public class GarageActivity extends Activity {
             Location best = null;
             for (String p : lm.getProviders(true)) {
                 Location k = lm.getLastKnownLocation(p);
-                if (k != null && System.currentTimeMillis() - k.getTime() < 120000 && (best == null || k.getAccuracy() < best.getAccuracy())) best = k;
+                if (k != null && System.currentTimeMillis() - k.getTime() < 600000 && (best == null || k.getAccuracy() < best.getAccuracy())) best = k;
             }
-            if (best != null && best.getAccuracy() < 200) { here(best, told); return; }
-            for (String p : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) if (lm.isProviderEnabled(p)) lm.requestLocationUpdates(p, 0, 0, l);
+            // The start of a route needs the neighbourhood, not the doorstep.
+            if (best != null && best.getAccuracy() < 1500) { here(best, told); return; }
         } catch (SecurityException ignored) { }
+        for (String p : new String[]{LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER}) {
+            // With only the approximate place allowed, Android refuses the GPS: the network's answer is enough.
+            try { if (lm.isProviderEnabled(p)) lm.requestLocationUpdates(p, 0, 0, l); } catch (SecurityException | IllegalArgumentException ignored) { }
+        }
         web.postDelayed(() -> { lm.removeUpdates(l); here(null, told); }, 25000);
     }
 

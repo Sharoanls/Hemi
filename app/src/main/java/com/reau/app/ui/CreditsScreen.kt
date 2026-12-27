@@ -33,6 +33,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
 import com.reau.app.R
 import com.reau.app.settings.Credits
 import com.reau.app.ui.components.BrandIcon
@@ -123,7 +125,7 @@ private fun Group(title: String, tag: String, content: @Composable () -> Unit) {
     val shape = MaterialTheme.shapes.large
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         GroupLabel(null, title, Modifier.testTag(tag))
-        Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer).border(1.dp, hairline(0.18f), shape)) {
+        Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
             content()
         }
     }

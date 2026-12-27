@@ -11,7 +11,7 @@ Made by [Sharoan Luke Shibu](https://github.com/Sharoanls). · [Español](README
   <img src="guide/img/route-map.jpg" width="200" alt="The road to Coorg">
 </p>
 
-**[Download Hemi 6.0 for Android](https://github.com/Sharoanls/Hemi/blob/download/Hemi-6.0.0.apk)** (58 MB, Android 10 or newer). [How to install it](guide/getting-started.md)
+**[Download Hemi 6.1 for Android](https://github.com/Sharoanls/Hemi/blob/download/Hemi-6.1.0.apk)** (58 MB, Android 10 or newer). [How to install it](guide/getting-started.md)
 
 <h2>On the bike</h2>
 
@@ -32,7 +32,7 @@ Made by [Sharoan Luke Shibu](https://github.com/Sharoanls). · [Español](README
   <img src="guide/img/planner.jpg" width="200" alt="Planner">
 </p>
 
-* **Routes:** 22 rides around Bengaluru and across India, measured from your own starting point. Add yours by name.
+* **Routes:** 22 rides around Bengaluru and across India, measured from where you are, or from a place you fix. Add yours by name.
 * **Fuel stops:** the pumps on the road, the longest stretch without one, and where to fill up.
 * **Offline maps:** keep a route's map on the phone for Spiti, Ladakh and other places with no signal.
 * **Fuel log:** mileage by the full-to-full method. Take a photo of the pump or the bill and Hemi reads it, on the phone.

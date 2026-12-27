@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.reau.app.ui.components.cardFill
 import com.reau.app.R
 import com.reau.app.aa.AaScreen
 import com.reau.app.settings.FitDefaults
@@ -54,7 +55,7 @@ internal fun FitAssistantCard(s: REauSettings, change: (REauSettings) -> Unit, s
     val shape = MaterialTheme.shapes.medium
     val colors = MaterialTheme.colorScheme
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(colors.surfaceContainer).border(1.dp, colors.primary, shape).padding(CARD_PADDING)
+        Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, colors.primary, shape).padding(CARD_PADDING)
             .testTag("fit_assistant"),
         verticalArrangement = Arrangement.spacedBy(CARD_GAP),
     ) {

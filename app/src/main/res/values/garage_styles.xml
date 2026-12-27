@@ -9,12 +9,13 @@
         <item name="android:colorAccent">@color/lime</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+    <color name="w_dialog">#F7120D0A</color>
     <style name="WDialog" parent="@android:style/Theme.Material.Dialog.NoActionBar">
         <item name="android:windowBackground">@drawable/w_dialog_bg</item>
         <item name="android:colorAccent">@color/lime</item>
         <item name="android:colorControlActivated">@color/lime</item>
         <item name="android:textColorPrimary">#FFF7F3EE</item>
-        <item name="android:textColorSecondary">#FFB3AAA1</item>
+        <item name="android:textColorSecondary">#FFD9D0C7</item>
         <item name="android:windowMinWidthMajor">88%</item>
         <item name="android:windowMinWidthMinor">94%</item>
         <item name="android:windowCloseOnTouchOutside">true</item>

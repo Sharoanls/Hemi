@@ -23,6 +23,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
 import com.reau.app.R
 import com.reau.app.settings.AppPermissions
 import com.reau.app.settings.AppPermissions.Kind
@@ -111,7 +113,7 @@ private fun Group(
                 )
             },
         )
-        Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer).border(1.dp, hairline(0.18f), shape)) {
+        Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
             rows.forEachIndexed { i, row ->
                 if (i > 0) HorizontalDivider(thickness = 1.dp, color = hairline(0.14f, 0.6f))
                 Permission(row, AppPermissions.ask(row, sdk, locationAllowed), AppPermissions.optional(row, functions, locationAllowed), actions.onAsk)

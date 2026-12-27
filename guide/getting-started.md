@@ -27,7 +27,7 @@ A newer version with the same key installs over the old one and keeps your logs.
 
 ## Connect to the bike
 
-1. Open Hemi, accept the terms, and allow **location**. It is used to find the dash's Wi-Fi.
+1. Open Hemi, accept the terms, and allow **location**. It is used to find the dash's Wi-Fi and to start your routes from where you are.
 2. In Android Auto's settings, tap **Version** about ten times to turn on developer mode.
 3. In Android Auto's **⋮** menu, tap **Start head unit server**. Hemi has a button that opens those settings. The server stops when you tap
    **Turn off** in Hemi and when the phone restarts, so start it again before each ride.

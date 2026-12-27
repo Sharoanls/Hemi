@@ -29,7 +29,7 @@ import org.json.JSONObject;
 /** Builds the three widget layouts from the summary the app syncs. */
 public final class WidgetRender {
     static final int FL = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
-    static final int LIME = 0xFFFF6B00, AMBER = 0xFFFFC53D, INK = 0xFFF7F3EE, MUTE = 0xFFB3AAA1;
+    static final int LIME = 0xFFFF6B00, AMBER = 0xFFFFC53D, INK = 0xFFF7F3EE, MUTE = 0xFFE4DCD3;
 
     private WidgetRender() { }
 
@@ -138,6 +138,12 @@ public final class WidgetRender {
         }
     }
 
+    /** Where the page measured its distances from: "home", "here" or the name of the place. */
+    static String start(JSONObject s) {
+        String n = s.optString("from", "").trim();
+        return n.isEmpty() || n.equalsIgnoreCase("home") ? "home" : n;
+    }
+
     static String streak(JSONObject s) {
         String d = WidgetData.has(s, "lastRide") ? s.optString("lastRide") : "";
         if (d.isEmpty()) return "No rides logged yet";
@@ -167,7 +173,7 @@ public final class WidgetRender {
         v.setTextViewText(R.id.kmpl, Double.isNaN(avg) ? "—" : WidgetData.fmt(avg, 1));
         int tr = s.optInt("trend", 0);
         v.setTextViewText(R.id.trend, tr > 0 ? "  ▲" : tr < 0 ? "  ▼" : "");
-        v.setTextColor(R.id.trend, tr > 0 ? LIME : AMBER);
+        v.setTextColor(R.id.trend, tr > 0 ? 0xFFFFA45C : AMBER);
         JSONObject lf = s.optJSONObject("lastFill");
         String cp = Double.isNaN(cpk) ? "Fuel cost per km after two tanks" : "₹" + WidgetData.fmt(cpk, 2) + " per km";
         if (lf != null) cp += " · last " + WidgetData.fmt(lf.optDouble("l", 0), 1) + " L";
@@ -217,7 +223,7 @@ public final class WidgetRender {
             if (b != null) v.setImageViewBitmap(R.id.photo, b);
             v.setTextViewText(R.id.chip, isNext ? "NEXT RIDE" : "RIDE IDEA");
             v.setTextViewText(R.id.photoName, p.optString("name"));
-            v.setTextViewText(R.id.photoKm, WidgetData.fmt(p.optDouble("km", 0), 0) + " km from home");
+            v.setTextViewText(R.id.photoKm, WidgetData.fmt(p.optDouble("km", 0), 0) + " km from " + start(s));
             v.setOnClickPendingIntent(R.id.photo, openApp(c, "dest-" + p.optString("id"), 51));
         } else {
             v.setTextViewText(R.id.photoName, "Open Hemi");
@@ -351,7 +357,7 @@ public final class WidgetRender {
         p.setStrokeCap(Paint.Cap.ROUND);
         float in = 3f * d;
         RectF r = new RectF(in, in, s - in, s - in);
-        p.setColor(0xFF2A2521);
+        p.setColor(0x38FFFFFF);
         cv.drawArc(r, 0, 360, false, p);
         p.setColor(LIME);
         if (pct > 0) cv.drawArc(r, -90, Math.min(100, pct) * 3.6f, false, p);

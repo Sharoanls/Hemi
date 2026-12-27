@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -54,12 +55,15 @@ import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
 import com.reau.app.BuildConfig
 import com.reau.app.R
 import com.reau.app.dash.DashReadings
 import com.reau.app.dash.DashReport
 import com.reau.app.settings.Credits
 import com.reau.app.ui.components.CardAction
+import com.reau.app.ui.components.EmberFill
 import com.reau.app.ui.components.GoldButton
 import com.reau.app.ui.components.GroupLabel
 import com.reau.app.ui.components.MsIcon
@@ -126,14 +130,14 @@ private fun NextRide(garage: HemiLink.Garage, say: (String) -> Unit) {
     val shape = MaterialTheme.shapes.large
     val failed = stringResource(R.string.hemi_navigate_failed)
     Box(
-        Modifier.fillMaxWidth().height(168.dp).clip(shape).background(Color(0xFF14100D)).border(1.dp, hairline(0.22f), shape)
+        Modifier.fillMaxWidth().height(168.dp).clip(shape).background(Color(0xFF14100D)).border(1.dp, cardEdge(), shape)
             .clickable(role = Role.Button) { openGarage(context, if (garage.nextId.isEmpty()) "routes" else "dest-${garage.nextId}") }.testTag("hemi_next_ride"),
     ) {
         photo?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color(0x4D000000), .4f to Color(0x33000000), 1f to Color(0xF2000000))))
         Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.hemi_next_ride), color = Color(HanleInk.LIME), style = MaterialTheme.typography.labelMedium)
+                Text(stringResource(R.string.hemi_next_ride), color = Color(0xFFFFD2AB), style = MaterialTheme.typography.labelMedium)
                 if (garage.nextName.isEmpty()) {
                     Text(stringResource(R.string.hemi_next_none), color = Color(HanleInk.INK), style = MaterialTheme.typography.titleMedium)
                 } else {
@@ -168,7 +172,7 @@ fun HemiCard(say: (String) -> Unit) {
     val shape = MaterialTheme.shapes.large
     val colors = MaterialTheme.colorScheme
     var face by remember { mutableStateOf(HemiLink.faceOn(context)) }
-    Column(Modifier.fillMaxWidth().clip(shape).background(colors.surfaceContainer).border(1.dp, hairline(0.22f), shape)) {
+    Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
         Row(
             Modifier.fillMaxWidth().toggleable(face, role = Role.Switch) {
                 face = it
@@ -212,16 +216,23 @@ fun HemiBar() {
     val context = LocalContext.current
     val dark = com.reau.app.ui.theme.LocalREauDark.current
     val colors = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().background(if (dark) Color(0xFF050403) else colors.surfaceContainer)) {
-        HorizontalDivider(thickness = 1.dp, color = hairline(0.16f, 0.4f))
-        Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp)) {
+    val pill = RoundedCornerShape(30.dp)
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp)) {
+        Row(
+            Modifier.fillMaxWidth().clip(pill).background(if (dark) Color(0x80090503) else colors.surfaceContainer).background(cardFill())
+                .border(1.dp, cardEdge(), pill).padding(4.dp),
+        ) {
             for (place in Place.entries) {
                 val here = place.page == null
                 val ride = place == Place.RIDE
-                val ink = if (ride) colors.onPrimary else if (here) (if (dark) colors.primary else colors.onSurface) else Color(0xFF9A9087).takeIf { dark } ?: colors.onSurfaceVariant
+                val ink = when {
+                    ride -> colors.onPrimary
+                    here -> if (dark) colors.primary else colors.onSurface
+                    else -> colors.onSurfaceVariant
+                }
                 Column(
-                    Modifier.weight(1f).heightIn(min = 52.dp).clip(MaterialTheme.shapes.medium)
-                        .then(if (ride) Modifier.background(colors.primary) else Modifier)
+                    Modifier.weight(1f).heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp))
+                        .then(if (ride) Modifier.background(EmberFill) else Modifier)
                         .clickable(enabled = !here, role = Role.Tab) { openGarage(context, place.page.orEmpty()) }
                         .semantics { selected = here }.testTag("nav_${place.name.lowercase()}"),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),

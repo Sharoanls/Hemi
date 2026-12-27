@@ -104,8 +104,8 @@ The logs are JSON in the page's `localStorage`, under `h450-garage-v1`. A backup
 
 | Key | Holds |
 |---|---|
-| `bike` | Name, registration, odometer, petrol price, tank, reserve, starting point (`homeName`, `homeLL`) |
-| `hr` | The built-in routes measured from your starting point |
+| `bike` | Name, registration, odometer, petrol price, tank, reserve, starting point (`homeName`, `homeLL`; `homeAuto` is false when it does not follow the phone) |
+| `hr` | The built-in routes from your starting point: `t` has the kilometres and hours of all, `r` the whole road of those measured or opened |
 | `fuel` | Fill-ups: date, odometer, litres, price, full or part |
 | `rides` | Distance, minutes, terrain, highest point, conditions |
 | `skills` | Level, practice count and note for each skill |
@@ -124,8 +124,8 @@ There is no Hemi account or server. The logs stay on the phone.
 | Service | When | What it receives |
 |---|---|---|
 | OpenFreeMap | A map is shown or saved, or you look for fuel stops | Which map squares you are looking at |
-| OSRM | You set your starting point, add a route or look for fuel stops | Coordinates of your starting point, stops and destination |
-| Nominatim (OpenStreetMap) | You search for a place | The words you typed |
+| OSRM | You open Hemi more than 1 km from the last place (if routes follow you), set your starting point, add a route or look for fuel stops | Coordinates of your starting point (to about 100 m when it follows you), stops and destination |
+| Nominatim (OpenStreetMap) | You search for a place, or routes follow you to a new one | The words you typed, or the point (to about 100 m) to get its name |
 | Wikipedia, Wikimedia Commons | You add a route | The place name |
 | Open-Meteo | A widget shows the next ride's weather | The destination's coordinates |
 | EMQX and HiveMQ relays | You are in a group | Your name, place and speed, encrypted. They see your phone's address and that a group exists, not who or where |

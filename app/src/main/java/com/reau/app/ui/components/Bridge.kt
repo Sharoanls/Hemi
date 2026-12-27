@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
@@ -130,7 +131,7 @@ fun StatusSide(label: String, value: String, kind: StatusKind, @DrawableRes devi
         else -> kind.color()
     }
     Column(
-        modifier.clip(shape).background(colors.surfaceContainer).border(if (dark) 1.dp else 1.5.dp, border, shape)
+        modifier.clip(shape).background(cardFill()).border(if (dark) 1.dp else 1.5.dp, border, shape)
             .padding(horizontal = 14.dp, vertical = 12.dp).semantics(mergeDescendants = true) {}.testTag(tag),
         verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
     ) {
@@ -220,8 +221,9 @@ fun GoldBigButton(
 ) {
     val colors = MaterialTheme.colorScheme
     Button(
-        onClick, modifier, enabled = enabled, shape = MaterialTheme.shapes.large, contentPadding = PaddingValues(horizontal = 16.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
+        onClick, if (enabled) modifier.background(EmberFill, MaterialTheme.shapes.large) else modifier, enabled = enabled,
+        shape = MaterialTheme.shapes.large, contentPadding = PaddingValues(horizontal = 16.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = colors.onPrimary),
     ) {
         MsIcon(icon, iconSize, LocalContentColor.current)
         Spacer(Modifier.width(12.dp))

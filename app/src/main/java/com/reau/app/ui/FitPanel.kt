@@ -41,6 +41,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
+import com.reau.app.ui.components.sheetFill
 import com.reau.app.R
 import com.reau.app.dash.DashConfig
 import com.reau.app.aa.AaScreen
@@ -164,7 +167,7 @@ private fun FitResetDialog(tab: FitTab, onCancel: () -> Unit, onReset: () -> Uni
                 Text(stringResource(R.string.action_cancel), color = colors.onSurfaceVariant)
             }
         },
-        containerColor = colors.surfaceContainer,
+        containerColor = sheetFill(),
         shape = RoundedCornerShape(24.dp),
     )
 }
@@ -188,7 +191,7 @@ private fun FitBlocks(tab: FitTab, onTab: (FitTab) -> Unit, s: REauSettings, cha
 /** The Android Auto DPI: one of [REauSettings.DENSITIES] as segments under the title, in a card of its own (tags `density`, `density_180`...). */
 @Composable
 private fun DensityChoice(s: REauSettings, change: (REauSettings) -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer)) {
+    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(cardFill()).border(1.dp, cardEdge(), MaterialTheme.shapes.medium)) {
         SegmentedRow(
             stringResource(R.string.density_title),
             REauSettings.DENSITIES.map { it.toString() to "density_$it" },
@@ -219,7 +222,7 @@ private fun InfoRingSection(s: REauSettings, change: (REauSettings) -> Unit) {
     val shape = MaterialTheme.shapes.medium
     Column(verticalArrangement = Arrangement.spacedBy(LABEL_GAP)) {
         GroupLabel(null, stringResource(R.string.section_info_ring))
-        Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer)) {
+        Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
             SwitchRow(
                 stringResource(R.string.info_ring_title), s.infoRing,
                 { on ->
@@ -345,7 +348,7 @@ private fun StatsSection(s: REauSettings, change: (REauSettings) -> Unit) {
     val shape = MaterialTheme.shapes.medium
     Column(verticalArrangement = Arrangement.spacedBy(LABEL_GAP)) {
         GroupLabel(null, stringResource(R.string.section_stats))
-        Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer)) {
+        Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
             // No line under the title ("Texto vermelho com borda preta no painel"); the info says it.
             SwitchRow(
                 stringResource(R.string.stats_title), s.statsOverlay, { change(s.copy(statsOverlay = it)) }, "stats_overlay",
@@ -365,7 +368,7 @@ private fun ButtonSection(s: REauSettings, change: (REauSettings) -> Unit) {
     val shape = MaterialTheme.shapes.medium
     Column(verticalArrangement = Arrangement.spacedBy(LABEL_GAP)) {
         GroupLabel(null, stringResource(R.string.section_button))
-        Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer)) {
+        Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
             SwitchRow(
                 stringResource(R.string.button_title), s.buttonOverlay, { change(s.copy(buttonOverlay = it)) }, "button_overlay",
                 info = Info(stringResource(R.string.button_title), stringResource(R.string.button_overlay)),
@@ -387,7 +390,7 @@ private fun FpsTestCardSection(s: REauSettings, change: (REauSettings) -> Unit) 
     val shape = MaterialTheme.shapes.medium
     Column(verticalArrangement = Arrangement.spacedBy(LABEL_GAP)) {
         GroupLabel(null, stringResource(R.string.section_fps_test_card))
-        Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer)) {
+        Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
             SwitchRow(
                 stringResource(R.string.fps_test_card_title), s.fpsTestCard, { change(s.copy(fpsTestCard = it)) }, "fps_test_card",
                 info = Info(stringResource(R.string.fps_test_card_title), stringResource(R.string.fps_test_card_info)),
@@ -568,7 +571,7 @@ private fun Technical(mapping: FrameFit.Mapping) {
 private fun Card(content: @Composable () -> Unit) {
     val shape = MaterialTheme.shapes.medium
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer).padding(CARD_PADDING),
+        Modifier.fillMaxWidth().clip(shape).background(cardFill()).padding(CARD_PADDING),
         verticalArrangement = Arrangement.spacedBy(CARD_GAP),
     ) { content() }
 }

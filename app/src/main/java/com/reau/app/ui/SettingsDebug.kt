@@ -34,6 +34,9 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
+import com.reau.app.ui.components.sheetFill
 import com.reau.app.R
 import com.reau.app.settings.REauSettings
 import com.reau.app.ui.components.ActionsRow
@@ -57,7 +60,7 @@ import com.reau.app.ui.theme.REauSpace
 internal fun DebugGroup(s: REauSettings, change: (REauSettings) -> Unit, actions: SettingsActions, say: (String) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     val shape = MaterialTheme.shapes.large
-    Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer).border(1.dp, hairline(0.18f), shape)) {
+    Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
         Row(
             Modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open }.padding(16.dp).testTag("debug"),
             verticalAlignment = Alignment.CenterVertically,
@@ -178,7 +181,7 @@ private fun DeleteDialog(withRecordings: Boolean, onCancel: () -> Unit, onDelete
                 Text(stringResource(R.string.action_cancel), color = colors.onSurfaceVariant)
             }
         },
-        containerColor = colors.surfaceContainer,
+        containerColor = sheetFill(),
         shape = RoundedCornerShape(24.dp),
     )
 }

@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.reau.app.ui.components.sheetFill
 import com.reau.app.R
 import com.reau.app.data.LockModeNotice.Kind
 import com.reau.app.ui.components.MsIcon
@@ -81,7 +82,7 @@ internal fun LockModeNoticeDialog(kind: Kind, listed: Boolean, onAction: (LockMo
                 }
             }
         },
-        containerColor = colors.surfaceContainer,
+        containerColor = sheetFill(),
         shape = RoundedCornerShape(24.dp),
     )
 }

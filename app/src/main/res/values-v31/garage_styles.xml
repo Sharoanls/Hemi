@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From Android 12 a dialog can blur what is behind it, so its glass may let more through. -->
+<resources>
+    <color name="w_dialog">#CC120D0A</color>
+    <style name="WDialog" parent="@android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@drawable/w_dialog_bg</item>
+        <item name="android:colorAccent">@color/lime</item>
+        <item name="android:colorControlActivated">@color/lime</item>
+        <item name="android:textColorPrimary">#FFF7F3EE</item>
+        <item name="android:textColorSecondary">#FFD9D0C7</item>
+        <item name="android:windowMinWidthMajor">88%</item>
+        <item name="android:windowMinWidthMinor">94%</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:windowBlurBehindEnabled">true</item>
+        <item name="android:windowBlurBehindRadius">28dp</item>
+    </style>
+</resources>

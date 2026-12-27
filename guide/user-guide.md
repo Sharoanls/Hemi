@@ -137,8 +137,9 @@ a picture.
 There are 13 routes around Bengaluru and 9 across India. Each has a photo, the best months, a road map with the stops, and a link to Google Maps in
 bike mode. **Set as next ride** puts a route on the main screen, the TFT face and the widgets.
 
-**Starting point** (in **Garage and data**) is where every route starts. When you change it, Hemi measures all of them again; this needs the internet and
-takes a minute or two.
+**Starting point** (in **Garage and data**) is where every route starts. With **Follow my location** on, that is wherever you are: Hemi looks when you open
+it, and if you have moved more than a kilometre it gets every distance and riding time again in one go. With no internet it keeps the last ones. Turn it off
+to start from one place you search for or fix on the map; Hemi then measures every road from there, which takes a minute or two.
 
 **Add a route** takes a place name. Hemi finds the place, a photo of it and the road; you can swap the photo for another or your own.
 
@@ -185,7 +186,7 @@ it, the logs are on the phone only, and uninstalling the app erases them.
   <img src="img/widget-large.jpg" width="330" alt="Ride board widget">
 </p>
 
-Long-press the home screen, tap **Widgets** and look for Hemi.
+Long-press the home screen, tap **Widgets** and look for Hemi. They are smoked glass: your wallpaper shows through, dark enough for the numbers to stay readable.
 
 | Widget | Size | Shows |
 |---|---|---|

@@ -43,6 +43,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
 import com.reau.app.R
 import com.reau.app.data.LogFiles
 import com.reau.app.ui.components.MsIcon
@@ -109,7 +111,7 @@ private fun FileList(dir: File?, onOpen: (File) -> Unit) {
             return@Column
         }
         val shape = MaterialTheme.shapes.large
-        Column(Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer).border(1.dp, hairline(0.18f), shape)) {
+        Column(Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)) {
             files.forEachIndexed { i, f ->
                 if (i > 0) HorizontalDivider(thickness = 1.dp, color = hairline(0.14f, 0.6f))
                 Row(

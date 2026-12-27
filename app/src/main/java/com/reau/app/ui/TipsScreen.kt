@@ -23,6 +23,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
 import com.reau.app.R
 import com.reau.app.ui.components.REauTopBar
 import com.reau.app.ui.components.RoundIcon
@@ -67,7 +69,7 @@ fun TipsScreen(onBack: () -> Unit) {
 private fun TipCard(tip: Tip) {
     val shape = MaterialTheme.shapes.large
     Row(
-        Modifier.fillMaxWidth().clip(shape).background(MaterialTheme.colorScheme.surfaceContainer).border(1.dp, hairline(0.18f), shape)
+        Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)
             .padding(16.dp).testTag("tip_${tip.tag}"),
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

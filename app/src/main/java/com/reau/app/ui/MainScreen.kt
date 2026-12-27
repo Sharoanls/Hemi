@@ -49,15 +49,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * The app's look: the Aurum theme, dark or light as the rider's "Tema" says (automatic by the sun, always light,
- * always dark), handed down by MainActivity ([LocalREauNight]); dark by default.
+ * The app's look: the Aurum theme, dark or light as the rider's "Tema" says (paper on "Light", dark glass otherwise),
+ * handed down by MainActivity ([LocalREauNight]); dark by default.
  */
 @Composable
 fun AppTheme(content: @Composable () -> Unit) {
     val dark = LocalREauNight.current
     SystemBarIcons(dark)
     REauTheme(dark = dark) {
-        Surface(modifier = Modifier.fillMaxSize(), content = content)
+        com.reau.app.ui.components.GlassGround(content)
     }
 }
 

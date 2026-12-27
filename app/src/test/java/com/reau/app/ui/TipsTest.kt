@@ -201,6 +201,6 @@ class TipsTest {
         assertTrue(screen.contains("REauTopBar(stringResource(R.string.tips_title), onBack, titleTag = \"tips_title\")"))
         assertTrue(screen.contains("for (tip in Tips.ALL) TipCard(tip)"))
         assertTrue(screen.contains("MaterialTheme.shapes.large"))
-        assertTrue(screen.contains("MaterialTheme.colorScheme.surfaceContainer"))
+        assertTrue(screen.contains(".background(cardFill())"))
     }
 }

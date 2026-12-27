@@ -55,8 +55,8 @@ val TopBarHeight = 56.dp
 /**
  * The fixed top bar (only the content under it scrolls). Without [title], the main screen's: "REau" centred (with the
  * launcher mark beside it when [markBesideName], a back button at the start when [onBack] is given and [actions] at the end). With it,
- * an inner screen's: back ([onBack], tag [backTag]) and the title in Fraunces ([titleTag], [titleStyle]), then [actions]. Dark, it sits
- * on Grafite over a thin Ouro suave line; light, on the Carvão chrome with Marfim text.
+ * an inner screen's: back ([onBack], tag [backTag]) and the title in Fraunces ([titleTag], [titleStyle]), then [actions]. Dark, it is
+ * smoked glass over a thin light line; light, on the Carvão chrome with Marfim text.
  */
 @Composable
 fun REauTopBar(
@@ -70,7 +70,7 @@ fun REauTopBar(
 ) {
     val dark = LocalREauDark.current
     val status = LocalREauStatus.current
-    val background = if (dark) MaterialTheme.colorScheme.background else status.chrome
+    val background = if (dark) Color(0x66080402) else status.chrome
     val ink = if (dark) MaterialTheme.colorScheme.onSurface else status.onChrome
     Column(Modifier.fillMaxWidth().background(background).statusBarsPadding().testTag("top_bar")) {
         if (title == null) {
@@ -109,7 +109,7 @@ fun REauTopBar(
                 CompositionLocalProvider(LocalContentColor provides ink) { actions() }
             }
         }
-        if (dark) HorizontalDivider(thickness = 1.dp, color = hairline(0.22f))
+        if (dark) HorizontalDivider(thickness = 1.dp, color = Color(0x1FFFEEDE))
     }
 }
 

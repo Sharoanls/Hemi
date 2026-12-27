@@ -30,6 +30,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
 import com.reau.app.R
 import com.reau.app.aa.GhostSideWarning
 import com.reau.app.aa.JoystickBindings
@@ -182,7 +184,7 @@ private fun ControlCard(
     val colors = MaterialTheme.colorScheme
     val shape = MaterialTheme.shapes.large
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(colors.surfaceContainer).border(1.dp, hairline(0.18f), shape)
+        Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)
             .semantics(mergeDescendants = true) {}.testTag("joystick_selected"),
     ) {
         // The name and the badge side by side while the name's longest word fits beside the badge; else the badge goes under the name (no word broken in the

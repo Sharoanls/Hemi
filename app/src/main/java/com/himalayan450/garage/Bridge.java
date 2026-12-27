@@ -175,7 +175,7 @@ public class Bridge {
 
     @JavascriptInterface
     public String version() {
-        return "6.0";
+        return "6.1";
     }
 
     /** What the bike's dash said last, where its link stands and the rides it was connected for; "{}" when it never connected. */

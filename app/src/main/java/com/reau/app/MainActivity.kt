@@ -319,7 +319,7 @@ class MainActivity : ComponentActivity() {
             var termsAccepted by remember { mutableStateOf(!com.reau.app.settings.Terms.needsAcceptance(termsStore.accepted())) }
             // A touch inside a dialog or a sheet (a window of its own, it never reaches onUserInteraction) restarts the idle count too (countsAsTouch).
             androidx.compose.runtime.CompositionLocalProvider(
-                com.reau.app.ui.theme.LocalREauNight provides rememberNight(this, settings),
+                com.reau.app.ui.theme.LocalREauNight provides screensDark(settings),
                 com.reau.app.ui.LocalUserTouch provides idleWatch::touched,
             ) {
             // "How it works" of the lock mode on a phone of the makers' list: only with the state that shows the "Bloquear a tela" button (ScreenLock.buttonShown).

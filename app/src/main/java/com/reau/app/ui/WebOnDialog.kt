@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.reau.app.ui.components.sheetFill
 import com.reau.app.R
 import com.reau.app.ui.components.MsIcon
 import com.reau.app.ui.components.StatusKind
@@ -42,7 +43,7 @@ internal fun WebOnDialog(onCancel: () -> Unit, onTurnOn: () -> Unit) {
                 Text(stringResource(R.string.action_cancel), color = colors.onSurfaceVariant)
             }
         },
-        containerColor = colors.surfaceContainer,
+        containerColor = sheetFill(),
         shape = RoundedCornerShape(24.dp),
     )
 }

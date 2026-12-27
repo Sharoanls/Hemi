@@ -140,7 +140,7 @@
     <string name="problem_too_small">a imagem fica pequena demais</string>
     <string name="problem_distorted">a imagem ficaria esticada</string>
     <string name="problem_not_visible">nada fica no vidro</string>
-    <string name="theme_auto">O tema do Hemi é o sinal de dia e de noite que ele manda ao Android Auto: Claro e Escuro o fixam. Pelo sol: claro do nascer ao pôr do sol, escuro de noite, com a hora do sol vinda da posição do celular, se \"Usar a localização\" estiver ligada, ou do fuso horário (por volta das 6h e das 18h), se não. O Waze e os outros apps só mudam junto se o tema deles estiver no automático.</string>
+    <string name="theme_auto">O tema do Hemi é o sinal de dia e de noite que ele manda ao Android Auto: Claro e Escuro o fixam. Pelo sol: claro do nascer ao pôr do sol, escuro de noite, com a hora do sol vinda da posição do celular, se \"Usar a localização\" estiver ligada, ou do fuso horário (por volta das 6h e das 18h), se não; as telas do Hemi ficam escuras, a menos que você escolha Claro. O Waze e os outros apps só mudam junto se o tema deles estiver no automático.</string>
     <string name="theme_day">Claro</string>
     <string name="theme_night">Escuro</string>
     <string name="auto_join_wifi">O Android entra sozinho no Wi-Fi da moto quando ele aparece, sem a janela de escolha e sem o Hemi precisar procurar a rede. O Android pergunta uma vez se você aceita a rede sugerida pelo Hemi. Só funciona com o nome inteiro do painel já conhecido.</string>
@@ -269,7 +269,7 @@
     <string name="about_data_leaves_title">O que sai do celular</string>
     <string name="about_data_leaves">Para o painel, pelo Wi-Fi: a imagem e, com as opções ligadas, música, quem liga e estado do celular; para a internet: clima, verificação de atualização, ao tocar ou diariamente, e a garagem.</string>
     <string name="about_data_garage_title">A garagem na internet</string>
-    <string name="about_data_garage">Mapas, rotas e fotos vêm de serviços públicos que veem o lugar pedido; a posição no grupo vai cifrada, e o alerta de queda sem resposta envia a sua aos contatos.</string>
+    <string name="about_data_garage">Mapas, rotas e fotos vêm de serviços públicos que veem o lugar pedido e sua partida; a posição no grupo vai cifrada, e um alerta sem resposta envia a sua aos contatos.</string>
     <string name="about_data_web_title">O navegador (só se você ligar)</string>
     <string name="about_data_web">Só com \"Ligar o servidor de rede\" (desligado de fábrica), quem estiver na mesma rede e digitar o PIN vê a imagem do Android Auto sem criptografia; evite redes de estranhos.</string>
     <string name="about_data_stays_title">O que fica no celular</string>
@@ -437,7 +437,7 @@
     <string name="use_location_title">Usar a localização</string>
     <string name="use_location_sub">A posição, para o tema pelo sol</string>
     <string name="map_theme_title">Tema</string>
-    <string name="map_theme_sub_auto">Claro de dia, escuro de noite, pelo sol</string>
+    <string name="map_theme_sub_auto">Para o Android Auto: claro de dia, escuro de noite</string>
     <string name="map_theme_sub_day">Sempre claro</string>
     <string name="map_theme_sub_night">Sempre escuro</string>
     <string name="theme_auto_short">Pelo sol</string>
@@ -1090,7 +1090,7 @@
     <string name="hemi_dial_cd">Mostrador</string>
     <string name="hemi_garage">Garagem</string>
     <string name="hemi_next_ride">Próximo passeio</string>
-    <string name="hemi_next_km">%1$s km de casa</string>
+    <string name="hemi_next_km">a %1$s km</string>
     <string name="hemi_next_none">Escolha uma rota como próximo passeio</string>
     <string name="hemi_navigate">Navegar</string>
     <string name="hemi_navigate_failed">Nenhum app de mapas abre esta rota</string>

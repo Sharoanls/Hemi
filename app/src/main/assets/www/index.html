@@ -768,10 +768,91 @@ body[data-view=cockpit] #sampleBanner,body[data-view=live] #sampleBanner{display
 #ckSample:not(:empty){margin:0 0 20px}
 .moreg button:last-child:nth-child(odd){grid-column:1/-1}
 body:not([data-view]) .top,body:not([data-view]) .tabbar{visibility:hidden}
+
+/* ================= Hemi 6.1: glass over first light =================
+   The sunrise stands still behind the app and the panels are dark glass that slides over it: light at the top edge, a hint of the orange in the body.
+   Only what floats over moving things (bars, sheets, readings on the map) blurs for real: the sunrise is soft already, so on a card a blur
+   would cost battery and show nothing. */
+:root{--panel:rgba(255,240,226,.075);--panel2:rgba(255,240,226,.115);--bg2:rgba(255,240,226,.06);--line:rgba(255,236,218,.11);--line2:rgba(255,236,218,.2);--mute:#cdc3b9;--dim:#a89e94;
+ --well:rgba(0,0,0,.3);--solid:#17110d;
+ --glass:linear-gradient(158deg,rgba(255,246,236,.15) 0%,rgba(255,240,226,.065) 38%,rgba(255,170,110,.075) 100%);
+ --edge:inset 0 1px 0 rgba(255,250,244,.3),inset 0 0 0 1px rgba(255,238,222,.105),0 16px 34px -20px rgba(0,0,0,.85);
+ --ember:linear-gradient(172deg,#ff9440 0%,#ff6b00 46%,#f25f00 100%);--emberedge:inset 0 1px 0 rgba(255,236,214,.65),inset 0 0 0 1px rgba(255,190,130,.28),0 10px 26px -10px rgba(255,107,0,.6);
+ --r:18px;--r2:26px}
+body{background:#050302}
+#dawn{position:fixed;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;background:#080402 url(img/dawn.webp) center/cover;transform:translateZ(0)}
+/* panels */
+.card,.bk,.dlc,.b3stage,.gcode,.verdict,.banner{background:var(--glass);box-shadow:var(--edge)}
+.kpis,.tiles,.lvrow{background:var(--glass);box-shadow:var(--edge);gap:0}
+.kpi,.tile,.sw{background:transparent;box-shadow:inset -1px -1px 0 rgba(255,238,222,.07)}
+.card .kpis,.card .tiles,.card .lvrow,.card .gcode,.sheet .tiles{box-shadow:inset 0 0 0 1px rgba(255,238,222,.08);background:var(--well)}
+.card .tile,.card .fact,.res .tile,.fact{background:var(--well);box-shadow:inset 0 1px 2px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,238,222,.06)}
+.card .tiles .tile{background:transparent;box-shadow:inset -1px -1px 0 rgba(255,238,222,.07)}
+.trk,.cell,.rung,.rq,.moves li>*,.b3dash div,.b3sw button,.b3parts button,.wgt div{background:var(--panel);box-shadow:inset 0 1px 0 rgba(255,250,244,.13),inset 0 0 0 1px rgba(255,238,222,.07)}
+.trk[aria-pressed=true],.cell[aria-pressed=true],.rung.sel,.b3sw button[aria-pressed=true],.b3parts button[aria-pressed=true]{background:linear-gradient(160deg,rgba(255,130,40,.3),rgba(255,107,0,.12));box-shadow:inset 0 1px 0 rgba(255,214,176,.5),inset 0 0 0 1.5px var(--lime)}
+.lv button,.bdg,.fills a,.pick,.moreg button,.fi .ico{background:var(--panel);box-shadow:inset 0 1px 0 rgba(255,250,244,.14),inset 0 0 0 1px rgba(255,238,222,.07)}
+.bdg.on{background:linear-gradient(160deg,rgba(255,130,40,.3),rgba(255,107,0,.1))}
+.fi,.grow{border-color:rgba(255,236,218,.1)}
+.lvpump,.need{background:linear-gradient(158deg,rgba(255,197,61,.24),rgba(255,197,61,.1));box-shadow:inset 0 1px 0 rgba(255,235,180,.34),inset 0 0 0 1px rgba(255,197,61,.2)}
+.grow.sos{background:rgba(255,77,94,.2)}
+.console,.route,.gauge,.tanks{background:var(--well);box-shadow:inset 0 0 0 1px rgba(255,238,222,.08)}
+.unit{background:rgba(20,12,8,.62);box-shadow:var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card .unit,.console .unit{box-shadow:inset 0 1px 0 rgba(255,250,244,.2),inset 0 0 0 1px rgba(255,238,222,.08)}
+.hero,.tilt,.rmap,.lvm,.ridemap{box-shadow:0 0 0 1px rgba(255,238,222,.12)}
+.lvm{box-shadow:none}
+/* controls */
+.btn,.pill,.ib,.b3ib,.chip,.search,.filters select,#homeSel{background:linear-gradient(170deg,rgba(255,246,236,.17),rgba(255,240,226,.085));box-shadow:inset 0 1px 0 rgba(255,250,244,.26),inset 0 0 0 1px rgba(255,238,222,.09)}
+.btn,.pill,.chip,.search,.filters select,#homeSel{border-radius:16px!important}
+.btn:hover{background:linear-gradient(170deg,rgba(255,246,236,.24),rgba(255,240,226,.13))}
+.btn.ghost{background:rgba(255,240,226,.03);box-shadow:inset 0 0 0 1.5px rgba(255,238,222,.22)}
+.btn.lime,.btn.lime:hover,.pill[aria-pressed=true],.rail a[aria-current=page],.logo{background:var(--ember);box-shadow:var(--emberedge);color:#140800}
+.btn.lime:hover{filter:brightness(1.07)}
+.btn.big{border-radius:22px!important}.btn.big.end{background:linear-gradient(172deg,#fff,#eee4da);box-shadow:inset 0 1px 0 #fff,0 10px 26px -12px rgba(255,255,255,.4)}
+.btn[disabled]{opacity:.55}
+select option{background:#1b1410;color:var(--ink)}
+input[type=text],input[type=number],input[type=date],input[type=tel],select,textarea,.sheet input,.sheet select,.sheet textarea{background:rgba(0,0,0,.36);border-color:rgba(255,236,218,.2);border-radius:14px}
+.search,.sheet .search,#homeSel,.filters select{background:rgba(0,0,0,.32);border-color:rgba(255,236,218,.16)}
+input:focus,select:focus,textarea:focus{border-color:var(--lime)!important}
+.sw>i{background:rgba(255,240,226,.2);box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}.sw>i.on{background:var(--ember);box-shadow:var(--emberedge)}
+.bar,.fr-line,.pips i{background:rgba(255,238,222,.17)}.fr-line i{background:linear-gradient(180deg,#ff9440,#ff6b00 60%)}
+.pgap{background:rgba(255,238,222,.28)}
+/* what floats: real frosted glass */
+.top,.rail{background:rgba(9,5,3,.5);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+.top{box-shadow:inset 0 -1px 0 rgba(255,238,222,.1)}.rail{box-shadow:inset -1px 0 0 rgba(255,238,222,.1)}
+.menu,.rail a span{background:rgba(30,20,14,.82);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:0;box-shadow:var(--edge)}
+.lvgps,#lvHere,.b3cams button,.dc .btn:not(.lime),.hx .btn:not(.lime){background:rgba(24,14,8,.46);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,250,244,.32),inset 0 0 0 1px rgba(255,238,222,.14)}
+.lvgps{border-radius:16px;padding:9px 14px}
+.modal{background:rgba(5,3,2,.5);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4)}
+.sheet{background:linear-gradient(165deg,rgba(74,50,34,.66),rgba(28,18,12,.74) 40%,rgba(44,24,12,.72));box-shadow:inset 0 1px 0 rgba(255,250,244,.34),inset 0 0 0 1px rgba(255,238,222,.12),0 -20px 60px -10px rgba(0,0,0,.7);border-radius:32px}
+.toast{background:rgba(255,240,224,.93);border-radius:20px}
+/* cockpit: the photo fades into the sunrise, and the range is a sheet of glass at its foot */
+.hx>img{-webkit-mask:linear-gradient(0deg,transparent 0,#000 34%);mask:linear-gradient(0deg,transparent 0,#000 34%)}
+.hx::before{-webkit-mask:linear-gradient(0deg,transparent 0,#000 24%);mask:linear-gradient(0deg,transparent 0,#000 24%);background:linear-gradient(0deg,transparent 0,rgba(8,4,2,.62) 24%,rgba(8,4,2,.16) 62%,rgba(8,4,2,.6) 100%),linear-gradient(20deg,rgba(255,107,0,.3),transparent 46%)}
+.fuelroad{background:var(--glass);box-shadow:var(--edge);border-radius:var(--r2);padding:24px 26px 24px;margin:0 0 18px;position:relative;z-index:1}
+.lvm::after{background:linear-gradient(0deg,rgba(8,4,2,.9),transparent)}
+@media(max-width:760px){
+ .fuelroad{padding:20px 18px 20px;margin-bottom:16px}
+ .wrap{padding-bottom:142px}
+ .tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;padding:7px 8px;border-radius:30px;align-items:center;background:linear-gradient(170deg,rgba(92,62,42,.5),rgba(20,12,7,.62));backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,250,244,.4),inset 0 0 0 1px rgba(255,238,222,.13),0 18px 40px -8px rgba(0,0,0,.85)}
+ .tabbar a,.tabbar button{color:#d3c9bf}
+ .tabbar .rideb,.tabbar .rideb.on{width:76px;height:62px;min-height:62px;margin:-20px 4px 0;border-radius:24px;background:var(--ember);box-shadow:var(--emberedge)}
+ .tabbar .rideb.on{background:linear-gradient(172deg,#fff,#eee4da);box-shadow:inset 0 1px 0 #fff,0 10px 26px -10px rgba(255,255,255,.45)}
+ .sheet{border-radius:32px 32px 0 0}
+ .toast{bottom:112px}
+}
+@media(prefers-reduced-transparency:reduce){.top,.rail,.tabbar,.menu,.lvgps,#lvHere{background:#1a120d;backdrop-filter:none;-webkit-backdrop-filter:none}.modal{background:rgba(0,0,0,.85);backdrop-filter:none;-webkit-backdrop-filter:none}.sheet{background:#1a120d}}
+#ckSample .banner{flex-wrap:nowrap}#ckSample .btn{flex:none}
+
+.stackb .btn{width:100%;justify-content:center}.stackb .btn+.btn{margin-top:10px}
+.rsum div{background:var(--panel);border:0;box-shadow:inset 0 1px 0 rgba(255,250,244,.14),inset 0 0 0 1px rgba(255,238,222,.07);border-radius:18px}
+.toast{width:-moz-max-content;width:max-content;max-width:calc(100vw - 40px)}
+.hreg{color:#ffd2ab}.hcap{text-shadow:0 1px 14px rgba(0,0,0,.75)}.hcap .btn{text-shadow:none}
+.shade{background:linear-gradient(0deg,rgba(8,4,2,.94) 0,rgba(8,4,2,.66) 34%,rgba(8,4,2,.3) 58%,rgba(8,4,2,0) 78%)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="dawn" aria-hidden="true"></div>
 <div class="app">
  <nav class="rail" aria-label="Sections">
   <div class="logo" data-ic="logo" aria-hidden="true"></div>
@@ -1333,7 +1414,7 @@ function renderCockpit(f,rs,x){renderHero(f);const docs=docStatus(),odo=odoNow()
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=$('#lvlCard .ringfill');if(r)r.style.strokeDashoffset=r.dataset.o}));
  const season=DESTS.filter(d=>d.grp==='blr'&&d.months.includes(curMonth)).map(d=>({d,...distOf(d)})).sort((a,b)=>a.km-b.km).slice(0,5);
  $('#dueList').innerHTML=[...docs.filter(d=>d.st!=='ok').slice(0,2).map(d=>`<div class="due-i"><span>${esc(d.name)}</span><span class="tag ${d.st==='over'?'t-red':'t-amb'}">${d.left<0?'Expired':nf(d.left)+' days'}</span><span class="small" style="grid-column:1/-1">${d.left<0?`Expired ${fdate(d.exp)}`:`Expires ${fdate(d.exp)}`}</span></div>`),
-  wish?`<div class="due-i" role="button" tabindex="0" data-act="dest" data-id="${wish.d.id}" style="cursor:pointer"><span>${nxd?'Your next ride':'Next on your wishlist'}: <b>${esc(wish.d.short)}</b></span><span class="tag t-lime">${nf(wish.km)} km</span><span class="small" style="grid-column:1/-1">${wish.road&&wish.d.route?`${hrs(wish.d.route.h)} of riding by road`:'straight-line distance'}${wish.d.months.length?(wish.d.months.includes(curMonth)?' · in season now':' · best '+wish.d.months.map(m=>MON[m-1]).join(', ')):''}</span></div>`:'',
+  wish?`<div class="due-i" role="button" tabindex="0" data-act="dest" data-id="${wish.d.id}" style="cursor:pointer"><span>${nxd?'Your next ride':'Next on your wishlist'}: <b>${esc(wish.d.short)}</b></span><span class="tag t-lime">${nf(wish.km)} km</span><span class="small" style="grid-column:1/-1">${wish.road?`${hrs(wish.h)} of riding by road`:'straight-line distance'}${wish.d.months.length?(wish.d.months.includes(curMonth)?' · in season now':' · best '+wish.d.months.map(m=>MON[m-1]).join(', ')):''}</span></div>`:'',
   season.length?`<div><span class="small">Good to ride around Bengaluru this month</span><div class="rd">${season.map(o=>`<button data-act="dest" data-id="${o.d.id}">${esc(o.d.short)} · ${nf(o.km)} km</button>`).join('')}</div></div>`:'',
   f.tank?`<div class="due-i"><span>Fuel range</span><span class="tag ${f.tank.range<80?'t-amb':'t-mute'}">${f.tank.bike?'':'≈ '}${nf(f.tank.range)} km</span></div>`:''].filter(Boolean).join('')||'<p class="small">Nothing due. Go ride.</p>';
  const mk=months12().at(-1).key,mSpend=S.fuel.filter(r=>r.date.startsWith(mk)).reduce((s,r)=>s+r.litres*r.price,0),mKm=rs.mm.at(-1).y;
@@ -1447,16 +1528,16 @@ function userDest(r){return{id:'u_'+r.id,uid:r.id,user:true,grp:'mine',name:r.na
 const allDests=()=>[...DESTS,...S.myroutes.map(userDest)];
 function getDest(id){if(DM[id])return DM[id];if(id&&id.startsWith('u_')){const r=S.myroutes.find(x=>x.id===id.slice(2));return r?userDest(r):null}return null}
 const imgSrc=d=>d.user?(/^(https:\/\/|data:image\/)/.test(d.src||'')?d.src:''):`img/${d.img}.webp`;
-const groupList=g=>g==='mine'?S.myroutes.map(userDest):g==='blr'?DESTS.filter(d=>d.grp===g).sort((a,b)=>(a.route?.km||0)-(b.route?.km||0)):DESTS.filter(d=>d.grp===g);
+const groupList=g=>g==='mine'?S.myroutes.map(userDest):g==='blr'?DESTS.filter(d=>d.grp===g).sort((a,b)=>distOf(a).km-distOf(b).km):DESTS.filter(d=>d.grp===g);
 const roadOK=d=>!!d.route;
-const distOf=d=>roadOK(d)?{km:d.route.km,road:true}:{km:hav(homeLL(),[d.lat,d.lon]),road:false};
+const distOf=d=>roadOK(d)?{km:d.route.km,h:d.route.h,road:true}:tabled(d.id)?{km:tabled(d.id)[0],h:tabled(d.id)[1],road:true}:{km:hav(homeLL(),[d.lat,d.lon]),road:false};
 const hrs=h=>h<1?Math.round(h*60)+' min':h<10?nf(h,1)+' h':nf(h)+' h';
 const TILES_OK=APP||location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname)||!/claude/i.test(location.hostname);
 const mstrip=d=>d.months.length?`<div class="mstrip" aria-label="Best months: ${d.months.map(m=>MON[m-1]).join(', ')}">${MON.map((m,i)=>`<i class="${d.months.includes(i+1)?'on':''} ${i+1===curMonth?'now':''}">${m[0]}</i>`).join('')}</div>`:'';
 function letters(s){let k=0;return s.split(' ').map(w=>`<span class="w">${[...w].map(ch=>`<span class="l" style="--i:${k++}">${esc(ch)}</span>`).join('')}</span>`).join(' ')}
-function gmaps(d){const h=homeLL(),r=roadOK(d)?d.route:null,o=r?r.stops[0]:{la:h[0],lo:h[1]},t=r?r.stops.at(-1):{la:d.lat,lo:d.lon},mids=r?r.stops.slice(1,-1).slice(-3):[];
- return'https://www.google.com/maps/dir/?api=1&origin='+o.la+','+o.lo+'&destination='+t.la+','+t.lo+'&travelmode=two-wheeler'+(mids.length?'&waypoints='+encodeURIComponent(mids.map(s=>s.la+','+s.lo).join('|')):'')}
-function homeSelect(){const e=$('#homeSel');if(e)e.innerHTML=Object.keys(CITIES).map(c=>`<option value="${c}" ${c===S.bike.home?'selected':''}>${esc(c==='Home'?homeName():c)}</option>`).join('')+`<option value="@set">Set your own starting point…</option>`}
+function gmaps(d){const h=homeLL(),r=roadOK(d)?d.route:null,o=r?r.stops[0]:{la:h[0],lo:h[1]},t=r?r.stops.at(-1):{la:d.lat,lo:d.lon},mids=r?r.stops.slice(1,-1).slice(-3):canRide()&&!d.user&&homeKey()!=='Home'?viaFor(d).slice(-3).map(v=>({la:v.lat,lo:v.lon})):[];
+ return'https://www.google.com/maps/dir/?api=1'+(followMe()?'':'&origin='+o.la+','+o.lo)+'&destination='+t.la+','+t.lo+'&travelmode=two-wheeler'+(mids.length?'&waypoints='+encodeURIComponent(mids.map(s=>s.la+','+s.lo).join('|')):'')}
+function homeSelect(){const e=$('#homeSel');if(e)e.innerHTML=Object.keys(CITIES).map(c=>`<option value="${c}" ${c===S.bike.home?'selected':''}>${esc(c==='Home'?S.bike.homeLL?homeName():'Not set yet':c)}</option>`).join('')+`<option value="@set">Set your own starting point…</option>`}
 function buildRoutes(){
  homeSelect();
  const cr=Object.entries(CREDITS).map(([k,[a,l,f]])=>`<a href="https://commons.wikimedia.org/wiki/File:${encodeURI(f)}" target="_blank" rel="noopener">${esc(DM[k]?.short||'Himalayan 450')}</a>: ${esc(a)}, ${esc(l)}`).join(' · ');
@@ -1469,7 +1550,7 @@ function buildRoutes(){
  buildHero()}
 function buildHero(){const L=groupList(grp),h=$('#hero');heroI=0;clearTimeout(heroT);
  if(!L.length){h.innerHTML=`<div class="hempty"><div><p class="hreg" style="opacity:1;transform:none">My routes</p><h2 class="ht" style="font-size:clamp(46px,8vw,110px)">Any road, anywhere</h2><p>Type a place in India. The app finds a photo of it, pins it on the map and plans the road route from ${esc(homeName())}, with the stops on the way.</p><button class="btn lime" data-act="route-add">${ic('plus')}Add your first route</button></div></div>`;return}
- h.innerHTML=L.map((d,i)=>{const di=distOf(d),r=roadOK(d)?d.route:null;const s1=grp==='india'?[`<b class="num" data-n="${d.altm}" data-u=" m">0 m</b>${esc((d.altNote||'').split(',')[0].split('(')[0].trim())}`,`<b>${DIFF[d.diff]}</b>difficulty`,`<b>${d.gap?nf(d.gap)+' km':'Short hops'}</b>longest fuel gap`]:[`<b class="num" data-n="${Math.round(di.km)}" data-u=" km">0 km</b>${di.road?'by road from '+esc(r.stops[0].n):'straight line'}`,`<b>${r?hrs(r.h):'—'}</b>riding time`,`<b>${d.months.length?d.months.map(m=>MON[m-1]).slice(0,3).join(', ')+(d.months.length>3?'…':''):esc(d.region||'Your route')}</b>${d.months.length?'best months':'region'}`];
+ h.innerHTML=L.map((d,i)=>{const di=distOf(d),r=roadOK(d)?d.route:null;const s1=grp==='india'?[`<b class="num" data-n="${d.altm}" data-u=" m">0 m</b>${esc((d.altNote||'').split(',')[0].split('(')[0].trim())}`,`<b>${DIFF[d.diff]}</b>difficulty`,`<b>${d.gap?nf(d.gap)+' km':'Short hops'}</b>longest fuel gap`]:[`<b class="num" data-n="${Math.round(di.km)}" data-u=" km">0 km</b>${di.road?'by road from '+esc(homeName()):'straight line'}`,`<b>${di.road?hrs(di.h):'—'}</b>riding time`,`<b>${d.months.length?d.months.map(m=>MON[m-1]).slice(0,3).join(', ')+(d.months.length>3?'…':''):esc(d.region||'Your route')}</b>${d.months.length?'best months':'region'}`];
   return`<article class="slide" data-i="${i}" aria-hidden="true"><div class="kb"><img src="${imgSrc(d)}" alt="${esc(d.alt)}" ${i>1?'loading="lazy"':''}></div><div class="shade"></div><div class="hcap"><p class="hreg">${esc(d.region)}${d.months.length?' · best '+d.months.map(m=>MON[m-1]).join(', '):''}</p><h2 class="ht">${letters(d.short)}</h2><div class="hmeta">${s1.map(x=>`<div class="stat">${x}</div>`).join('')}<button class="btn lime" data-act="dest" data-id="${d.id}">Route and ride card</button></div></div></article>`}).join('')+`<div class="ghost-word" id="ghost" aria-hidden="true"></div><div class="hctl"><div class="dots">${L.map((d,i)=>`<button data-act="hero" data-i="${i}" aria-label="${esc(d.name)}"><i></i></button>`).join('')}</div><button class="ib" data-act="hero-step" data-d="-1" aria-label="Previous">${ic('left')}</button><button class="ib" data-act="hero-step" data-d="1" aria-label="Next">${ic('right')}</button></div>`;
  goHero(0,true)}
 function goHero(i,keep){const sl=$$('#hero .slide');if(!sl.length)return;i=(i+sl.length)%sl.length;const old=sl[heroI]||sl[0];
@@ -1481,8 +1562,8 @@ function goHero(i,keep){const sl=$$('#hero .slide');if(!sl.length)return;i=(i+sl
 function renderRoutes(){const L=groupList(grp);
  $('#grpTabs').innerHTML=GRPS.map(([k,n])=>`<button class="pill" aria-pressed="${grp===k}" data-act="grp" data-k="${k}">${n} <span class="num" style="opacity:.6">${groupList(k).length}</span></button>`).join('');
  $('#rtTitle').textContent=grp==='blr'?`${L.length} rides around Bengaluru`:grp==='india'?`${L.length} big rides across India`:L.length?`${L.length} route${L.length>1?'s':''} you added`:'Add your own routes';
- $('#rtSub').textContent=grp==='mine'?`Type any place and the app finds a photo, pins it and plans the road from ${S.bike.home}. Your routes are saved here.`:`Every card has an animated road map from the centre of Bengaluru, with the stops on the way, riding time and a one-tap link to bike directions in Google Maps.`;
- const pass=grp==='india'?[['Khardung La','5,359 m'],['Umling La','5,798 m'],['Baralacha La','4,890 m'],['Taglang La','5,328 m'],['Kunzum La','4,551 m'],['Pensi La','4,400 m'],['Sela Pass','4,170 m'],['Gurudongmar','5,430 m']]:L.map(d=>[d.short,roadOK(d)?nf(d.route.km)+' km':'']);
+ $('#rtSub').textContent=grp==='mine'?`Type any place and the app finds a photo, pins it and plans the road from ${homeKey()==='Home'?'the centre of Bengaluru':homeName()==='here'?'where you are':homeName()}. Your routes are saved here.`:`Every card has an animated road map from ${homeKey()==='Home'?'the centre of Bengaluru':homeName()==='here'?'where you are':homeName()}, with the stops on the way, riding time and a one-tap link to bike directions in Google Maps.`;
+ const pass=grp==='india'?[['Khardung La','5,359 m'],['Umling La','5,798 m'],['Baralacha La','4,890 m'],['Taglang La','5,328 m'],['Kunzum La','4,551 m'],['Pensi La','4,400 m'],['Sela Pass','4,170 m'],['Gurudongmar','5,430 m']]:L.map(d=>[d.short,distOf(d).road?nf(distOf(d).km)+' km':'']);
  const row=(pass.length?pass:[['Add a route','']]).map(([n,a])=>`<span>${esc(n)}<b>${esc(a)}</b></span>`).join('');$('#mq').innerHTML=`<div class="row">${row}${row}${row}</div><div class="row rev">${row}${row}${row}</div>`;
  setMap($('#xMap'),{labels:true,click:true,hi:mapHi,list:L.length?L:groupList('blr'),fit:true,topo:grp==='india'});
  $('#distList').innerHTML=L.length?L.map(d=>({d,...distOf(d),b:bearing(homeLL(),[d.lat,d.lon])})).sort((a,b)=>a.km-b.km).map(({d,km,road,b})=>{const s=S.trips[d.id]?.st;return`<button class="dr" data-act="dest" data-id="${d.id}" data-hi="${d.id}"><span class="arw"><svg viewBox="0 0 24 24" class="i" style="transform:rotate(${b.toFixed(0)}deg)">${P.arrow}</svg></span><span><b>${esc(d.name)}</b><small>${esc(d.region)}${d.diff?' · '+DIFF[d.diff]:''}${roadOK(d)?' · '+hrs(d.route.h):''}</small></span><span style="text-align:right"><b class="num" style="font-size:15px">${nf(km)} km</b><small>${road?'by road':'straight line'}</small>${s?`<small style="color:var(--lime);display:block">${s==='done'?'Ridden':'Wishlist'}</small>`:''}</span></button>`}).join(''):`<p class="small" style="padding:8px">Nothing here yet. Tap Add a route.</p>`;
@@ -1521,7 +1602,7 @@ function openDest(id){const d=getDest(id);if(!d)return;const h=homeLL(),cr=d.use
  <div class="sh-h" style="margin-bottom:6px"><span class="sub">${esc(d.region)}</span><button class="ib" data-close aria-label="Close">${ic('close')}</button></div>
  ${d.blurb?`<p style="margin:0 0 6px">${esc(d.blurb)}</p>`:''}${d.notes?`<p class="small" style="margin:0 0 6px">Your notes: ${esc(d.notes)}</p>`:''}
  <div class="rhead"><h4>How to get there</h4><div class="acts"><button class="btn sm" data-act="replay" data-id="${d.id}">${ic('rides')}Replay</button><a class="btn sm lime" href="${gmaps(d)}" target="_blank" rel="noopener">${ic('explore')}Google Maps, bike mode</a></div></div>
- ${r?`<div class="rmap ${(()=>{const q=r.stops.map(s=>merc(s.la,s.lo));const dx=Math.max(...q.map(v=>v[0]))-Math.min(...q.map(v=>v[0])),dy=Math.max(...q.map(v=>v[1]))-Math.min(...q.map(v=>v[1]));return dy>dx*1.2?'tall':''})()}" id="rmap"></div><div class="rsum"><div><b class="num">${nf(r.km)} km</b><span>by road</span></div><div><b class="num">${hrs(r.h)}</b><span>riding time*</span></div><div><b class="num">${r.stops.length-2}</b><span>stops on the way</span></div><div><b>${card8(b)}</b><span>direction</span></div></div>${legsHTML(r)}<div class="dsec"><h4>Fuel stops</h4><div id="pumpBox" data-id="${d.id}">${pumpHTML(d)}</div></div>${canSave()?`<div class="dsec"><h4>Offline map</h4><div id="offBox" data-id="${d.id}">${offHTML(d)}</div></div>`:''}<p class="small" style="margin:16px 0 0">*Road distance and time are estimates from OpenStreetMap routing for a car; mountain roads, ghats and traffic take longer on a bike.</p>`:`<div class="verdict v-tight"><b>No road route yet</b>${d.user?'The route planner could not be reached. Connect to the internet and tap Re-plan.':'The road from your starting point is measured when you are online. Open Garage to see how far it has got.'} It is about ${nf(di.km)} km ${card8(b)} in a straight line from ${esc(homeName())}.</div>`}
+ ${r?`<div class="rmap ${(()=>{const q=r.stops.map(s=>merc(s.la,s.lo));const dx=Math.max(...q.map(v=>v[0]))-Math.min(...q.map(v=>v[0])),dy=Math.max(...q.map(v=>v[1]))-Math.min(...q.map(v=>v[1]));return dy>dx*1.2?'tall':''})()}" id="rmap"></div><div class="rsum"><div><b class="num">${nf(r.km)} km</b><span>by road</span></div><div><b class="num">${hrs(r.h)}</b><span>riding time*</span></div><div><b class="num">${r.stops.length-2}</b><span>stops on the way</span></div><div><b>${card8(b)}</b><span>direction</span></div></div>${legsHTML(r)}<div class="dsec"><h4>Fuel stops</h4><div id="pumpBox" data-id="${d.id}">${pumpHTML(d)}</div></div>${canSave()?`<div class="dsec"><h4>Offline map</h4><div id="offBox" data-id="${d.id}">${offHTML(d)}</div></div>`:''}<p class="small" style="margin:16px 0 0">*Road distance and time are estimates from OpenStreetMap routing for a car; mountain roads, ghats and traffic take longer on a bike.</p>`:!d.user&&navigator.onLine&&homeKey()!=='Home'?`<div class="verdict"><b>${di.road?`${nf(di.km)} km, about ${hrs(di.h)}`:'Finding the road'}</b><span id="roadWait" data-id="${d.id}">Drawing the road from ${esc(homeName())}…</span></div>`:`<div class="verdict v-tight"><b>No road route yet</b>${d.user?'The route planner could not be reached. Connect to the internet and tap Re-plan.':'The road from your starting point is measured when you are online. Open Garage to see how far it has got.'} It is about ${nf(di.km)} km ${card8(b)} in a straight line from ${esc(homeName())}.</div>`}
  ${!d.user?`<div class="facts">${d.altm?`<div class="fact"><span>Highest point</span><b>${nf(d.altm)} m</b><div class="small">${esc(d.altNote)}</div></div>`:''}<div class="fact"><span>Difficulty</span><b>${DIFF[d.diff]}</b><div class="small">${esc(d.surf.join(', '))}</div></div><div class="fact"><span>${d.grp==='blr'?'Good to know':'Permits'}</span><div style="margin-top:2px">${esc(d.permit)}</div></div><div class="fact"><span>Highlights</span><div style="margin-top:2px">${esc(d.passes.join(' · '))}</div></div></div>
  <h4 class="small" style="margin:10px 0 6px">Best months (white outline is this month)</h4>${mstrip(d)}`:''}
  ${d.gap||(!d.user&&d.gapNote)?`<h4 class="small" style="margin:14px 0 4px">Fuel</h4><p style="margin:0">${d.gap?`Longest gap about <b>${nf(d.gap)} km</b>. `:''}${esc(d.gapNote)}</p>`:''}
@@ -1529,7 +1610,7 @@ function openDest(id){const d=getDest(id);if(!d)return;const h=homeLL(),cr=d.use
  ${rd!=null?`<h4 class="small" style="margin:14px 0 4px">Skill readiness: ${rd}%</h4><div class="bar" style="height:8px"><i style="width:${rd}%"></i></div><div class="rd">${d.skills.map(k=>{const l=skLvl(k);return`<button class="${l===3?'m':l?'p':''}" data-act="goto-skill" data-id="${k}">${esc(SKM[k].n)} · ${LVLN[l]}</button>`}).join('')}</div>`:''}
  <div class="factions" style="margin-top:18px;flex-wrap:wrap"><button class="btn ${s==='wish'?'lime':''}" data-act="trip" data-id="${id}" data-st="wish">${s==='wish'?'On your wishlist':'Add to wishlist'}</button><button class="btn ${s==='done'?'lime':''}" data-act="trip" data-id="${id}" data-st="done">${s==='done'?'Ridden':'Mark as ridden'}</button><button class="btn ${S.next===id?'lime':''}" data-act="next-ride" data-id="${id}" aria-pressed="${S.next===id}">${S.next===id?'Your next ride':'Set as next ride'}</button>${d.user?`<button class="btn" data-act="route-photo" data-id="${d.uid}">Another photo</button><label class="btn" style="cursor:pointer">Use my photo<input type="file" accept="image/*" data-act="route-upload" data-id="${d.uid}" hidden></label><button class="btn" data-act="route-replan" data-id="${d.uid}">Re-plan from ${esc(homeName())}</button><button class="btn ghost danger" data-act="route-del" data-id="${d.uid}">Delete route</button>`:''}<span class="sp"></span></div>
  <p class="credits" style="margin-top:12px">${d.user?(d.credit?`Photo: ${d.creditUrl&&/^https:\/\//.test(d.creditUrl)?`<a href="${esc(d.creditUrl)}" target="_blank" rel="noopener">${esc(d.credit)}</a>`:esc(d.credit)}. `:''):`Photo: ${esc(cr[0])}, ${esc(cr[1])}, via <a href="https://commons.wikimedia.org/wiki/File:${encodeURI(cr[2])}" target="_blank" rel="noopener">Wikimedia Commons</a>. `}Roads, permits and closures change; check locally before you go.</p></div>`,true);
- if(r)requestAnimationFrame(()=>drawRoute($('#rmap'),{...r,pumps:(S.pumps||{})[id]&&{list:S.pumps[id].list,fill:[]}}));if(r&&canSave()&&mapsState().busy===id.toLowerCase())offWatch(id);
+ if(r)requestAnimationFrame(()=>drawRoute($('#rmap'),{...r,pumps:(S.pumps||{})[id]&&{list:S.pumps[id].list,fill:[]}}));if(r&&canSave()&&mapsState().busy===id.toLowerCase())offWatch(id);if(!r)wantRoad(id);
  mapHi=id;if(view==='routes')setMap($('#xMap'),{...maps.get($('#xMap')),hi:id})}
 
 /* add your own route: Wikipedia + Commons for the place and photo, Nominatim as a fallback geocoder, OSRM for the road */
@@ -1607,31 +1688,60 @@ const ORANGE='#ff6b00';
 
 /* ---------- the starting point ---------- */
 const homeKey=()=>S.bike.home==='Home'?(S.bike.homeLL?'Home@'+S.bike.homeLL.map(v=>(+v).toFixed(4)).join(','):'Home'):S.bike.home;
-const homeName=()=>S.bike.home==='Home'?(S.bike.homeName||'Home'):S.bike.home;
+const homeName=()=>S.bike.home==='Home'?(S.bike.homeName||(S.bike.homeLL?'Home':'Bengaluru')):S.bike.home;
 function applyHome(){CITIES.Home=S.bike.homeLL?S.bike.homeLL.map(Number):[12.97,77.59];const k=homeKey(),own=S.hr&&S.hr.key===k?S.hr.r:{};
  for(const d of DESTS)d.route=k==='Home'?ROUTES[d.id]:own[d.id]||null}
 function viaFor(d){const h=homeLL(),st=ROUTES[d.id].stops.slice(1,-1),to=[d.lat,d.lon],D=hav(h,to);
  /* a stop chosen for the road from Bengaluru stays only if it is on the way from here */
  return st.filter(s=>{const p=[s.la,s.lo],a=hav(h,p),b=hav(p,to);return b<D&&a>D*.04&&(a+b)<D*1.18+15}).map(s=>({n:s.n,lat:s.la,lon:s.lo}))}
+/* the road from where you are: one question to the planner gives every distance; a whole road is only asked for when you open it */
+const HERE_MOVED=1,HERE_AGE=5*6e4;let hereMode='',hereAt=0,hereBusy=0;
+const followMe=()=>canRide()&&S.bike.home==='Home'&&S.bike.homeAuto!==false;
+const tabled=id=>S.hr&&S.hr.key===homeKey()&&S.hr.t?S.hr.t[id]:null;
+async function distTable(h){const pts=[h],at={};const put=p=>{const k=p.map(v=>(+v).toFixed(3)).join();if(!(k in at)){at[k]=pts.length;pts.push(p)}return at[k]};
+ const keep=CITIES.Home;CITIES.Home=h;let chains;try{chains=DESTS.map(d=>{const end=ROUTES[d.id].stops.at(-1);return[d.id,[0,...viaFor(d).map(v=>put([v.lat,v.lon])),put([end.la,end.lo])]]})}finally{CITIES.Home=keep}
+ const j=await jget(NET.osrm.replace('/route/','/table/')+pts.map(p=>(+p[1]).toFixed(4)+','+(+p[0]).toFixed(4)).join(';')+'?annotations=duration,distance');if(j.code!=='Ok')throw new Error('table');const t={};
+ for(const[id,c]of chains){let m=0,sec=0,ok=true;for(let i=1;i<c.length;i++){const a=j.distances?.[c[i-1]]?.[c[i]],b=j.durations?.[c[i-1]]?.[c[i]];if(a==null||b==null)ok=false;else{m+=a;sec+=b}}if(ok)t[id]=[Math.round(m/1000),+(sec/3600).toFixed(1)]}return t}
+async function placeName(h){try{const j=await jget(NET.nom.replace('/search','/reverse')+`?lat=${h[0]}&lon=${h[1]}&zoom=14&format=json&accept-language=en`),a=j.address||{};return String(a.suburb||a.neighbourhood||a.village||a.town||a.city||j.name||'').slice(0,24)}catch(e){return''}}
+/* asks the phone where it is, if it may; [now]: the rider tapped */
+function followHere(now){if(!followMe()||hereBusy||hereMode==='fix'||!now&&Date.now()-hereAt<HERE_AGE||LV.on)return;const al=AJ('allowed')||{};if(!al.place&&!al.here&&!now)return;hereMode=now?'tap':'auto';AA('whereAmI')}
+async function hereIs(ll,tapped){hereAt=Date.now();if(!ll){const al=AJ('allowed')||{};if(tapped)toast(!(al.place||al.here)?'Hemi is not allowed to see your location. Allow it in Android: Settings, Apps, Hemi, Permissions.':'Your place could not be found. Turn location on, go near a window, and try again.');homeNote();return}
+ const h=ll.map(v=>+(+v).toFixed(3)),moved=!S.bike.homeLL||hav(h,homeLL())>=HERE_MOVED;if(!moved&&S.hr&&S.hr.key===homeKey()&&(S.hr.t||Object.keys(S.hr.r).length>=DESTS.length)){S.bike.homeSeen=hereAt;homeNote();if(tapped)toast(`You are still near ${homeName()}.`);return}
+ if(!navigator.onLine){homeNote();if(tapped)toast('Found you. The roads are measured when you are online.');return}
+ hereBusy=1;homeNote();try{const[t,n]=await Promise.all([distTable(h),placeName(h)]);if(!followMe())return;S.bike.homeLL=h;S.bike.homeName=n||'here';S.bike.homeSeen=hereAt;S.hr={key:homeKey(),r:{},t};hereDone(tapped);const x=nextRide();if(x)needRoad(x.d.id);setTimeout(autoReplan,2500)}
+ catch(e){if(tapped)toast('Found you, but the route planner did not answer. Try again in a minute.')}finally{hereBusy=0;homeNote()}}
+function hereDone(){applyHome();homeSelect();persist('garage');renderAll();if(explored)buildHero();const open=$('#modal.on #rmap,#modal.on #roadWait'),sh=$('#modal .sheet');if(open&&mapHi&&!($('#pumpSay')?.textContent)){const y=sh?sh.scrollTop:0;openDest(mapHi);if(sh)sh.scrollTop=y}toast(homeName()==='here'?'Routes start from where you are.':`Routes start from ${homeName()}, where you are now.`)}
+const roadGo={};
+/* the whole road of one built-in route, when it is wanted; [redraw] opens its sheet again with the map */
+function needRoad(id,redraw){const d=DESTS.find(x=>x.id===id);if(!d||roadOK(d)||!navigator.onLine||homeKey()==='Home')return;const key=homeKey();if(!S.hr||S.hr.key!==key)S.hr={key,r:{}};
+ const go=roadGo[id+key]||(roadGo[id+key]=(async()=>{const h=homeLL(),end=ROUTES[id].stops.at(-1);try{S.hr.r[id]=await osrmRoute([{n:homeName(),lat:h[0],lon:h[1]},...viaFor(d),{n:end.n,lat:end.la,lon:end.lo}]);if(homeKey()===key){applyHome();persist('garage');renderAll()}}finally{delete roadGo[id+key]}})());
+ go.then(()=>{if(redraw&&$('#modal').classList.contains('on')&&$('#roadWait')?.dataset.id===id)openDest(id)}).catch(()=>{const e=$('#roadWait');if(e)e.textContent='The route planner did not answer. Close this and try again in a minute.'})}
 let homing=0;
-async function rehome(){const key=homeKey();if(key==='Home'||homing)return;if(!S.hr||S.hr.key!==key)S.hr={key,r:{}};
+async function rehome(){const key=homeKey();if(key==='Home'||homing||followMe())return;if(!S.hr||S.hr.key!==key)S.hr={key,r:{}};
  const todo=DESTS.filter(d=>!S.hr.r[d.id]).sort((a,b)=>hav(homeLL(),[a.lat,a.lon])-hav(homeLL(),[b.lat,b.lon]));if(!todo.length||!navigator.onLine)return;homing=1;let n=0,bad=0;homeNote();
  for(const d of todo){if(homeKey()!==key)break;const h=homeLL(),end=ROUTES[d.id].stops.at(-1);
   try{S.hr.r[d.id]=await osrmRoute([{n:homeName(),lat:h[0],lon:h[1]},...viaFor(d),{n:end.n,lat:end.la,lon:end.lo}]);n++;bad=0;if(n%4===0||n===todo.length){applyHome();persist('garage')}}catch(e){if(++bad>2)break}
   homeNote(n,todo.length);await sleep(1100)}
  homing=0;applyHome();persist('garage');homeNote();renderAll();if(explored)buildHero();if(n)toast(n===todo.length?`All ${DESTS.length} built-in routes now start from ${homeName()}.`:`${n} routes start from ${homeName()} so far. The rest follow when you are online.`);if(homeKey()!==key)setTimeout(rehome,300)}
-function homeNote(n,t){const e=$('#homeNote');if(!e)return;const own=S.hr&&S.hr.key===homeKey()?Object.keys(S.hr.r).length:0;
+function homeNote(n,t){const e=$('#homeNote');if(!e)return;const own=S.hr&&S.hr.key===homeKey()?Object.keys(S.hr.r).length:0,al=canRide()?AJ('allowed')||{}:{};
+ if(followMe()){e.textContent=hereBusy?'Measuring the roads from where you are…':!(al.place||al.here)?'Hemi needs your permission to see where you are. Until then, routes start from '+(S.bike.homeLL?homeName():'the centre of Bengaluru')+'.':S.bike.homeSeen?`Every route starts from here. Checked ${ago(S.bike.homeSeen)}; Hemi looks again when you open it.`:hereMode||!hereAt&&navigator.onLine?'Looking for you…':!navigator.onLine?`No internet, so routes start from ${S.bike.homeLL?homeName():'the centre of Bengaluru'} for now.`:'Your place was not found yet. Go near a window and look again.';return}
  e.textContent=homeKey()==='Home'?'Not set yet: routes start from the centre of Bengaluru.':homing?`Measuring the built-in routes from ${homeName()}: ${n||0} of ${t||DESTS.length}…`:own>=DESTS.length?`All ${DESTS.length} built-in routes start from ${homeName()}.`:`${own} of ${DESTS.length} built-in routes start from ${homeName()}. The rest are measured when you are online.`}
-function setHome(ll,name){S.bike.homeLL=[+(+ll[0]).toFixed(5),+(+ll[1]).toFixed(5)];S.bike.homeName=name;S.bike.home='Home';applyHome();persist('garage');renderAll();if(explored)buildHero();toast(`${name} is your starting point.`);setTimeout(rehome,200);setTimeout(autoReplan,1500)}
-window.__h450Here=ll=>{const b=$('#homeHere');if(b){b.disabled=false;b.innerHTML=ic('target')+'Use where I am now'}if(!ll){toast('Your place could not be found. Turn location on, go near a window, and try again.');return}
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<2?'just now':m<60?`${m} minutes ago`:m<120?'an hour ago':m<1440?`${Math.round(m/60)} hours ago`:'on '+new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+function setFollow(on){S.bike.homeAuto=on;if(on){S.bike.home='Home';persist('garage');homeCard();homeSelect();followHere(true)}else{persist('garage');homeCard();rehome();toast(S.bike.homeLL?`Routes stay from ${homeName()}.`:'Search for a place to start from.')}}
+/* asked once, before Android asks */
+function askFollow(){if(!followMe()||S.bike.homeAsked)return;const al=AJ('allowed')||{};if(al.place||al.here){S.bike.homeAsked=1;return}if(document.hidden||$('#modal').classList.contains('on'))return;S.bike.homeAsked=1;persist('garage');
+ openSheet(`<div class="sh-h"><h3 id="shTitle">Start routes from where you are?</h3><button class="ib" data-close aria-label="Close">${ic('close')}</button></div><p style="margin:0 0 10px">Hemi can use your location each time you open it, so every distance, time and road begins at the place you are standing.</p><p class="small" style="margin:0 0 18px">To measure the roads, that point (to about 100 m) goes to the route planner OSRM and to OpenStreetMap for its name. Hemi keeps it on this phone.</p><div class="stackb"><button class="btn lime" data-act="home-follow">${ic('target')}Use my location</button><button class="btn" data-act="home-fixed">Choose a place instead</button></div>`)}
+function setHome(ll,name){S.bike.homeAuto=false;S.bike.homeLL=[+(+ll[0]).toFixed(5),+(+ll[1]).toFixed(5)];S.bike.homeName=name;S.bike.home='Home';applyHome();persist('garage');renderAll();if(explored)buildHero();toast(`${name} is your starting point.`);setTimeout(rehome,200);setTimeout(autoReplan,1500)}
+window.__h450Here=ll=>{const mode=hereMode;hereMode='';if(mode==='auto'||mode==='tap'){hereIs(ll,mode==='tap');return}if(mode!=='fix')return;const b=$('#homeHere');if(b){b.disabled=false;b.innerHTML=ic('target')+'Fix it where I am now'}if(!ll){toast('Your place could not be found. Turn location on, go near a window, and try again.');return}
  openSheet(`<div class="sh-h"><h3 id="shTitle">Name this place</h3><button class="ib" data-close aria-label="Close">${ic('close')}</button></div><form id="hmf"><div class="f"><label for="hmn">Name on your maps</label><input id="hmn" type="text" value="Home" maxlength="24"></div><div class="factions"><span class="sp"></span><button class="btn lime" type="submit">Start routes from here</button></div></form>`);
  $('#hmf').onsubmit=e=>{e.preventDefault();const n=$('#hmn').value.trim()||'Home';closeSheet();setHome(ll,n)}};
 async function findHome(q){const o=$('#homeOut');o.innerHTML='<p class="small">Looking for it…</p>';
  try{const p=new URLSearchParams({q,format:'json',limit:'5',countrycodes:'in'}),d=await jget(NET.nom+'?'+p);
   o.innerHTML=d.length?d.map(x=>`<button class="pick" data-act="home-pick" data-la="${+x.lat}" data-lo="${+x.lon}" data-n="${esc(x.display_name.split(',')[0].slice(0,24))}"><b>${esc(x.display_name.split(',')[0])}</b><small>${esc(x.display_name.split(',').slice(1,5).join(','))}</small></button>`).join(''):'<p class="small">Nothing found. Try the area and city, or use where you are now.</p>'}catch(e){o.innerHTML='<p class="small">The search needs the internet.</p>'}}
 function homeCard(){const e=$('#homeCard');if(!e||e.contains(document.activeElement)&&document.activeElement.id==='homeQ')return;
- e.innerHTML=`<div class="ch"><h3>${ic('home')}Starting point</h3></div><p class="hmname">${esc(homeName())}</p><p class="small" id="homeNote" style="margin:0 0 14px"></p><form id="homeForm" class="inrow"><input class="search" type="search" id="homeQ" placeholder="Area, street or town" aria-label="Search for your starting point"><button class="btn" type="submit">Find</button></form><div id="homeOut"></div>${canRide()?`<button class="btn" id="homeHere" data-act="home-here" style="margin-top:10px">${ic('target')}Use where I am now</button>`:''}<p class="small" style="margin:12px 0 0">Kept on this phone. To measure the roads, its coordinates go to the public route planner OSRM.</p>`;
- homeNote();$('#homeForm').onsubmit=ev=>{ev.preventDefault();const q=$('#homeQ').value.trim();if(q)findHome(q)}}
+ const fo=followMe();
+ e.innerHTML=`<div class="ch"><h3>${ic('home')}Starting point</h3></div><p class="hmname">${esc(S.bike.homeLL||S.bike.home!=='Home'?homeName()==='here'?'Where you are':homeName():'Bengaluru')}</p><p class="small" id="homeNote" style="margin:0 0 14px"></p>${canRide()?`<div class="lvrow" style="margin-bottom:12px"><button class="sw" role="switch" aria-checked="${fo}" data-act="home-auto"><span><b>Follow my location</b><small>Routes start from wherever you open Hemi.</small></span><i class="${fo?'on':''}"></i></button></div>`:''}${fo?`<button class="btn" data-act="home-now">${ic('target')}Look again now</button>`:`<form id="homeForm" class="inrow"><input class="search" type="search" id="homeQ" placeholder="Area, street or town" aria-label="Search for your starting point"><button class="btn" type="submit">Find</button></form><div id="homeOut"></div>${canRide()?`<button class="btn" id="homeHere" data-act="home-here" style="margin-top:10px">${ic('target')}Fix it where I am now</button>`:''}`}<p class="small" style="margin:12px 0 0">Kept on this phone. To measure the roads, its coordinates go to the public route planner OSRM${fo?', and to OpenStreetMap for the name of the area':''}.</p>`;
+ homeNote();if(!fo)$('#homeForm').onsubmit=ev=>{ev.preventDefault();const q=$('#homeQ').value.trim();if(q)findHome(q)}}
 
 /* ---------- the map: OpenStreetMap's data drawn in Hemi's own colours ---------- */
 const TILE_KEY='hemi-tiles',TILE_HOST='https://tiles.openfreemap.org/';
@@ -1979,7 +2089,7 @@ function widgetSum(){const f=fuelStats(),rs=rideStats(),x=xpStats(rs,f),odo=odoN
   lastFill:last?{l:last.litres,date:last.date,cost:Math.round(last.litres*last.price),odo:last.odo,full:!!last.full}:null,cpk:f.perKm,trend:lk&&prev?(lk>prev*1.02?1:lk<prev*.98?-1:0):0,lastK:lk,
   month:{km:Math.round(mR.reduce((a,b)=>a+(+b.km||0),0)),spend:Math.round(S.fuel.filter(q=>q.date.startsWith(mk)).reduce((a,b)=>a+b.litres*b.price,0)),rides:mR.length,lab:MON[new Date().getMonth()]},
   lastRide:lr?lr.date:null,ladder:{n:top?'Top rung':RSHORT[ri],pct:top?100:Math.round(st.pct*100),ms},skills,
-  next:n?{id:n.d.id,name:n.d.short,km:Math.round(n.km),road:!!n.road,lat:n.d.lat,lon:n.d.lon,url:gmaps(n.d),img:n.d.user?'':`img/${n.d.img}.webp`}:null,
+  next:n?{id:n.d.id,name:n.d.short,km:Math.round(n.km),road:!!n.road,lat:n.d.lat,lon:n.d.lon,url:gmaps(n.d),img:n.d.user?'':`img/${n.d.img}.webp`}:null,from:homeName(),
   autoRec:S.autoRec!==false,dests:DESTS.map(d=>({id:d.id,name:d.short,km:Math.round(distOf(d).km),img:`img/${d.img}.webp`,lat:d.lat,lon:d.lon}))}}
 let wsT=0;function widgetSync(){if(!APP||typeof window.AndroidApp.syncWidget!=='function')return;clearTimeout(wsT);wsT=setTimeout(()=>{try{window.AndroidApp.syncWidget(JSON.stringify(widgetSum()))}catch(e){}},500)}
 function pullWidget(){if(!APP||typeof window.AndroidApp.takePending!=='function')return;let q=[];try{q=JSON.parse(window.AndroidApp.takePending()||'[]')}catch(e){q=[]}
@@ -1997,13 +2107,14 @@ window.__h450Resume=()=>{const ch=readDash();pullWidget();if(ch)renderAll()};
 /* ---------- cockpit: the next ride at the top ---------- */
 function stone(name,km){const n=String(name).toUpperCase(),sz=n.length>11?17:n.length>8?21:27;return`<svg class="stone" viewBox="0 0 160 216" aria-hidden="true"><path d="M8 216V80a72 72 0 0 1 144 0v136z" fill="#f2ece4"/><path d="M8 104V80a72 72 0 0 1 144 0v24z" fill="var(--lime)"/><path d="M8 216V80a72 72 0 0 1 30-58c-10 20-14 40-14 62v132z" fill="#000" opacity=".12"/><text x="80" y="82" font-size="${sz}" fill="#140800" textLength="${n.length>13?118:''}" lengthAdjust="spacingAndGlyphs">${esc(n)}</text><text x="80" y="172" font-size="${String(km).length>4?56:68}" fill="#120b06">${esc(km)}</text><text x="80" y="198" font-size="22" fill="#120b06">KM</text></svg>`.replace(' textLength=""','')}
 function renderHero(f){const n=nextRide(),el=$('#hx'),low=!!(f.tank&&(f.tank.range<80||f.tank.bike&&f.tank.bike.low));
- if(n){const d=n.d,r=roadOK(d)?d.route:null,src=imgSrc(d);const h=`${src?`<img src="${esc(src)}" alt="${esc(d.alt)}">`:''}<div><h1>${esc(d.short)}</h1><p>${S.next?'Your next ride':'Your nearest ride'}, ${r?`${hrs(r.h)} by road`:`${nf(n.km)} km in a straight line`} from ${esc(homeName())}${d.months.length?d.months.includes(curMonth)?'. In season now.':`. Best in ${d.months.slice(0,3).map(m=>MON[m-1]).join(', ')}.`:'.'}</p><div class="acts">${canRide()?`<button class="btn lime" data-act="go" data-v2="live">${ic('play')}Ride</button>`:''}<a class="btn ${canRide()?'':'lime'}" href="${gmaps(d)}" target="_blank" rel="noopener">${ic('explore')}Navigate</a><button class="btn" data-act="dest" data-id="${d.id}">See the road</button></div></div>${stone(d.short,nf(n.km))}`;if(el._h!==h){el._h=h;el.innerHTML=h}}
+ if(n){const d=n.d,r=roadOK(d)?d.route:null,src=imgSrc(d);const h=`${src?`<img src="${esc(src)}" alt="${esc(d.alt)}">`:''}<div><h1>${esc(d.short)}</h1><p>${S.next?'Your next ride':S.trips[d.id]?.st==='wish'?'Nearest on your wishlist':'Your nearest ride'}, ${n.road?`${hrs(n.h)} by road`:`${nf(n.km)} km in a straight line`} from ${esc(homeName())}${d.months.length?d.months.includes(curMonth)?'. In season now.':`. Best in ${d.months.slice(0,3).map(m=>MON[m-1]).join(', ')}.`:'.'}</p><div class="acts">${canRide()?`<button class="btn lime" data-act="go" data-v2="live">${ic('play')}Ride</button>`:''}<a class="btn ${canRide()?'':'lime'}" href="${gmaps(d)}" target="_blank" rel="noopener">${ic('explore')}Navigate</a><button class="btn" data-act="dest" data-id="${d.id}">See the road</button></div></div>${stone(d.short,nf(n.km))}`;if(el._h!==h){el._h=h;el.innerHTML=h}}
  const t=f.tank,p=t?clamp(t.left/S.bike.tank,0,1):0;
  $('#fuelRoad').innerHTML=`<div class="fr-n">${t?nf(t.range):'—'}<small>km left</small></div><div class="fr-line" role="img" aria-label="${t?Math.round(p*100)+'% of the tank':'Not known yet'}"><i class="${low?'low':''}" style="width:${(p*100).toFixed(1)}%"></i></div><button class="btn" data-act="fuel-add">${ic('fuel')}Log fill-up</button><p class="fr-t" style="grid-column:1/-1">${t?`${t.bike?'From the bike. ':''}About ${nf(t.left,1)} of ${nf(S.bike.tank)} litres${f.recent||f.avg?`, at ${nf(f.recent||f.avg,1)} km/l`:''}.`:'Log a full tank to see how far you can go.'}</p>`}
 
 /* ---------- modal, forms, toast ---------- */
 let lastFocus=null;
 function openSheet(html,wide){lastFocus=document.activeElement;const m=$('#modal'),sh=$('#sheet');sh.className='sheet'+(wide?' wide':'');sh.innerHTML=html;m.classList.add('on');m.setAttribute('aria-hidden','false');sh.scrollTop=0;setTimeout(()=>(sh.querySelector('input,select,textarea,button:not([data-close])')||sh.querySelector('button'))?.focus({preventScroll:true}),60)}
+function wantRoad(id){const w=$('#roadWait');if(w)needRoad(id,true)}
 function closeSheet(){if(rMap){rMap.kill();rMap=null}cancelAnimationFrame(rAnim2);const m=$('#modal');m.classList.remove('on');m.setAttribute('aria-hidden','true');$('#sheet').innerHTML='';lastFocus?.focus?.({preventScroll:true})}
 function fieldHTML(f){const id='f_'+f.k,v=f.value??'',cls=f.full?'full':'';
  if(f.type==='checkbox')return`<label class="fchk ${cls}"><input type="checkbox" id="${id}" name="${f.k}" ${v?'checked':''}><span>${esc(f.label)}</span></label>`;
@@ -2082,7 +2193,10 @@ document.addEventListener('click',e=>{
   case'reel':{const r=$('#reel');r.scrollBy({left:(+t.dataset.d)*r.clientWidth*.8,behavior:RM?'auto':'smooth'});break}
   case'gap':$('#gap').value=t.dataset.v;calcGap();break;
   case'pumps':doPumps(id,t);break;
-  case'home-here':t.disabled=true;t.textContent='Finding you…';AA('whereAmI');break;
+  case'home-auto':setFollow(!followMe());break;
+  case'home-now':case'home-follow':if(t.dataset.act==='home-follow')closeSheet();followHere(true);break;
+  case'home-fixed':closeSheet();setFollow(false);location.hash='garage';setTimeout(()=>{$('#homeCard').scrollIntoView({block:'center'});$('#homeQ')?.focus()},300);break;
+  case'home-here':hereMode='fix';t.disabled=true;t.textContent='Finding you…';AA('whereAmI');break;
   case'home-pick':setHome([+t.dataset.la,+t.dataset.lo],t.dataset.n);break;
   case'map-save':saveMap(id);break;case'map-stop':AA('cancelMap');break;
   case'map-del':AA('deleteMap',id.toLowerCase());{const b=$('#offBox'),d=getDest(id);if(b&&d)b.innerHTML=offHTML(d);mapsCard();toast('Map removed from this phone.')}break;
@@ -2145,7 +2259,7 @@ document.addEventListener('pointermove',e=>{if(RM)return;const t=e.target.closes
 document.addEventListener('pointerout',e=>{const t=e.target.closest('.tilt');if(t&&!t.contains(e.relatedTarget)){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}});
 // the rows of names lean with the speed of the scroll; the loop lives only while they are leaning
 if(!RM){let lastY=scrollY,sk=0,on=false;const loop=()=>{const v=scrollY-lastY;lastY=scrollY;sk+=(clamp(v*.35,-14,14)-sk)*.12;const m=$('#mq'),go=view==='routes'&&(v||Math.abs(sk)>.05);if(!go)sk=0;if(m)m.style.setProperty('--sk',sk.toFixed(2)+'deg');if(go)requestAnimationFrame(loop);else on=false};addEventListener('scroll',()=>{if(!on&&view==='routes'){on=true;lastY=scrollY;requestAnimationFrame(loop)}},{passive:true})}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='routes')goHero(heroI,true)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(followHere,600);if(!document.hidden&&view==='routes')goHero(heroI,true)});
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')t.classList.add('broken')},true);
 window.appBack=()=>{if($('#b3Stage')?.classList.contains('full')){b3Full(false);return true}if($('#modal').classList.contains('on')){closeSheet();return true}if($('#addMenu').classList.contains('on')){$('#addMenu').classList.remove('on');return true}if(view!=='cockpit'){location.hash='cockpit';return true}return false};
 
@@ -2156,7 +2270,7 @@ applyHome();homeSelect();$$('#lvHere [data-ic]').forEach(e=>e.innerHTML=ic(e.dat
 setTimeout(cloudInit,0);
 setTimeout(pullWidget,600);
 async function autoReplan(){const todo=S.myroutes.filter(r=>r.from!==homeKey());if(!todo.length||!navigator.onLine)return;let n=0;const h=homeLL();for(const r of todo){try{r.route=await osrmRoute([{n:homeName(),lat:h[0],lon:h[1]},...(r.viaPts||[]),{n:r.name,lat:r.lat,lon:r.lon}]);r.from=homeKey();n++}catch(e){break}await sleep(1200)}if(n){persist('myroutes');renderAll();toast(`Re-measured ${n} of your routes from ${homeName()}.`)}}
-setTimeout(autoReplan,3000);setTimeout(rehome,6000);if(APP)setTimeout(freshTiles,4000);setTimeout(backupSync,3000);
+setTimeout(autoReplan,3000);setTimeout(rehome,6000);setTimeout(askFollow,1400);setTimeout(followHere,1500);if(APP)setTimeout(freshTiles,4000);setTimeout(backupSync,3000);
 }
 </script>
 </body>

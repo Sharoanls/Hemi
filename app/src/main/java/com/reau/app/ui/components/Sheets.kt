@@ -93,7 +93,7 @@ private fun REauSheet(onDismiss: () -> Unit, tag: String, content: @Composable (
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         shape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        containerColor = sheetFill(),
         dragHandle = {
             Box(Modifier.padding(top = 12.dp, bottom = 14.dp).size(36.dp, 4.dp).background(hairline(0.5f), RoundedCornerShape(2.dp)))
         },
@@ -161,14 +161,14 @@ fun TabRail(options: List<TabOption>, selected: Int, onSelect: (Int) -> Unit) {
             )
         }
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(chrome.chrome).padding(4.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(if (dark) Color(0x59000000) else chrome.chrome).padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             options.forEachIndexed { i, (label, sub, tag) ->
                 val chosen = i == selected
                 val fill = when {
                     !chosen -> Color.Transparent
-                    dark -> colors.background
+                    dark -> Color(0x29FFF0E2)
                     else -> colors.primary
                 }
                 val ink = when {

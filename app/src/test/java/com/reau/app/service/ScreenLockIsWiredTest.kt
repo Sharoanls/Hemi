@@ -163,7 +163,7 @@ class ScreenLockIsWiredTest {
         assertFalse("not a second gold one: the outlined stop is Desligar", "PrimaryPowerButton" in buttons)
         val bridge = source("ui/components/Bridge.kt")
         val gold = bridge.substringAfter("fun GoldBigButton(")
-        assertTrue(gold, "textSize: TextUnit = 22.sp" in gold && "iconSize: Dp = 32.dp" in gold && "MsIcon(icon, iconSize, LocalContentColor.current)" in gold && "containerColor = colors.primary, contentColor = colors.onPrimary" in gold)
+        assertTrue(gold, "textSize: TextUnit = 22.sp" in gold && "iconSize: Dp = 32.dp" in gold && "MsIcon(icon, iconSize, LocalContentColor.current)" in gold && "background(EmberFill, " in gold && "contentColor = colors.onPrimary" in gold)
         assertTrue("Ligar is made of the same component", "GoldBigButton(R.drawable.ic_ms_power_settings_new," in bridge.substringAfter("fun PrimaryPowerButton("))
         assertTrue("under the bridge card", "ModeButtons(p, state.lockModeOn, extras)" in source("ui/MainScreen.kt"))
         assertTrue("val onLockScreen: () -> Unit = {}" in source("ui/UiState.kt"))

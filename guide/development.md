@@ -76,7 +76,7 @@ This rebuilds `app/src/main/assets/www/js/bike3d.js` from `src/bike3d.js`.
 
 1. Set Hemi's version in `app/build.gradle.kts`, next to `reauBaseVersion`. The version code must go up each time, or Android refuses the update.
 2. Build with your own key.
-3. Publish a GitHub release with the tag `v` and the version, for example `v6.0.0`, and attach the APK.
+3. Publish a GitHub release with the tag `v` and the version, for example `v6.1.0`, and attach the APK.
 
 Installed copies look at this repository's latest release once a day and tell the rider about a newer one. They can only see it if the repository is
 public.

@@ -134,7 +134,7 @@
     <string name="problem_too_small">तस्वीर बहुत छोटी हो जाएगी</string>
     <string name="problem_distorted">तस्वीर खिंच जाएगी</string>
     <string name="problem_not_visible">काँच पर कुछ नहीं दिखेगा</string>
-    <string name="theme_auto">Hemi की थीम वह दिन-रात का संकेत है जो वह Android Auto को भेजता है: हल्की और गहरी थीम इसे तय कर देती हैं। सूरज के अनुसार: सूर्योदय से सूर्यास्त तक हल्की, रात में गहरी; अगर \"लोकेशन इस्तेमाल करें\" चालू है तो सूर्य का समय फ़ोन की जगह से लिया जाता है, नहीं तो टाइम ज़ोन से (सुबह 6 और शाम 6 बजे के आसपास)। Waze और दूसरे ऐप तभी साथ चलते हैं जब उनकी थीम स्वचालित पर हो।</string>
+    <string name="theme_auto">Hemi की थीम वह दिन-रात का संकेत है जो वह Android Auto को भेजता है: हल्की और गहरी थीम इसे तय कर देती हैं। सूरज के अनुसार: सूर्योदय से सूर्यास्त तक हल्की, रात में गहरी; अगर \"लोकेशन इस्तेमाल करें\" चालू है तो सूर्य का समय फ़ोन की जगह से लिया जाता है, नहीं तो टाइम ज़ोन से (सुबह 6 और शाम 6 बजे के आसपास); Hemi की अपनी स्क्रीनें गहरी रहती हैं, जब तक आप हल्की न चुनें। Waze और दूसरे ऐप तभी साथ चलते हैं जब उनकी थीम स्वचालित पर हो।</string>
     <string name="theme_day">हल्की</string>
     <string name="theme_night">गहरी</string>
     <string name="auto_join_wifi">डैश का वाई-फ़ाई दिखते ही Android अपने आप उससे जुड़ जाता है, नेटवर्क चुनने की स्क्रीन के बिना और Hemi को नेटवर्क ढूँढे बिना। Android एक बार पूछता है कि क्या आप Hemi का सुझाया नेटवर्क मानते हैं। यह तभी काम करता है जब डैश का पूरा नाम पता हो।</string>
@@ -260,7 +260,7 @@
     <string name="about_data_leaves_title">फ़ोन से क्या बाहर जाता है</string>
     <string name="about_data_leaves">डैश को, उसके वाई-फ़ाई से: तस्वीर और, स्विच चालू होने पर, संगीत, कॉल करने वाला और फ़ोन की स्थिति; इंटरनेट पर: मौसम, अपडेट की जाँच और गैराज।</string>
     <string name="about_data_garage_title">गैराज और इंटरनेट</string>
-    <string name="about_data_garage">नक्शे, रास्ते और फ़ोटो सार्वजनिक सेवाओं से आते हैं जो माँगी गई जगह देखती हैं; ग्रुप की जगह एन्क्रिप्ट होकर जाती है, और दुर्घटना अलर्ट का जवाब न मिलने पर आपकी जगह संपर्कों को जाती है।</string>
+    <string name="about_data_garage">नक्शे, रास्ते और फ़ोटो सार्वजनिक सेवाओं से आते हैं जो माँगी जगह और शुरुआत देखती हैं; ग्रुप की जगह एन्क्रिप्ट रहती है, और अनसुना दुर्घटना अलर्ट आपकी जगह संपर्कों को भेजता है।</string>
     <string name="about_data_web_title">ब्राउज़र (सिर्फ़ आप चालू करें तो)</string>
     <string name="about_data_web">\"नेटवर्क सर्वर चालू करें\" चालू होने पर (डिफ़ॉल्ट रूप से बंद), आपके नेटवर्क पर जो भी PIN डालता है, उसे Android Auto की तस्वीर बिना एन्क्रिप्शन के दिखती है, इसलिए अनजान लोगों के नेटवर्क पर इसका इस्तेमाल न करें।</string>
     <string name="about_data_stays_title">फ़ोन में क्या रहता है</string>
@@ -420,7 +420,7 @@
     <string name="use_location_title">लोकेशन इस्तेमाल करें</string>
     <string name="use_location_sub">सूर्य पर आधारित थीम के लिए आपकी लोकेशन</string>
     <string name="map_theme_title">थीम</string>
-    <string name="map_theme_sub_auto">दिन में हल्की, रात में गहरी, सूर्य के हिसाब से</string>
+    <string name="map_theme_sub_auto">Android Auto के लिए: दिन में हल्की, रात में गहरी</string>
     <string name="map_theme_sub_day">हमेशा हल्की</string>
     <string name="map_theme_sub_night">हमेशा गहरी</string>
     <string name="theme_auto_short">सूर्य के हिसाब से</string>
@@ -1046,7 +1046,7 @@
     <string name="hemi_dial_cd">डैशबोर्ड डायल</string>
     <string name="hemi_garage">गैराज</string>
     <string name="hemi_next_ride">अगली राइड</string>
-    <string name="hemi_next_km">घर से %1$s किमी</string>
+    <string name="hemi_next_km">%1$s किमी दूर</string>
     <string name="hemi_next_none">कोई रूट चुनकर अगली राइड बनाएँ</string>
     <string name="hemi_navigate">नेविगेट</string>
     <string name="hemi_navigate_failed">कोई मैप ऐप यह रूट नहीं खोल सका</string>

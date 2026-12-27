@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -66,7 +67,7 @@ fun WarningCard(
     val tone = kind.color()
     val shape = RoundedCornerShape(20.dp)
     Column(
-        modifier.fillMaxWidth().clip(shape).background(colors.surfaceContainer)
+        modifier.fillMaxWidth().clip(shape).background(cardFill())
             .border(if (dark) 1.dp else 1.5.dp, if (dark) tone.copy(alpha = 0.53f) else tone, shape)
             .padding(horizontal = 16.dp, vertical = 14.dp).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }.testTag(tag),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -115,7 +116,7 @@ fun ShortcutTile(
     val fade = if (enabled) 1f else UNAVAILABLE_ALPHA
     val said = if (enabled) subtitle else reason ?: subtitle
     Box(
-        modifier.heightIn(min = 64.dp).clip(shape).background(colors.surfaceContainer).border(1.dp, hairline(0.22f), shape)
+        modifier.heightIn(min = 64.dp).clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape)
             .clickable(role = Role.Button) { if (enabled) onClick() else onUnavailable(said) }.testTag(tag),
     ) {
         Row(
@@ -149,9 +150,11 @@ fun ShortcutTile(
 fun GoldButton(action: CardAction, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val colors = MaterialTheme.colorScheme
     Button(
-        action.onClick, modifier.heightIn(min = REauSpace.touch).testTag(action.tag), enabled = enabled, shape = MaterialTheme.shapes.small,
+        action.onClick, modifier.heightIn(min = REauSpace.touch).then(if (enabled) Modifier.background(EmberFill, MaterialTheme.shapes.small) else Modifier)
+            .testTag(action.tag),
+        enabled = enabled, shape = MaterialTheme.shapes.small,
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = colors.onPrimary),
     ) { Text(action.label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center) }
 }
 

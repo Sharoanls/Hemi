@@ -49,7 +49,7 @@ import com.reau.app.ui.theme.LocalREauDark
 @Composable
 fun DPadMap(labels: Map<Control, String>, locked: Set<Control>, selected: Control?, onSelect: (Control) -> Unit, tag: String = "dpad") {
     Box(Modifier.size(DISC).testTag(tag)) {
-        Box(Modifier.fillMaxSize().clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainer).border(1.dp, hairline(0.22f), CircleShape))
+        Box(Modifier.fillMaxSize().clip(CircleShape).background(cardFill()).border(1.dp, cardEdge(), CircleShape))
         for ((control, place) in PLACES) {
             PadButton(control, labels[control].orEmpty(), control in locked, control == selected, place, "${tag}_${control.name.lowercase()}") {
                 onSelect(control)

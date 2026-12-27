@@ -37,6 +37,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.reau.app.ui.components.cardEdge
+import com.reau.app.ui.components.cardFill
 import com.reau.app.R
 import com.reau.app.settings.Terms
 import com.reau.app.settings.Terms.Block
@@ -167,7 +169,7 @@ private fun BlockView(block: Block) {
             val shape = MaterialTheme.shapes.small
             Text(
                 block.text, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
-                modifier = Modifier.fillMaxWidth().clip(shape).background(colors.surfaceContainer).border(1.dp, hairline(0.18f), shape).padding(12.dp),
+                modifier = Modifier.fillMaxWidth().clip(shape).background(cardFill()).border(1.dp, cardEdge(), shape).padding(12.dp),
             )
         }
     }

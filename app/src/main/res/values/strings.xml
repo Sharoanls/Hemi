@@ -142,7 +142,7 @@
     <string name="problem_too_small">the picture would be too small</string>
     <string name="problem_distorted">the picture would be stretched</string>
     <string name="problem_not_visible">nothing would show on the glass</string>
-    <string name="theme_auto">Hemi’s theme is the day and night signal it sends to Android Auto: Light and Dark fix it. By the sun: light from sunrise to sunset, dark at night, with the sun times from the phone’s position if \"Use location\" is on, or from the time zone (around 6 AM and 6 PM) if not. Waze and other apps follow only if their theme is set to automatic.</string>
+    <string name="theme_auto">Hemi’s theme is the day and night signal it sends to Android Auto: Light and Dark fix it. By the sun: light from sunrise to sunset, dark at night, with the sun times from the phone’s position if \"Use location\" is on, or from the time zone (around 6 AM and 6 PM) if not; Hemi’s own screens stay dark unless you pick Light. Waze and other apps follow only if their theme is set to automatic.</string>
     <string name="theme_day">Light</string>
     <string name="theme_night">Dark</string>
     <string name="auto_join_wifi">Android joins the dash’s Wi-Fi on its own when it appears, without the network picker and without Hemi having to look for the network. Android asks once whether you accept the network suggested by Hemi. Only works once the full dash name is known.</string>
@@ -271,7 +271,7 @@
     <string name="about_data_leaves_title">What leaves the phone</string>
     <string name="about_data_leaves">To the dash, over its Wi-Fi: the picture and, with switches on, music, caller and phone status; to the internet: the weather, the update check, on a tap or daily, and the garage.</string>
     <string name="about_data_garage_title">The garage online</string>
-    <string name="about_data_garage">Maps, routes and photos come from public services that see the place asked for; group positions go encrypted, and an unanswered crash alert texts yours to your contacts.</string>
+    <string name="about_data_garage">Maps, routes and photos come from public services that see the place asked for and your routes’ start; group positions go encrypted, and an unanswered crash alert texts yours to your contacts.</string>
     <string name="about_data_web_title">The browser (only if you turn it on)</string>
     <string name="about_data_web">With \"Turn on the network server\" on (off by default), anyone on your network who enters the PIN sees the Android Auto picture, unencrypted, so don’t use it on strangers’ networks.</string>
     <string name="about_data_stays_title">What stays on the phone</string>
@@ -451,7 +451,7 @@
     <string name="use_location_title">Use location</string>
     <string name="use_location_sub">Your position, for the sun-based theme</string>
     <string name="map_theme_title">Theme</string>
-    <string name="map_theme_sub_auto">Light by day, dark at night, by the sun</string>
+    <string name="map_theme_sub_auto">For Android Auto: light by day, dark at night</string>
     <string name="map_theme_sub_day">Always light</string>
     <string name="map_theme_sub_night">Always dark</string>
     <string name="theme_auto_short">By the sun</string>
@@ -1103,7 +1103,7 @@
     <string name="hemi_dial_cd">Dashboard dial</string>
     <string name="hemi_garage">Garage</string>
     <string name="hemi_next_ride">Next ride</string>
-    <string name="hemi_next_km">%1$s km from home</string>
+    <string name="hemi_next_km">%1$s km away</string>
     <string name="hemi_next_none">Pick a route and set it as your next ride</string>
     <string name="hemi_navigate">Navigate</string>
     <string name="hemi_navigate_failed">No maps app can open this route</string>

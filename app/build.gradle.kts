@@ -25,8 +25,8 @@ plugins {
 // Hemi: this is a MODIFIED version of REau (AGPL-3.0). REAU_BASE is the REau release it is built on; the two lines after it are Hemi's own version,
 // by the same scheme (5.0.0 was 35_000_000, above hemi.apk 4.0's versionCode 4, so it installs over it and keeps the garage's data).
 val reauBaseVersion = "0.4.1"
-val appVersionName = "6.0.0"
-val releaseVersionCode = 36_000_000
+val appVersionName = "6.1.0"
+val releaseVersionCode = 36_010_000
 val buildTimestamp: String = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yy.MM.dd-HH.mm"))
 val debugVersionCode = releaseVersionCode + 99
 // The commit the APK was built from, for the ride log header; "?" outside a git checkout (so a check of the published APK needs a clone with

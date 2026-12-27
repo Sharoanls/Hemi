@@ -37,5 +37,5 @@ fun REauTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> 
 /** Whether the theme in force is the dark one: the components draw borders and gold differently in each. */
 val LocalREauDark = staticCompositionLocalOf { true }
 
-/** Whether it is night for the app's theme (the rider's "Tema", by the sun or fixed): dark at night. Dark by default. */
+/** Whether it is night for the app's theme (always, unless the rider's "Tema" is "Light": ScreenTheme.kt). Dark by default. */
 val LocalREauNight = staticCompositionLocalOf { true }
